@@ -23,6 +23,8 @@ void	my_mlx_pixel_put(t_data *data, short x, short y, short color)
 
 t_bool	init_mlx(t_data *data)
 {
+	data->ceiling_color = 0xf0f0f0;
+	data->floor_color = 0x404040;
 	data->mlx = mlx_init();
 	if (!data->mlx)
 		return (FAIL);

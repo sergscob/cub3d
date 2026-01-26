@@ -15,6 +15,9 @@
 
 # define SCREEN_WIDTH 720
 # define SCREEN_HEIGHT 720
+# define MINIMAP_W 240
+# define MINIMAP_H 240
+
 
 # define PI 3.141
 
@@ -29,6 +32,21 @@
 # include "../minilibx-linux/mlx_int.h"
 # include <math.h>
 # include <sys/time.h>
+
+typedef enum e_direction
+{
+	NORTH = 0,
+	SOUTH = 1,
+	EAST = 2,
+	WEST = 3
+}	t_direction;
+
+typedef struct s_ray_hit
+{
+	float		distance;	
+	t_direction	direction;	
+	float		hit_x;		
+}				t_ray_hit;
 
 typedef struct s_player
 {
@@ -57,11 +75,14 @@ typedef struct s_data
 	int			key[100000];
 	t_map		map_data;
 	t_player	player_data;
+	int			ceiling_color;
+	int			floor_color;
 }				t_data;
 
 // test
 void			draw_vision(t_data *data);
 void			draw_map(t_data *data);
+void			draw_view(t_data *data);
 
 // map
 int				get_value_map_index(t_map *map_data, int x, int y);

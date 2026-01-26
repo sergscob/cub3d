@@ -35,10 +35,10 @@ void	draw_vision(t_data *data)
 		dir_y = sin(angle) / 10;
 		ray_x = data->player_data.x + 0.1;
 		ray_y = data->player_data.y + 0.1;
-		while (get_value_map_index(&data->map_data, ray_x, ray_y))
+		while (!get_value_map_index(&data->map_data, ray_x, ray_y))
 		{
-			my_mlx_pixel_put(data, (int)normalization(0, SCREEN_HEIGHT, 24,
-					ray_x), (int)normalization(0, SCREEN_WIDTH, 24, ray_y),
+			my_mlx_pixel_put(data, (int)normalization(0, MINIMAP_H, 24,
+					ray_x), (int)normalization(0, MINIMAP_W, 24, ray_y),
 				(short)0x00000000);
 			ray_x += dir_x;
 			ray_y += dir_y;
@@ -57,12 +57,12 @@ void	draw_map(t_data *data)
 	int	*map;
 
 	y = 0;
-	size_sq = SCREEN_WIDTH / 24;
+	size_sq = MINIMAP_W / 24;
 	map = data->map_data.map;
-	while (y < SCREEN_HEIGHT)
+	while (y < MINIMAP_H)
 	{
 		x = 0;
-		while (x < SCREEN_WIDTH)
+		while (x < MINIMAP_W)
 		{
 			if (map[(x / size_sq) + ((y / size_sq) * 24)])
 				color = 0x0000AA00;
@@ -81,7 +81,9 @@ void	draw_map(t_data *data)
 		}
 		y++;
 	}
+	draw_vision(data);
 }
+
 
 int		map[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 			1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
