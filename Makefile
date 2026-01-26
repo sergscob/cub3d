@@ -6,7 +6,7 @@
 #    By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 12:35:08 by dgibrat           #+#    #+#              #
-#    Updated: 2026/01/22 14:12:11 by dgibrat          ###   ########.fr        #
+#    Updated: 2026/01/26 13:30:02 by dgibrat          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,11 +16,12 @@ HEADERS = include/cub3d.h
 
 CC = cc
 
-FLAGS = -Wall -Wextra -Werror -g
+FLAGS = -Wall -Wextra -Werror
 
 SRCPATH = src
 
-SRCFILE = main.c 
+SRCFILE = main.c game/fps.c game/gaming_loop.c hook/key_hook.c map/map.c \
+player/player.c rendering/rendering.c rendering/rendering_utils.c player/move_player.c
 
 SRC = $(addprefix $(SRCPATH)/, $(SRCFILE))
 
@@ -51,6 +52,12 @@ $(LIBFT):
 
 $(OBJPATH):
 	mkdir $(OBJPATH)
+	mkdir $(OBJPATH)/game
+	mkdir $(OBJPATH)/hook
+	mkdir $(OBJPATH)/map
+	mkdir $(OBJPATH)/parsing
+	mkdir $(OBJPATH)/player
+	mkdir $(OBJPATH)/rendering
 
 $(OBJPATH)/%.o: $(SRCPATH)/%.c $(HEADERS)
 	$(CC) $(FLAGS) -c $< -o $@

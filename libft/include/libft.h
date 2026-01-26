@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 17:48:36 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/21 11:51:02 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/26 12:52:49 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,8 +116,8 @@ int						prev_circular(t_stack *stack, int nbr, int cap);
 int						next_circular(t_stack *stack, int nbr, int cap);
 t_bool					init_circular(t_stack *stack, int size);
 t_bool					issorted_sorted(t_stack *stack);
-double					normalization(double min_to, double max_to,
-							double max_from, short value);
+float					normalization(float min_to, float max_to,
+							float max_from, float value);
 int						ft_tab_len(char **tab);
 char					**ft_cpy_tab(char **tab);
 t_list					*ft_tab_to_lst(char **tab);

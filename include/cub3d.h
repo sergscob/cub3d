@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/24 16:48:39 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/26 13:11:23 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,14 @@ typedef struct s_player
 	float		y;
 	float		dx;
 	float		dy;
-	float		angle;
-	int			key[100000];
+	float		radian;
 }				t_player;
+
+typedef struct s_map
+{
+	int			*map;
+	int			map_size;
+}				t_map;
 
 typedef struct s_data
 {
@@ -49,8 +54,36 @@ typedef struct s_data
 	int			bits_per_pixel;
 	int			line_length;
 	int			endian;
-	int			*map;
-	t_player	*player;
+	int			key[100000];
+	t_map		map_data;
+	t_player	player_data;
 }				t_data;
+
+// test
+void			draw_vision(t_data data);
+void			draw_map(t_data data);
+
+// map
+int				get_value_map_index(t_map map_data, int x, int y);
+
+// game
+char			*get_fps(void);
+int				game_loop(t_data *data);
+
+// player
+void			move_player(t_data *data);
+void			init_player(t_player *player_data, int pos_x, int pos_y);
+void			move_player_forward(t_data *data);
+void			move_player_backward(t_data *data);
+void			turn_player_left(t_data *data);
+void			turn_player_right(t_data *data);
+
+// hook
+int				key_press(int key, t_data *data);
+int				key_release(int key, t_data *data);
+
+// rendering
+t_bool			init_mlx(t_data *data);
+void			my_mlx_pixel_put(t_data data, short x, short y, short color);
 
 #endif
