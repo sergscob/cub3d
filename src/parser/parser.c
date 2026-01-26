@@ -1,29 +1,4 @@
-int	parse_element(char *line, t_map *map_data)
-{
-	if (ft_strncmp(line, "NO ", 3) == 0)
-		map_data->no_texture = get_path(line + 3);
-	else if (ft_strncmp(line, "SO ", 3) == 0)
-		map_data->so_texture = get_path(line + 3);
-	else if (ft_strncmp(line, "WE ", 3) == 0)
-		map_data->we_texture = get_path(line + 3);
-	else if (ft_strncmp(line, "EA ", 3) == 0)
-		map_data->ea_texture = get_path(line + 3);
-	else if (ft_strncmp(line, "F ", 2) == 0)
-	{
-		map_data->floor_color = parse_color(line + 2);
-		if (map_data->floor_color == -1)
-			return (ft_printf("Error\nInvalid floor color\n"), 0);
-	}
-	else if (ft_strncmp(line, "C ", 2) == 0)
-	{
-		map_data->ceiling_color = parse_color(line + 2);
-		if (map_data->ceiling_color == -1)
-			return (ft_printf("Error\nInvalid ceiling color\n"), 0);
-	}
-	else
-		return (ft_printf("Error\nUnknown element\n"), 0);
-	return (1);
-}
+#include "../../include/cub3d.h"
 
 static int	check_extension(const char *filename)
 {
@@ -37,22 +12,26 @@ static int	check_extension(const char *filename)
 	return (1);
 }
 
-static void	init_map_data(t_map *map_data)
+static void	init_data(t_data *data)
 {
-	map_data->no_texture = NULL;
-	map_data->so_texture = NULL;
-	map_data->ea_texture = NULL;
-	map_data->we_texture = NULL;
-	map_data->floor_color = -1;
-	map_data->ceiling_color = -1;
-	map_data->map = NULL;
-	map_data->width = 0;
-	map_data->height = 0;
+	data->map.no_texture = NULL;
+	data->map.so_texture = NULL;
+	data->map.ea_texture = NULL;
+	data->map.we_texture = NULL;
+	data->map.floor_color = -1;
+	data->map.ceiling_color = -1;
+	data->map.mp = NULL;
+	data->map.w = 0;
+	data->map.h = 0;
+	data->player.x = -1;
+	data->player.y = -1;
+	data->player.dx = 1;
+	data->player.dy = 1;
+	data->player.radian = 0;
+
 }
 
-int	parse_map_lines(int fd, t_map *map_data, t_player *player);
-
-int	parse_file(const char *filename, t_map *map_data, t_player *player)
+int	parse_file(const char *filename, t_data *data)
 {
 	int		fd;
 	char	*line;
@@ -63,21 +42,24 @@ int	parse_file(const char *filename, t_map *map_data, t_player *player)
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 		return (ft_printf("Error\nCannot open file\n"), 0);
-	init_map_data(map_data);
+	init_data(data);
 	elements_done = 0;
 	while (elements_done < 6)
 	{
-		line = get_next_line(fd);
+		line = get_next_line(fd, 0);
 		if (!line)
 			return (close(fd), ft_printf("Error\nMissing elements\n"), 0);
-		if (line[0] != '\n' && !parse_element(line, map_data))
-			return (close(fd), free(line), 0);
+		if (line[0] != '\n' && !parse_element(line, &data->map))
+			return (close(fd), ft_free_malloc(line), 0);
 		if (line[0] != '\n')
 			elements_done++;
-		free(line);
+		ft_free_malloc(line);
 	}
-	if (!parse_map_lines(fd, map_data, player))
+	if (!parse_map_lines(fd, data))
 		return (close(fd), 0);
+
+	data->map.step_x = SCREEN_WIDTH / data->map.w;
+	data->map.step_y = SCREEN_HEIGHT / data->map.h;
 	return (close(fd), 1);
 }
 
@@ -86,21 +68,21 @@ void	free_map_data(t_map *map_data)
 	int	i;
 
 	if (map_data->no_texture)
-		free(map_data->no_texture);
+		ft_free_malloc(map_data->no_texture);
 	if (map_data->so_texture)
-		free(map_data->so_texture);
+		ft_free_malloc(map_data->so_texture);
 	if (map_data->ea_texture)
-		free(map_data->ea_texture);
+		ft_free_malloc(map_data->ea_texture);
 	if (map_data->we_texture)
-		free(map_data->we_texture);
-	if (map_data->map)
+		ft_free_malloc(map_data->we_texture);
+	if (map_data->mp)
 	{
 		i = 0;
-		while (i < map_data->height)
+		while (i < map_data->h)
 		{
-			free(map_data->map[i]);
+			ft_free_malloc(map_data->mp[i]);
 			i++;
 		}
-		free(map_data->map);
+		ft_free_malloc(map_data->mp);
 	}
 }

@@ -1,88 +1,62 @@
-int	validate_map(t_map *map_data, t_player *player);
+#include "../../include/cub3d.h"
 
-static int	count_map_lines(int fd)
+static void	normalize_map_width(t_map *map_data)
+{
+	int	i;
+	int	len;
+
+	i = 0;
+	while (i < map_data->h)
+	{
+		len = ft_strlen(map_data->mp[i]);
+		if (len < map_data->w)
+		{
+			map_data->mp[i] = ft_realloc(map_data->mp[i], len + 1, map_data->w + 1);
+			while (len < map_data->w)
+			{
+				map_data->mp[i][len] = ' ';
+				len++;
+			}
+			map_data->mp[i][len] = '\0';
+		}
+		i++;
+	}
+}
+
+int	parse_map_lines(int fd, t_data *data)
 {
 	char	*line;
 	int		count;
+	int		len;
 
 	count = 0;
 	while (1)
 	{
-		line = get_next_line(fd);
-		if (!line)
+		line = get_next_line(fd, 0);
+		if (!line || line[0]==0 || (line[0] == '\n' && count))
 			break ;
-		if (line[0] != '\n')
-			count++;
-		free(line);
-	}
-	return (count);
-}
-
-static char	**read_map(int fd, int height)
-{
-	char	**map;
-	char	*line;
-	int		i;
-	int		len;
-
-	map = (char **)malloc(sizeof(char *) * (height + 1));
-	if (!map)
-		return (NULL);
-	i = 0;
-	while (i < height)
-	{
-		line = get_next_line(fd);
-		if (!line)
-			return (NULL);
-		if (line[0] == '\n')
-		{
-			free(line);
+		if (line[0] == '\n' && !count)
 			continue ;
-		}
 		len = ft_strlen(line);
 		if (line[len - 1] == '\n')
-			line[len - 1] = '\0';
-		map[i] = line;
-		i++;
+		 	line[len - 1] = '\0';
+		data->map.mp = (char **)ft_realloc(data->map.mp,
+				sizeof(char *) * count,
+				sizeof(char *) * (count + 2));
+		if (!data->map.mp)
+		 	return (ft_printf("Error\nMemory reallocation failed\n"), 0);
+		data->map.mp[count] = line;
+		if ((int)ft_strlen(line) > data->map.w)
+			data->map.w = ft_strlen(line);
+		count++;
 	}
-	map[i] = NULL;
-	return (map);
-}
-
-static int	get_map_width(char **map)
-{
-	int	i;
-	int	max;
-	int	len;
-
-	i = 0;
-	max = 0;
-	while (map[i])
-	{
-		len = ft_strlen(map[i]);
-		if (len > max)
-			max = len;
-		i++;
-	}
-	return (max);
-}
-
-int	parse_map_lines(int fd, t_map *map_data, t_player *player)
-{
-	int	height;
-	int	current_pos;
-
-	current_pos = lseek(fd, 0, SEEK_CUR);
-	height = count_map_lines(fd);
-	if (height == 0)
+	if (count == 0)
 		return (ft_printf("Error\nNo map found\n"), 0);
-	lseek(fd, current_pos, SEEK_SET);
-	map_data->map = read_map(fd, height);
-	if (!map_data->map)
-		return (ft_printf("Error\nMap reading failed\n"), 0);
-	map_data->height = height;
-	map_data->width = get_map_width(map_data->map);
-	if (!validate_map(map_data, player))
+	data->map.h = count;
+	data->map.mp[count] = NULL;
+	normalize_map_width(&data->map);
+	if (!validate_map(data))
 		return (0);
+	ft_printf("OK\n");
 	return (1);
 }

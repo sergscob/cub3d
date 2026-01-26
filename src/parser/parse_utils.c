@@ -1,0 +1,70 @@
+#include "../../include/cub3d.h"
+
+static char	*skip_spaces(char *str)
+{
+	while (*str == ' ' || *str == '\t')
+		str++;
+	return (str);
+}
+
+static char	*get_path(char *line)
+{
+	char	*start;
+	char	*end;
+	int		len;
+
+	start = skip_spaces(line);
+	end = start;
+	while (*end && *end != '\n' && *end != ' ' && *end != '\t')
+		end++;
+	len = end - start;
+	return (ft_substr(start, 0, len));
+}
+
+static int	parse_color(char *line)
+{
+	int		r;
+	int		g;
+	int		b;
+	char	**rgb;
+
+	line = skip_spaces(line);
+	rgb = ft_split(line, ',');
+	if (!rgb || !rgb[0] || !rgb[1] || !rgb[2])
+		return (ft_free_tab((void **)rgb), -1);
+	r = ft_atoi(rgb[0]);
+	g = ft_atoi(rgb[1]);
+	b = ft_atoi(rgb[2]);
+	ft_free_tab((void **)rgb);
+	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
+		return (-1);
+	return ((r << 16) | (g << 8) | b);
+}
+
+int	parse_element(char *line, t_map *map_data)
+{
+	if (ft_strncmp(line, "NO ", 3) == 0)
+		map_data->no_texture = get_path(line + 3);
+	else if (ft_strncmp(line, "SO ", 3) == 0)
+		map_data->so_texture = get_path(line + 3);
+	else if (ft_strncmp(line, "WE ", 3) == 0)
+		map_data->we_texture = get_path(line + 3);
+	else if (ft_strncmp(line, "EA ", 3) == 0)
+		map_data->ea_texture = get_path(line + 3);
+	else if (ft_strncmp(line, "F ", 2) == 0)
+	{
+		map_data->floor_color = parse_color(line + 2);
+		if (map_data->floor_color == -1)
+			return (ft_printf("Error\nInvalid floor color\n"), 0);
+	}
+	else if (ft_strncmp(line, "C ", 2) == 0)
+	{
+		map_data->ceiling_color = parse_color(line + 2);
+		if (map_data->ceiling_color == -1)
+			return (ft_printf("Error\nInvalid ceiling color\n"), 0);
+	}
+	else
+		return (ft_printf("Error\nUnknown element\n"), 0);
+	return (1);
+}
+

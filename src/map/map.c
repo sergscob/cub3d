@@ -12,11 +12,10 @@
 
 #include "../../include/cub3d.h"
 
-int	get_value_map_index(t_map *map_data, int x, int y)
+int	get_map_value(t_map *map_data, int x, int y)
 {
-	if (x > map_data->map_size || y > map_data->map_size || x < 0 || y < 0
-		|| map_data->map[(int)(x + y * map_data->map_size)] == -1)
+	if (x >= map_data->w || y >= map_data->h || x < 0 || y < 0)
 		return (-1);
 	else
-		return (map_data->map[x + y * map_data->map_size]);
+		return (map_data->mp[y][x]);
 }

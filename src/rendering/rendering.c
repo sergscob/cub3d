@@ -39,7 +39,7 @@ int	get_wall_color(t_direction direction)
 }
 
 
-static void	draw_column(t_data *data, int col, t_ray_hit hit)
+void	draw_column(t_data *data, int col, t_ray_hit hit)
 {
 	int		wall_height;
 	int		y;
@@ -61,7 +61,7 @@ static void	draw_column(t_data *data, int col, t_ray_hit hit)
 	color = get_wall_color(hit.direction);
 	/* plafond */
 	for (y = 0; y < draw_start; y++)
-		put_pixel(data, col, y, data->ceiling_color);
+		put_pixel(data, col, y, data->map.ceiling_color);
 	/* murs */
 	for (y = draw_start; y < draw_end; y++)
 	{
@@ -73,21 +73,46 @@ static void	draw_column(t_data *data, int col, t_ray_hit hit)
 	}
 	/* sol */
 	for (y = draw_end; y < SCREEN_HEIGHT; y++)
-		put_pixel(data, col, y, data->floor_color);
+		put_pixel(data, col, y, data->map.floor_color);
 }
 
 
 
 void raycast(t_data *data, double angle, t_ray_hit	*hit)
 {
-    (void )data;
-    (void )angle;
-    hit->distance = 10;
-    hit->direction = 0;
+	double	ray_x;
+	double	ray_y;
+	double	dir_x;
+	double	dir_y;
+	double	dist_x;
+	double	dist_y;
+
+	hit->direction = NORTH;
+	// corriger le fait que le personnage va dans le mur en reculant avec un angle precis.
+	// Corriger les ray qui passe a traver les coins.
+	if (angle < 0)
+		angle += 2 * PI;
+	if (angle > 2 * PI)
+		angle -= 2 * PI;
+	dir_x = cos(angle) / 100;
+	dir_y = sin(angle) / 100;
+	ray_x = data->player.x + 0.1;
+	ray_y = data->player.y + 0.1;
+	dist_x = 0;
+	dist_y = 0;
+	while (get_map_value(&data->map, ray_x, ray_y)!=WALL)
+	{
+		ray_x += dir_x;
+		ray_y += dir_y;
+		dist_x += dir_x;
+		dist_y += dir_y;
+	}
+	hit->distance = sqrt(pow(ft_absf(dist_x), 2) + pow(ft_absf(dist_y), 2));
 }
 
 void	draw_view(t_data *data)
 {
+	(void)data;
 	t_ray_hit	hit;
 	float		angle;
 	int			col;
@@ -97,7 +122,7 @@ void	draw_view(t_data *data)
 	col = 0;
 	while (col < SCREEN_WIDTH)
 	{
-		angle = data->player_data.radian - fov_half + (fov_half * 2) * 
+		angle = data->player.radian - fov_half + (fov_half * 2) * 
 			(col / (float)SCREEN_WIDTH);
 		raycast(data, angle, &hit);
 		draw_column(data, col, hit);

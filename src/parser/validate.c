@@ -7,62 +7,87 @@ static int	is_player_char(char c)
 
 static int	is_valid_char(char c)
 {
-	return (c == '0' || c == '1' || c == ' ' || is_player_char(c))
+	return (c == '0' || c == WALL || c == ' ' || is_player_char(c));
 }
 
-static int	check_char(int x, int y, s_data *data)
+static int	check_char(int x, int y, t_data *data)
 {
 	int len;
     char **mp;
     
-    mp = data->map_data.mp;
+    mp = data->map.mp;
 	if (!is_valid_char(mp[y][x]))
 		return (ft_printf("Error\nInvalid character in map\n"), 0);
     if (is_player_char(mp[y][x]))
     {
-        if (data->player_data->x > 0)
+        if (data->player.x > 0)
             return (ft_printf("Error\nMultiple players\n"), 0);
-        player->spawn_dir = map_data->map[y][x];
-        player->x = x + 0.5;
-        player->y = y + 0.5;
-        map_data->map[y][x] = '0';
-        found = 1;
+		if (mp[y][x]=='N')
+			data->player.radian = 3 * PI / 2;
+		if (mp[y][x]=='E')
+			data->player.radian = 0;
+		if (mp[y][x]=='S')
+			data->player.radian = PI / 2;
+		if (mp[y][x]=='W')
+			data->player.radian = PI;
+        data->player.x = x + 0.5;
+        data->player.y = y + 0.5;
+        mp[y][x] = '0';
     }
 
-	if (map[y][x] == '0' || map[y][x] == 'N' || map[y][x] == 'S'
-		|| map[y][x] == 'E' || map[y][x] == 'W')
+	if (mp[y][x] == '0' || is_player_char(mp[y][x]))
 	{
-		if (y == 0 || y == height - 1)
+		if (y == 0 || y == data->map.h - 1)
 			return (ft_printf("Error\nMap not closed (top/bottom)\n"), 0);
-		len = ft_strlen(map[y]);
+		len = ft_strlen(mp[y]);
 		if (x == 0 || x == len - 1)
 			return (ft_printf("Error\nMap not closed (sides)\n"), 0);
-		if (x >= (int)ft_strlen(map[y - 1]) || map[y - 1][x] == ' ')
+		if (x >= (int)ft_strlen(mp[y - 1]) || mp[y - 1][x] == ' ')
 			return (ft_printf("Error\nMap not closed (above)\n"), 0);
-		if (x >= (int)ft_strlen(map[y + 1]) || map[y + 1][x] == ' ')
+		if (x >= (int)ft_strlen(mp[y + 1]) || mp[y + 1][x] == ' ')
 			return (ft_printf("Error\nMap not closed (below)\n"), 0);
-		if (map[y][x - 1] == ' ' || map[y][x + 1] == ' ')
+		if (mp[y][x - 1] == ' ' || mp[y][x + 1] == ' ')
 			return (ft_printf("Error\nMap not closed (horizontal)\n"), 0);
 	}
 	return (1);
 }
 
-int	validate_map(t_map *map_data, t_player *player)
+static int	check_all_elements(t_map *map_data)
+{
+	if (!map_data->no_texture)
+		return (0);
+	if (!map_data->so_texture)
+		return (0);
+	if (!map_data->ea_texture)
+		return (0);
+	if (!map_data->we_texture)
+		return (0);
+	if (map_data->floor_color == -1)
+		return (0);
+	if (map_data->ceiling_color == -1)
+		return (0);
+	return (1);
+}
+
+int	validate_map(t_data *data)
 {
 	int	x;
 	int	y;
 
 	y = 0;
-	while (y < map_data->height)
+	while (y < data->map.h)
 	{
 		x = 0;
-		while (map_data->map[y][x])
+		while (data->map.mp[y][x])
 		{
-			if (!check_char(map_data->map, x, y, map_data->height))
+			if (!check_char(x, y, data))
 				return (0);
 			x++;
 		}
 		y++;
 	}
+	if (!check_all_elements(&data->map))
+		return (0);
 	return (1);
 }
+

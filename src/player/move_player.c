@@ -14,38 +14,38 @@
 
 void	move_player_forward(t_data *data)
 {
-	if (!get_value_map_index(&data->map_data, data->player_data.x
-			+ data->player_data.dx / 50, data->player_data.y))
-		data->player_data.x += data->player_data.dx / 50;
-	if (!get_value_map_index(&data->map_data, data->player_data.x,
-			data->player_data.y + data->player_data.dy / 50))
-		data->player_data.y += data->player_data.dy / 50;
+	if (get_map_value(&data->map, data->player.x
+			+ data->player.dx / 100, data->player.y)!=WALL)
+		data->player.x += data->player.dx / 100;
+	if (get_map_value(&data->map, data->player.x,
+			data->player.y + data->player.dy / 100)!=WALL)
+		data->player.y += data->player.dy / 100;
 }
 
 void	move_player_backward(t_data *data)
 {
-	if (!get_value_map_index(&data->map_data, data->player_data.x
-			- data->player_data.dx / 50, data->player_data.y))
-		data->player_data.x -= data->player_data.dx / 50;
-	if (!get_value_map_index(&data->map_data, data->player_data.x,
-			data->player_data.y - data->player_data.dy / 50))
-		data->player_data.y -= data->player_data.dy / 50;
+	if (get_map_value(&data->map, data->player.x
+			- data->player.dx / 100, data->player.y)!=WALL)
+		data->player.x -= data->player.dx / 100;
+	if (get_map_value(&data->map, data->player.x,
+			data->player.y - data->player.dy / 100)!=WALL)
+		data->player.y -= data->player.dy / 100;
 }
 
 void	turn_player_left(t_data *data)
 {
-	data->player_data.radian -= 0.05;
-	if (data->player_data.radian < 0)
-		data->player_data.radian += 2 * PI;
-	data->player_data.dx = cos(data->player_data.radian) * 5;
-	data->player_data.dy = sin(data->player_data.radian) * 5;
+	data->player.radian -= 0.01;
+	if (data->player.radian < 0)
+		data->player.radian += 2 * PI;
+	data->player.dx = cos(data->player.radian) * 5;
+	data->player.dy = sin(data->player.radian) * 5;
 }
 
 void	turn_player_right(t_data *data)
 {
-	data->player_data.radian += 0.05;
-	if (data->player_data.radian > 2 * PI)
-		data->player_data.radian -= 2 * PI;
-	data->player_data.dx = cos(data->player_data.radian) * 5;
-	data->player_data.dy = sin(data->player_data.radian) * 5;
+	data->player.radian += 0.01;
+	if (data->player.radian > 2 * PI)
+		data->player.radian -= 2 * PI;
+	data->player.dx = cos(data->player.radian) * 5;
+	data->player.dy = sin(data->player.radian) * 5;
 }

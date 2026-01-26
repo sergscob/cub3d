@@ -21,7 +21,8 @@ FLAGS = -Wall -Wextra -Werror -g
 SRCPATH = src
 
 SRCFILE = main.c game/fps.c game/gaming_loop.c hook/key_hook.c map/map.c \
-player/player.c rendering/rendering.c rendering/rendering_utils.c player/move_player.c rendering/minimap.c
+player/player.c rendering/rendering.c rendering/rendering_utils.c player/move_player.c rendering/minimap.c \
+parser/parse_map.c parser/parse_utils.c parser/parser.c parser/validate.c
 
 SRC = $(addprefix $(SRCPATH)/, $(SRCFILE))
 
@@ -55,7 +56,7 @@ $(OBJPATH):
 	mkdir $(OBJPATH)/game
 	mkdir $(OBJPATH)/hook
 	mkdir $(OBJPATH)/map
-	mkdir $(OBJPATH)/parsing
+	mkdir $(OBJPATH)/parser
 	mkdir $(OBJPATH)/player
 	mkdir $(OBJPATH)/rendering
 

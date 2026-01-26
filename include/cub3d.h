@@ -18,7 +18,6 @@
 # define MINIMAP_W 240
 # define MINIMAP_H 240
 
-
 # define PI 3.141
 
 # define UP_ARROW 65362
@@ -26,6 +25,10 @@
 # define LEFT_ARROW 65361
 # define RIGHT_ARROW 65363
 # define ESC_KEY 65307
+
+# define WALL '1'
+
+#define PLAYER_MARK 2
 
 # include "../libft/include/libft.h"
 # include "../minilibx-linux/mlx.h"
@@ -59,7 +62,6 @@ typedef struct s_player
 
 typedef struct s_map
 {
-	int			*map;
 	int			map_size;
 	char		*no_texture;
 	char		*so_texture;
@@ -70,7 +72,8 @@ typedef struct s_map
 	char		**mp;
 	int			w;
 	int			h;
-	char		start_dir;
+	int			step_x;
+	int			step_y;
 }				t_map;
 
 typedef struct s_data
@@ -83,10 +86,8 @@ typedef struct s_data
 	int			line_length;
 	int			endian;
 	int			key[100000];
-	t_map		map_data;
-	t_player	player_data;
-	int			ceiling_color;
-	int			floor_color;
+	t_map		map;
+	t_player	player;
 }				t_data;
 
 // test
@@ -95,7 +96,8 @@ void			draw_map(t_data *data);
 void			draw_view(t_data *data);
 
 // map
-int				get_value_map_index(t_map *map_data, int x, int y);
+int				get_map_value(t_map *map_data, int x, int y);
+
 
 // game
 char			*get_fps(void);
@@ -116,5 +118,12 @@ int				key_release(int key, t_data *data);
 // rendering
 t_bool			init_mlx(t_data *data);
 void			my_mlx_pixel_put(t_data *data, short x, short y, short color);
+
+// parser
+int	parse_file(const char *filename, t_data *data);
+int	parse_map_lines(int fd, t_data *data);
+void	free_map_data(t_map *map_data);
+int	validate_map(t_data *data);
+int	parse_element(char *line, t_map *map_data);
 
 #endif

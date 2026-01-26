@@ -44,22 +44,25 @@ int		map[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,	1, 
 int	main(int argc, const char **argv)
 {
 	t_data		data;
-	t_player	player_data;
-	t_map		map_data;
+	// t_player	player_data;
+	// t_map		map_data;
 
 	(void)argc;
 	(void)argv;
 	// if (argc != 2)
 	// 	return (ft_printf("Usage: %s <map.cub>\n", argv[0]), 1);
-	// if (!parse_file(argv[1], &map_data, &player_data))
+	if (!parse_file("test.cub", &data))
+		return (ft_free_all_malloc(), 1);
+	// if (!parse_file(argv[1], &data))
 	// 	return (1);
-	init_player(&player_data, 3, 3);
-	data.player_data = player_data;
-	map_data.map = map;
-	map_data.map_size = 24;
-	data.map_data = map_data;
+	// init_player(&player_data, 3, 3);
+	// data.player_data = player_data;
+	// map_data.map = map;
+	// map_data.map_size = 24;
+	// data.map_data = map_data;
 	init_mlx(&data);
 	mlx_loop(data.mlx);
-	// free_map_data(&map_data);
+	free_map_data(&data.map);
+	ft_free_all_malloc();
 	return (0);
 }
