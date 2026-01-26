@@ -19,7 +19,7 @@ void	put_pixel(t_data *data, int x, int y, int color)
 
 	if (x < 0 || x >= SCREEN_WIDTH || y < 0 || y >= SCREEN_HEIGHT)
 		return ;
-	if (x < MINIMAP_W && y < MINIMAP_H)
+	if (x > SCREEN_WIDTH - MINIMAP_W && y < MINIMAP_H)
 	 	return ;
 	dst = data->addr + (y * data->line_length + x * (data->bits_per_pixel / 8));
 	*(unsigned int *)dst = color;

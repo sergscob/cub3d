@@ -61,6 +61,16 @@ typedef struct s_map
 {
 	int			*map;
 	int			map_size;
+	char		*no_texture;
+	char		*so_texture;
+	char		*ea_texture;
+	char		*we_texture;
+	int			floor_color;
+	int			ceiling_color;
+	char		**mp;
+	int			w;
+	int			h;
+	char		start_dir;
 }				t_map;
 
 typedef struct s_data

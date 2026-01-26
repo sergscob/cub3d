@@ -12,15 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-void	my_mlx_pixel_put(t_data *data, short x, short y, short color)
-{
-	char	*dst1;
-
-	dst1 = data->addr + (y * data->line_length + x * (data->bits_per_pixel
-				/ 8));
-	*(unsigned int *)dst1 = color;
-}
-
 t_bool	init_mlx(t_data *data)
 {
 	data->ceiling_color = 0xf0f0f0;
