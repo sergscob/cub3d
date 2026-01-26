@@ -29,6 +29,8 @@ t_bool	init_mlx(t_data *data)
 			&data->line_length, &data->endian);
 	if (!data->addr)
 		return (FAIL);
+	if (!load_all_textures(data))
+		return (FAIL);
 	mlx_hook(data->win, 2, 1L << 0, key_press, data);
 	mlx_hook(data->win, 3, 1L << 1, key_release, data);
 	mlx_loop_hook(data->mlx, game_loop, data);

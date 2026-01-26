@@ -62,6 +62,7 @@ int	main(int argc, const char **argv)
 	// data.map_data = map_data;
 	init_mlx(&data);
 	mlx_loop(data.mlx);
+	free_all_textures(&data);
 	free_map_data(&data.map);
 	ft_free_all_malloc();
 	return (0);

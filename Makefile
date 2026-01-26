@@ -22,7 +22,8 @@ SRCPATH = src
 
 SRCFILE = main.c game/fps.c game/gaming_loop.c hook/key_hook.c map/map.c \
 player/player.c rendering/rendering.c rendering/rendering_utils.c player/move_player.c rendering/minimap.c \
-parser/parse_map.c parser/parse_utils.c parser/parser.c parser/validate.c
+parser/parse_map.c parser/parse_utils.c parser/parser.c parser/validate.c \
+rendering/texture.c rendering/load_textures.c
 
 SRC = $(addprefix $(SRCPATH)/, $(SRCFILE))
 

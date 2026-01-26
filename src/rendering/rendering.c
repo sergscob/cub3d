@@ -46,6 +46,9 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	int		color;
 	int		draw_start;
 	int		draw_end;
+	int		texture_x;
+	int		texture_y;
+	t_texture	*wall_texture;
 
 	if (hit.distance < 1)
 		hit.distance = 1;
@@ -58,19 +61,37 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 		draw_start = 0;
 	if (draw_end > SCREEN_HEIGHT)
 		draw_end = SCREEN_HEIGHT;
-	color = get_wall_color(hit.direction);
+	
+	/* Select texture based on direction */
+	if (hit.direction == NORTH)
+		wall_texture = data->map.tex_north;
+	else if (hit.direction == SOUTH)
+		wall_texture = data->map.tex_south;
+	else if (hit.direction == EAST)
+		wall_texture = data->map.tex_east;
+	else
+		wall_texture = data->map.tex_west;
+	
 	/* plafond */
 	for (y = 0; y < draw_start; y++)
 		put_pixel(data, col, y, data->map.ceiling_color);
-	/* murs */
+	
+	/* murs with texture */
 	for (y = draw_start; y < draw_end; y++)
 	{
-		// if (hit.distance > 300)
-		// 	color = 0x404040;
-		// else if (hit.distance > 200)
-		// 	color = color & 0x7F7F7F;
+		/* Calculate texture coordinates */
+		if (hit.direction == NORTH || hit.direction == SOUTH)
+			texture_x = (int)((hit.hit_x - (int)hit.hit_x) * wall_texture->width);
+		else
+			texture_x = (int)((hit.hit_y - (int)hit.hit_y) * wall_texture->width);
+		
+		texture_y = (int)(((y - draw_start) / (float)wall_height) * wall_texture->height);
+		
+		/* Get pixel from texture */
+		color = get_texture_pixel(wall_texture, texture_x, texture_y);
 		put_pixel(data, col, y, color);
 	}
+	
 	/* sol */
 	for (y = draw_end; y < SCREEN_HEIGHT; y++)
 		put_pixel(data, col, y, data->map.floor_color);
@@ -87,26 +108,49 @@ void raycast(t_data *data, double angle, t_ray_hit	*hit)
 	double	dist_x;
 	double	dist_y;
 
-	hit->direction = NORTH;
-	// corriger le fait que le personnage va dans le mur en reculant avec un angle precis.
-	// Corriger les ray qui passe a traver les coins.
+	/* corriger le fait que le personnage va dans le mur en reculant avec un angle precis. */
+	/* Corriger les ray qui passe a traver les coins. */
 	if (angle < 0)
 		angle += 2 * PI;
 	if (angle > 2 * PI)
 		angle -= 2 * PI;
-	dir_x = cos(angle) / 100;
-	dir_y = sin(angle) / 100;
+	dir_x = cos(angle) / 1000;
+	dir_y = sin(angle) / 1000;
 	ray_x = data->player.x + 0.1;
 	ray_y = data->player.y + 0.1;
 	dist_x = 0;
 	dist_y = 0;
-	while (get_map_value(&data->map, ray_x, ray_y)!=WALL)
+	
+	while (get_map_value(&data->map, ray_x, ray_y) != WALL)
 	{
 		ray_x += dir_x;
 		ray_y += dir_y;
 		dist_x += dir_x;
 		dist_y += dir_y;
 	}
+	
+	/* Store hit coordinates */
+	hit->hit_x = ray_x;
+	hit->hit_y = ray_y;
+	
+	/* Determine wall direction based on coordinate deltas */
+	if (ft_absf(dist_x) > ft_absf(dist_y))
+	{
+		/* Vertical wall (hit on east/west) */
+		if (dist_x > 0)
+			hit->direction = EAST;
+		else
+			hit->direction = WEST;
+	}
+	else
+	{
+		/* Horizontal wall (hit on north/south) */
+		if (dist_y > 0)
+			hit->direction = SOUTH;
+		else
+			hit->direction = NORTH;
+	}
+	
 	hit->distance = sqrt(pow(ft_absf(dist_x), 2) + pow(ft_absf(dist_y), 2));
 }
 

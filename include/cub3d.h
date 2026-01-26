@@ -48,8 +48,20 @@ typedef struct s_ray_hit
 {
 	float		distance;	
 	t_direction	direction;	
-	float		hit_x;		
+	float		hit_x;
+	float		hit_y;
 }				t_ray_hit;
+
+typedef struct s_texture
+{
+	void		*img;
+	char		*addr;
+	int			width;
+	int			height;
+	int			bits_per_pixel;
+	int			line_length;
+	int			endian;
+}				t_texture;
 
 typedef struct s_player
 {
@@ -67,6 +79,10 @@ typedef struct s_map
 	char		*so_texture;
 	char		*ea_texture;
 	char		*we_texture;
+	t_texture	*tex_north;
+	t_texture	*tex_south;
+	t_texture	*tex_east;
+	t_texture	*tex_west;
 	int			floor_color;
 	int			ceiling_color;
 	char		**mp;
@@ -118,6 +134,11 @@ int				key_release(int key, t_data *data);
 // rendering
 t_bool			init_mlx(t_data *data);
 void			my_mlx_pixel_put(t_data *data, short x, short y, short color);
+t_texture		*load_texture(void *mlx, const char *path);
+void			free_texture(void *mlx, t_texture *tex);
+int				get_texture_pixel(t_texture *tex, int x, int y);
+int				load_all_textures(t_data *data);
+void			free_all_textures(t_data *data);
 
 // parser
 int	parse_file(const char *filename, t_data *data);
