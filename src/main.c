@@ -49,6 +49,10 @@ int	main(int argc, const char **argv)
 
 	(void)argc;
 	(void)argv;
+	// if (argc != 2)
+	// 	return (ft_printf("Usage: %s <map.cub>\n", argv[0]), 1);
+	// if (!parse_file(argv[1], &map_data, &player_data))
+	// 	return (1);
 	init_player(&player_data, 3, 3);
 	data.player_data = player_data;
 	map_data.map = map;
@@ -56,5 +60,6 @@ int	main(int argc, const char **argv)
 	data.map_data = map_data;
 	init_mlx(&data);
 	mlx_loop(data.mlx);
+	// free_map_data(&map_data);
 	return (0);
 }
