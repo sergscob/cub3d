@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:56:20 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 12:45:17 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/26 14:11:09 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,20 @@
 
 void	move_player_forward(t_data *data)
 {
-	if (!get_value_map_index(data->map_data, data->player_data.x
+	if (!get_value_map_index(&data->map_data, data->player_data.x
 			+ data->player_data.dx / 50, data->player_data.y))
 		data->player_data.x += data->player_data.dx / 50;
-	if (!get_value_map_index(data->map_data, data->player_data.x,
+	if (!get_value_map_index(&data->map_data, data->player_data.x,
 			data->player_data.y + data->player_data.dy / 50))
 		data->player_data.y += data->player_data.dy / 50;
 }
 
 void	move_player_backward(t_data *data)
 {
-	if (!get_value_map_index(data->map_data, data->player_data.x
+	if (!get_value_map_index(&data->map_data, data->player_data.x
 			- data->player_data.dx / 50, data->player_data.y))
 		data->player_data.x -= data->player_data.dx / 50;
-	if (!get_value_map_index(data->map_data, data->player_data.x,
+	if (!get_value_map_index(&data->map_data, data->player_data.x,
 			data->player_data.y - data->player_data.dy / 50))
 		data->player_data.y -= data->player_data.dy / 50;
 }

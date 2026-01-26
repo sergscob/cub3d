@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 13:11:23 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/26 14:10:48 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,11 +60,11 @@ typedef struct s_data
 }				t_data;
 
 // test
-void			draw_vision(t_data data);
-void			draw_map(t_data data);
+void			draw_vision(t_data *data);
+void			draw_map(t_data *data);
 
 // map
-int				get_value_map_index(t_map map_data, int x, int y);
+int				get_value_map_index(t_map *map_data, int x, int y);
 
 // game
 char			*get_fps(void);
@@ -84,6 +84,6 @@ int				key_release(int key, t_data *data);
 
 // rendering
 t_bool			init_mlx(t_data *data);
-void			my_mlx_pixel_put(t_data data, short x, short y, short color);
+void			my_mlx_pixel_put(t_data *data, short x, short y, short color);
 
 #endif

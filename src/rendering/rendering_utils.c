@@ -6,17 +6,18 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:24:46 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 12:33:05 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/26 14:11:13 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-void	my_mlx_pixel_put(t_data data, short x, short y, short color)
+void	my_mlx_pixel_put(t_data *data, short x, short y, short color)
 {
 	char	*dst1;
 
-	dst1 = data.addr + (y * data.line_length + x * (data.bits_per_pixel / 8));
+	dst1 = data->addr + (y * data->line_length + x * (data->bits_per_pixel
+				/ 8));
 	*(unsigned int *)dst1 = color;
 }
 
