@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:14:45 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 14:09:53 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/27 23:22:24 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,20 @@
 
 int	game_loop(t_data *data)
 {
-	char *fps;
+	char *string_fps;
+	float delta_time;
 
-	move_player(data);
+	delta_time = get_delta_time();
+	move_player(data, delta_time);
 	draw_view(data);
+	draw_player(data);
 	draw_map(data);
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
-	fps = get_fps();
-	if (fps)
-		mlx_string_put(data->mlx, data->win, 2, 10, 0x00FFFFFF, fps);
+	string_fps = get_fps();
+	if (string_fps)
+		mlx_string_put(data->mlx, data->win, 2, 10, 0x00FFFFFF, string_fps);
+	if (data->map.tex_player)
+		mlx_put_image_to_window(data->mlx, data->win, data->map.tex_player->img,
+			MINIMAP_SIZE / 2 - 10, SCREEN_HEIGHT - 10 - MINIMAP_SIZE / 2);
 	return (1);
 }

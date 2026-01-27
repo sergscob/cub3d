@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:18:52 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 12:33:12 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/27 16:14:34 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 char	*get_fps(void)
 {
-	struct timeval time;
-	static struct timeval last_time;
-	static int nbr_img = 0;
-	static char *result = NULL;
+	struct timeval			time;
+	static struct timeval	last_time;
+	static int				nbr_img = 0;
+	static char				*result = NULL;
 
 	gettimeofday(&time, NULL);
 	if (nbr_img && last_time.tv_sec != time.tv_sec)
@@ -28,4 +28,26 @@ char	*get_fps(void)
 	nbr_img++;
 	last_time = time;
 	return (result);
+}
+
+float	get_delta_time(void)
+{
+	static struct timeval	last_time;
+	struct timeval			current_time;
+	float					delta;
+	static int				initialized = 0;
+
+	gettimeofday(&current_time, NULL);
+	if (!initialized)
+	{
+		last_time = current_time;
+		initialized = 1;
+		return (0.016f);
+	}
+	delta = (current_time.tv_sec - last_time.tv_sec) + (current_time.tv_usec
+			- last_time.tv_usec) / 1000000.0f;
+	last_time = current_time;
+	if (delta > 0.1f)
+		delta = 0.016f;
+	return (delta);
 }

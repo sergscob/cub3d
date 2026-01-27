@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/27 16:20:53 by dgibrat           #+#    #+#             */
+/*   Updated: 2026/01/27 16:20:54 by dgibrat          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3d.h"
 
 static char	*skip_spaces(char *str)
@@ -67,4 +79,3 @@ int	parse_element(char *line, t_map *map_data)
 		return (ft_printf("Error\nUnknown element\n"), 0);
 	return (1);
 }
-

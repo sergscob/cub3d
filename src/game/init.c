@@ -1,0 +1,66 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
+/*   Updated: 2026/01/27 22:31:14 by dgibrat          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/cub3d.h"
+
+void	init_data(t_data *data)
+{
+	int	i;
+
+	data->map.tex_n_path = NULL;
+	data->map.tex_s_path = NULL;
+	data->map.tex_w_path = NULL;
+	data->map.tex_e_path = NULL;
+	data->map.tex_n = NULL;
+	data->map.tex_s = NULL;
+	data->map.tex_e = NULL;
+	data->map.tex_w = NULL;
+	data->map.tex_player = NULL;
+	data->map.tex_weapon = NULL;
+	data->map.floor_color = -1;
+	data->map.ceiling_color = -1;
+	data->map.mp = NULL;
+	data->map.w = 0;
+	data->map.h = 0;
+	data->player.x = -1.0f;
+	data->player.y = -1.0f;
+	data->player.dx = 0.0f;
+	data->player.dy = -1.0f;
+	data->player.radian = 0.0f;
+	i = 0;
+	while (i < 100000)
+		data->key[i++] = 0;
+}
+
+t_bool	init_mlx(t_data *data)
+{
+	data->mlx = mlx_init();
+	if (!data->mlx)
+		return (FAIL);
+	data->win = mlx_new_window(data->mlx, SCREEN_WIDTH, SCREEN_HEIGHT, "cub3d");
+	if (!data->win)
+		return (FAIL);
+	data->img = mlx_new_image(data->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
+	if (!data->img)
+		return (FAIL);
+	data->addr = mlx_get_data_addr(data->img, &data->bits_per_pixel,
+			&data->line_length, &data->endian);
+	if (!data->addr)
+		return (FAIL);
+	if (!load_all_textures(data))
+		return (FAIL);
+	mlx_hook(data->win, 2, 1L << 0, key_press, data);
+	mlx_hook(data->win, 3, 1L << 1, key_release, data);
+	mlx_hook(data->win, 17, 17, close_game, data);
+	mlx_loop_hook(data->mlx, game_loop, data);
+	return (SUCCESS);
+}
