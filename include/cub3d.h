@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 14:10:48 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/27 11:12:07 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,9 @@
 
 # define SCREEN_WIDTH 720
 # define SCREEN_HEIGHT 720
-# define MINIMAP_W 240
-# define MINIMAP_H 240
+# define MINIMAP_SIZE 300
+// # define MINIMAP_W 240
+// # define MINIMAP_H 240
 
 # define PI 3.141
 
@@ -26,7 +27,8 @@
 # define RIGHT_ARROW 65363
 # define ESC_KEY 65307
 
-# define WALL '1'
+# define WALL ('1')
+# define VIDE (' ')
 
 #define PLAYER_MARK 2
 
@@ -75,14 +77,14 @@ typedef struct s_player
 typedef struct s_map
 {
 	int			map_size;
-	char		*no_texture;
-	char		*so_texture;
-	char		*ea_texture;
-	char		*we_texture;
-	t_texture	*tex_north;
-	t_texture	*tex_south;
-	t_texture	*tex_east;
-	t_texture	*tex_west;
+	char		*tex_n_path;
+	char		*tex_s_path;
+	char		*tex_e_path;
+	char		*tex_w_path;
+	t_texture	*tex_n;
+	t_texture	*tex_s;
+	t_texture	*tex_e;
+	t_texture	*tex_w;
 	int			floor_color;
 	int			ceiling_color;
 	char		**mp;
@@ -90,6 +92,8 @@ typedef struct s_map
 	int			h;
 	int			step_x;
 	int			step_y;
+	int			minimap_h;
+	int			minimap_w;
 }				t_map;
 
 typedef struct s_data
@@ -138,12 +142,11 @@ t_texture		*load_texture(void *mlx, const char *path);
 void			free_texture(void *mlx, t_texture *tex);
 int				get_texture_pixel(t_texture *tex, int x, int y);
 int				load_all_textures(t_data *data);
-void			free_all_textures(t_data *data);
 
 // parser
 int	parse_file(const char *filename, t_data *data);
 int	parse_map_lines(int fd, t_data *data);
-void	free_map_data(t_map *map_data);
+void	free_map_data(t_data *data);
 int	validate_map(t_data *data);
 int	parse_element(char *line, t_map *map_data);
 

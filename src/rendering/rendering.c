@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rendering.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:54 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 12:33:31 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/27 11:08:38 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ void	put_pixel(t_data *data, int x, int y, int color)
 
 	if (x < 0 || x >= SCREEN_WIDTH || y < 0 || y >= SCREEN_HEIGHT)
 		return ;
-	if (x > SCREEN_WIDTH - MINIMAP_W && y < MINIMAP_H)
-	 	return ;
+	// if (x > SCREEN_WIDTH - data->map.minimap_w && y < data->map.minimap_h)
+	//  	return ;
 	dst = data->addr + (y * data->line_length + x * (data->bits_per_pixel / 8));
 	*(unsigned int *)dst = color;
 }
@@ -44,8 +44,8 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	int		wall_height;
 	int		y;
 	int		color;
-	int		draw_start;
-	int		draw_end;
+	int		mur_start;
+	int		mur_end;
 	int		texture_x;
 	int		texture_y;
 	t_texture	*wall_texture;
@@ -55,45 +55,41 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	wall_height = (int)(SCREEN_HEIGHT / (hit.distance / 1));
 	if (wall_height > SCREEN_HEIGHT)
 		wall_height = SCREEN_HEIGHT;
-	draw_start = (SCREEN_HEIGHT - wall_height) / 2;
-	draw_end = draw_start + wall_height;
-	if (draw_start < 0)
-		draw_start = 0;
-	if (draw_end > SCREEN_HEIGHT)
-		draw_end = SCREEN_HEIGHT;
+	mur_start = (SCREEN_HEIGHT - wall_height) / 2;
+	mur_end = mur_start + wall_height;
+	if (mur_start < 0)
+		mur_start = 0;
+	if (mur_end > SCREEN_HEIGHT)
+		mur_end = SCREEN_HEIGHT;
 	
-	/* Select texture based on direction */
 	if (hit.direction == NORTH)
-		wall_texture = data->map.tex_north;
+		wall_texture = data->map.tex_n;
 	else if (hit.direction == SOUTH)
-		wall_texture = data->map.tex_south;
+		wall_texture = data->map.tex_s;
 	else if (hit.direction == EAST)
-		wall_texture = data->map.tex_east;
+		wall_texture = data->map.tex_e;
 	else
-		wall_texture = data->map.tex_west;
+		wall_texture = data->map.tex_w;
 	
 	/* plafond */
-	for (y = 0; y < draw_start; y++)
+	for (y = 0; y < mur_start; y++)
 		put_pixel(data, col, y, data->map.ceiling_color);
 	
-	/* murs with texture */
-	for (y = draw_start; y < draw_end; y++)
+	for (y = mur_start; y < mur_end; y++)
 	{
-		/* Calculate texture coordinates */
-		if (hit.direction == NORTH || hit.direction == SOUTH)
+		// if (hit.direction == NORTH || hit.direction == SOUTH)
 			texture_x = (int)((hit.hit_x - (int)hit.hit_x) * wall_texture->width);
-		else
-			texture_x = (int)((hit.hit_y - (int)hit.hit_y) * wall_texture->width);
+		// else
+		//  	texture_x = (int)((hit.hit_y - (int)hit.hit_y) * wall_texture->width);
 		
-		texture_y = (int)(((y - draw_start) / (float)wall_height) * wall_texture->height);
+		texture_y = (int)(((y - mur_start) / (float)wall_height) * wall_texture->height);
 		
-		/* Get pixel from texture */
 		color = get_texture_pixel(wall_texture, texture_x, texture_y);
 		put_pixel(data, col, y, color);
 	}
 	
 	/* sol */
-	for (y = draw_end; y < SCREEN_HEIGHT; y++)
+	for (y = mur_end; y < SCREEN_HEIGHT; y++)
 		put_pixel(data, col, y, data->map.floor_color);
 }
 
@@ -128,29 +124,8 @@ void raycast(t_data *data, double angle, t_ray_hit	*hit)
 		dist_x += dir_x;
 		dist_y += dir_y;
 	}
-	
-	/* Store hit coordinates */
 	hit->hit_x = ray_x;
-	hit->hit_y = ray_y;
-	
-	/* Determine wall direction based on coordinate deltas */
-	if (ft_absf(dist_x) > ft_absf(dist_y))
-	{
-		/* Vertical wall (hit on east/west) */
-		if (dist_x > 0)
-			hit->direction = EAST;
-		else
-			hit->direction = WEST;
-	}
-	else
-	{
-		/* Horizontal wall (hit on north/south) */
-		if (dist_y > 0)
-			hit->direction = SOUTH;
-		else
-			hit->direction = NORTH;
-	}
-	
+	hit->direction = NORTH;
 	hit->distance = sqrt(pow(ft_absf(dist_x), 2) + pow(ft_absf(dist_y), 2));
 }
 

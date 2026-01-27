@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:35:27 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 14:12:13 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/27 09:50:49 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,10 +60,9 @@ int	main(int argc, const char **argv)
 	// map_data.map = map;
 	// map_data.map_size = 24;
 	// data.map_data = map_data;
-	init_mlx(&data);
-	mlx_loop(data.mlx);
-	free_all_textures(&data);
-	free_map_data(&data.map);
+	if (init_mlx(&data)==SUCCESS)
+		mlx_loop(data.mlx);
+	free_map_data(&data);
 	ft_free_all_malloc();
 	return (0);
 }

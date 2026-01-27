@@ -44,13 +44,13 @@ static int	parse_color(char *line)
 int	parse_element(char *line, t_map *map_data)
 {
 	if (ft_strncmp(line, "NO ", 3) == 0)
-		map_data->no_texture = get_path(line + 3);
+		map_data->tex_n_path = get_path(line + 3);
 	else if (ft_strncmp(line, "SO ", 3) == 0)
-		map_data->so_texture = get_path(line + 3);
+		map_data->tex_s_path = get_path(line + 3);
 	else if (ft_strncmp(line, "WE ", 3) == 0)
-		map_data->we_texture = get_path(line + 3);
+		map_data->tex_w_path = get_path(line + 3);
 	else if (ft_strncmp(line, "EA ", 3) == 0)
-		map_data->ea_texture = get_path(line + 3);
+		map_data->tex_e_path = get_path(line + 3);
 	else if (ft_strncmp(line, "F ", 2) == 0)
 	{
 		map_data->floor_color = parse_color(line + 2);

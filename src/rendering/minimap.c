@@ -4,7 +4,8 @@ void	mmap_mlx_pixel_put(t_data *data, short x, short y, short color)
 {
 	char	*dst1;
 
-    x = SCREEN_WIDTH - MINIMAP_W + x;
+    x = SCREEN_WIDTH - data->map.minimap_w + x;
+	// printf("minimap put x=%d y=%d color=%x\n", x, y, color); 
 	dst1 = data->addr + (y * data->line_length + x * (data->bits_per_pixel
 				/ 8));
 	*(unsigned int *)dst1 = color;
@@ -24,7 +25,7 @@ void	draw_vision(t_data *data)
 	// Corriger les ray qui passe a traver les coins.
 	i = 0;
 	angle = data->player.radian - 0.4;
-	int size_sq = MINIMAP_W / data->map.w;
+	int size_sq = data->map.minimap_w / data->map.w;
 	while (i < 80)
 	{
 		if (angle < 0)
@@ -49,23 +50,33 @@ void	draw_vision(t_data *data)
 
 void	draw_map(t_data *data)
 {
-	(void) data;
 	int	size_sq;
+	int cell;
 	int	y;
 	int	x;
 	int	color;
 
 	y = 0;
-	size_sq = MINIMAP_W / data->map.w;
-	printf("w=%d h=%d px=%f py=%f angle=%f\n", data->map.w, data->map.h, data->player.x, data->player.y, data->player.radian);
-	while (y < MINIMAP_H)
+	size_sq = data->map.minimap_w / data->map.w;
+	// printf("w=%d h=%d px=%f py=%f angle=%f\n", data->map.w, data->map.h, data->player.x, data->player.y, data->player.radian);
+	// printf("Map size: %dx%d, Minimap size: %dx%d, step=%d\n",
+	// 	data->map.w, data->map.h, data->map.minimap_w, data->map.minimap_h, size_sq);
+	// printf("x=%d y=%d\n", (int)(data->player.x*size_sq), (int)(data->player.y*size_sq));
+
+	while (y < data->map.minimap_h)
 	{
 		x = 0;
-		while (x < MINIMAP_W)
+		while (x < data->map.minimap_w)
 		{
 			// printf("y=%d x=%d\n", y/size_sq, x/size_sq);
-			
-			if (get_map_value(&data->map, x / size_sq, y / size_sq)==WALL)
+			cell = get_map_value(&data->map, x / size_sq, y / size_sq);
+			if (cell==VIDE)
+			{
+				x++;
+				continue;
+			}
+
+			if (cell==WALL)
 				color = 0x0000AA00;
 			else
 				color = 0x00FFFFFF;

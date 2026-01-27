@@ -1,17 +1,17 @@
-NO ./textures/north.xpm
-SO ./textures/south.xpm
-WE ./textures/west.xpm
-EA ./textures/east.xpm
+NO ./assets/textures/xpm/wall.xpm
+SO ./assets/textures/xpm/wall.xpm
+WE ./assets/textures/xpm/wall.xpm
+EA ./assets/textures/xpm/wall.xpm
 
 F 100,100,100
 C 200,200,200
 
-1111111
-1001001
-1010001
-1000001
-1000W01
-1100011
-111111
-
-
+111111111
+100100001
+10100N001
+110000111
+1100111
+ 1001
+ 1001
+ 1001
+ 1111

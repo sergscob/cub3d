@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rendering_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:24:46 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 14:11:13 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/27 09:47:39 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 
 t_bool	init_mlx(t_data *data)
 {
-	// data->ceiling_color = 0xf0f0f0;
-	// data->floor_color = 0x404040;
 	data->mlx = mlx_init();
 	if (!data->mlx)
 		return (FAIL);

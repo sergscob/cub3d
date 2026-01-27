@@ -14,7 +14,7 @@ static void	normalize_map_width(t_map *map_data)
 			map_data->mp[i] = ft_realloc(map_data->mp[i], len + 1, map_data->w + 1);
 			while (len < map_data->w)
 			{
-				map_data->mp[i][len] = ' ';
+				map_data->mp[i][len] = VIDE;
 				len++;
 			}
 			map_data->mp[i][len] = '\0';
@@ -22,6 +22,25 @@ static void	normalize_map_width(t_map *map_data)
 		i++;
 	}
 }
+
+void calculate_map_size(t_map *map)
+{
+	int max_size;
+	int step;
+
+	max_size = map->w;
+	if (map->h > max_size)
+		max_size = map->h;
+	step = MINIMAP_SIZE / max_size;
+	map->minimap_w = step * map->w;
+	map->minimap_h = step * map->h;
+	// printf("Map size: %dx%d, Minimap size: %dx%d, Step: %d\n",
+	// 	map->w, map->h, map->minimap_w, map->minimap_h, step);
+	// 	exit(0);
+}
+
+
+
 
 int	parse_map_lines(int fd, t_data *data)
 {
@@ -55,8 +74,11 @@ int	parse_map_lines(int fd, t_data *data)
 	data->map.h = count;
 	data->map.mp[count] = NULL;
 	normalize_map_width(&data->map);
+
+	calculate_map_size(&data->map);
+
 	if (!validate_map(data))
 		return (0);
-	ft_printf("OK\n");
+	ft_printf("Map OK\n");
 	return (1);
 }

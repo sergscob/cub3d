@@ -7,7 +7,7 @@ static int	is_player_char(char c)
 
 static int	is_valid_char(char c)
 {
-	return (c == '0' || c == WALL || c == ' ' || is_player_char(c));
+	return (c == '0' || c == WALL || c == VIDE || is_player_char(c));
 }
 
 static int	check_char(int x, int y, t_data *data)
@@ -42,11 +42,11 @@ static int	check_char(int x, int y, t_data *data)
 		len = ft_strlen(mp[y]);
 		if (x == 0 || x == len - 1)
 			return (ft_printf("Error\nMap not closed (sides)\n"), 0);
-		if (x >= (int)ft_strlen(mp[y - 1]) || mp[y - 1][x] == ' ')
+		if (x >= (int)ft_strlen(mp[y - 1]) || mp[y - 1][x] == VIDE)
 			return (ft_printf("Error\nMap not closed (above)\n"), 0);
-		if (x >= (int)ft_strlen(mp[y + 1]) || mp[y + 1][x] == ' ')
+		if (x >= (int)ft_strlen(mp[y + 1]) || mp[y + 1][x] == VIDE)
 			return (ft_printf("Error\nMap not closed (below)\n"), 0);
-		if (mp[y][x - 1] == ' ' || mp[y][x + 1] == ' ')
+		if (mp[y][x - 1] == VIDE || mp[y][x + 1] == VIDE)
 			return (ft_printf("Error\nMap not closed (horizontal)\n"), 0);
 	}
 	return (1);
@@ -54,13 +54,8 @@ static int	check_char(int x, int y, t_data *data)
 
 static int	check_all_elements(t_map *map_data)
 {
-	if (!map_data->no_texture)
-		return (0);
-	if (!map_data->so_texture)
-		return (0);
-	if (!map_data->ea_texture)
-		return (0);
-	if (!map_data->we_texture)
+	if (!map_data->tex_n_path || !map_data->tex_s_path
+		|| !map_data->tex_e_path || !map_data->tex_w_path)
 		return (0);
 	if (map_data->floor_color == -1)
 		return (0);
@@ -88,6 +83,9 @@ int	validate_map(t_data *data)
 	}
 	if (!check_all_elements(&data->map))
 		return (0);
+    if (data->player.x < 0)
+		return (ft_printf("Error\nPlayer not found\n"), 0);
+
 	return (1);
 }
 

@@ -14,10 +14,16 @@ static int	check_extension(const char *filename)
 
 static void	init_data(t_data *data)
 {
-	data->map.no_texture = NULL;
-	data->map.so_texture = NULL;
-	data->map.ea_texture = NULL;
-	data->map.we_texture = NULL;
+	data->map.tex_n_path = NULL;
+	data->map.tex_s_path = NULL;
+	data->map.tex_w_path = NULL;
+	data->map.tex_e_path = NULL;
+
+	data->map.tex_n = NULL;
+	data->map.tex_s = NULL;
+	data->map.tex_e = NULL;
+	data->map.tex_w = NULL;
+
 	data->map.floor_color = -1;
 	data->map.ceiling_color = -1;
 	data->map.mp = NULL;
@@ -28,7 +34,6 @@ static void	init_data(t_data *data)
 	data->player.dx = 1;
 	data->player.dy = 1;
 	data->player.radian = 0;
-
 }
 
 int	parse_file(const char *filename, t_data *data)
@@ -57,32 +62,38 @@ int	parse_file(const char *filename, t_data *data)
 	}
 	if (!parse_map_lines(fd, data))
 		return (close(fd), 0);
-
-	data->map.step_x = SCREEN_WIDTH / data->map.w;
-	data->map.step_y = SCREEN_HEIGHT / data->map.h;
 	return (close(fd), 1);
 }
 
-void	free_map_data(t_map *map_data)
+void	free_map_data(t_data *data)
 {
 	int	i;
 
-	if (map_data->no_texture)
-		ft_free_malloc(map_data->no_texture);
-	if (map_data->so_texture)
-		ft_free_malloc(map_data->so_texture);
-	if (map_data->ea_texture)
-		ft_free_malloc(map_data->ea_texture);
-	if (map_data->we_texture)
-		ft_free_malloc(map_data->we_texture);
-	if (map_data->mp)
+	if (data->map.tex_n_path)
+		ft_free_malloc(data->map.tex_n_path);
+	if (data->map.tex_s_path)
+		ft_free_malloc(data->map.tex_s_path);
+	if (data->map.tex_e_path)
+		ft_free_malloc(data->map.tex_e_path);
+	if (data->map.tex_w_path)
+		ft_free_malloc(data->map.tex_w_path);
+	if (data->map.mp)
 	{
 		i = 0;
-		while (i < map_data->h)
+		while (i < data->map.h)
 		{
-			ft_free_malloc(map_data->mp[i]);
+			ft_free_malloc(data->map.mp[i]);
 			i++;
 		}
-		ft_free_malloc(map_data->mp);
+		ft_free_malloc(data->map.mp);
 	}
+	if (data->map.tex_n)
+		free_texture(data->mlx, data->map.tex_n);
+	if (data->map.tex_s)
+		free_texture(data->mlx, data->map.tex_s);
+	if (data->map.tex_e)
+		free_texture(data->mlx, data->map.tex_e);
+	if (data->map.tex_w)
+		free_texture(data->mlx, data->map.tex_w);
+
 }
