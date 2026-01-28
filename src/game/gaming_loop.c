@@ -19,8 +19,10 @@ int	game_loop(t_data *data)
 
 	delta_time = get_delta_time();
 	move_player(data, delta_time);
+	update_monster(data, delta_time);
 	draw_view(data);
 	draw_map(data);
+	draw_monster(data);
 	update_weapon_animation(data, delta_time);
 	update_sprite_animation(data);
 	draw_player(data);

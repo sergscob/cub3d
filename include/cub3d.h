@@ -36,6 +36,8 @@
 
 # define PLAYER_MARK 2
 # define SPRITE_FRAMES_COUNT 4
+# define MONSTER_SPEED 1.0f
+# define MONSTER_TURN_CHANCE 0.02f
 
 # include "../libft/include/libft.h"
 # include "../minilibx-linux/mlx.h"
@@ -81,6 +83,16 @@ typedef struct s_player
 	float		radian;
 }				t_player;
 
+typedef struct s_monster
+{
+	float		x;
+	float		y;
+	float		dx;
+	float		dy;
+	float		next_turn_time;
+	int			active;
+}				t_monster;
+
 typedef struct s_map
 {
 	int			map_size;
@@ -99,6 +111,8 @@ typedef struct s_map
 	t_texture	*tex_door;
 	t_texture	*wall_sprites[SPRITE_FRAMES_COUNT];
 	int			cur_wall_sprite;
+	t_texture	*tex_monster;
+	t_monster	monster;
 	int			floor_color;
 	int			ceiling_color;
 	char		**mp;
@@ -140,6 +154,11 @@ t_bool			init_mlx(t_data *data);
 
 // door
 void			toggle_door(t_data *data);
+
+// monster
+void			init_monster(t_data *data);
+void			update_monster(t_data *data, float delta_time);
+void			draw_monster(t_data *data);
 
 // player
 void			move_player(t_data *data, float delta_time);

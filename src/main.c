@@ -22,6 +22,7 @@ int	main(int argc, const char **argv)
 	// 	return (ft_printf("Usage: %s <map.cub>\n", argv[0]), 1);
 	if (!parse_file("test.cub", &data))
 		return (ft_free_all_malloc(), 1);
+	init_monster(&data);
 	if (init_mlx(&data) == SUCCESS)
 		mlx_loop(data.mlx);
 	else
