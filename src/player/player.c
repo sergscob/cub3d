@@ -14,12 +14,22 @@
 
 void	move_player(t_data *data, float delta_time)
 {
+	int	was_moving = 0;
+
 	if (data->key[UP_ARROW])
+	{
 		move_player_forward(data, delta_time);
+		was_moving = 1;
+	}
 	if (data->key[DOWN_ARROW])
+	{
 		move_player_backward(data, delta_time);
+		was_moving = 1;
+	}
 	if (data->key[LEFT_ARROW])
 		turn_player_left(data, delta_time);
 	if (data->key[RIGHT_ARROW])
 		turn_player_right(data, delta_time);
+
+	set_player_moving_state(data, was_moving);
 }

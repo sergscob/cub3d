@@ -105,6 +105,8 @@ typedef struct s_data
 	int			line_length;
 	int			endian;
 	int			key[100000];
+	float		weapon_offset;
+	int			is_moving;
 	t_map		map;
 	t_player	player;
 }				t_data;
@@ -141,6 +143,11 @@ void			draw_vision_map(t_data *data);
 void			draw_map(t_data *data);
 void			draw_view(t_data *data);
 void			put_pixel(t_data *data, int x, int y, int color);
+void			update_weapon_animation(t_data *data, float delta_time);
+void			draw_weapon(t_data *data);
+float			get_weapon_offset(t_data *data);
+void			set_player_moving_state(t_data *data, int is_moving);
+void			reset_weapon_animation(t_data *data);
 
 // parser
 int				parse_file(const char *filename, t_data *data);

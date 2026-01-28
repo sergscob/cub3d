@@ -36,6 +36,8 @@ void	init_data(t_data *data)
 	data->player.dx = 0.0f;
 	data->player.dy = -1.0f;
 	data->player.radian = 0.0f;
+	data->weapon_offset = 0.0f;
+	data->is_moving = 0;
 	i = 0;
 	while (i < 100000)
 		data->key[i++] = 0;
