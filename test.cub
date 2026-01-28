@@ -10,8 +10,8 @@ SPR3 ./assets/textures/xpm/wf4.xpm
 
 DOOR ./assets/textures/xpm/exit_closed.xpm
 
-F 100,100,100
-C 200,200,200
+F 30,30,50
+C 80,80,100
 
 
 
