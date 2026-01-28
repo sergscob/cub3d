@@ -47,9 +47,6 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	int			texture_y;
 	t_texture	*wall_texture;
 
-	// if (hit.wall_type == WALL_SPRITE)
-		// return (draw_sprite_column(data, col, hit));
-
 	if (hit.distance < 0.05)
 		hit.distance = 0.05;
 	wall_height = (int)(SCREEN_HEIGHT / (hit.distance / 1));
@@ -63,9 +60,7 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	// 	return ;
 
 	if (hit.wall_type == WALL_SPRITE) {
-		wall_texture = get_animated_sprite(data->map.wall_sprites, 
-										data->map.cur_wall_sprite,
-										SPRITE_FRAMES_COUNT);
+		wall_texture = get_animated_sprite(data->map.wall_sprites, data->map.cur_wall_sprite);
 			// printf("data->map.cur_wall_sprite = %d\n", data->map.cur_wall_sprite);
 		}
 	else if (hit.wall_type == DOOR_CLOSED)

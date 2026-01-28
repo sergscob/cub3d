@@ -165,8 +165,7 @@ void			put_pixel(t_data *data, int x, int y, int color);
 void			update_weapon_animation(t_data *data, float delta_time);
 void			draw_weapon(t_data *data);
 void			reset_weapon_animation(t_data *data);
-t_texture		*get_animated_sprite(t_texture **sprites, int frame, int frames_count);
-void			draw_sprite_column(t_data *data, int col, t_ray_hit hit);
+t_texture		*get_animated_sprite(t_texture **sprites, int frame);
 void			update_sprite_animation(t_data *data);
 
 // parser
