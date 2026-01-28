@@ -139,7 +139,6 @@ void			init_data(t_data *data);
 t_bool			init_mlx(t_data *data);
 
 // door
-void			get_door_in_front(t_data *data, int *door_x, int *door_y);
 void			toggle_door(t_data *data);
 
 // player

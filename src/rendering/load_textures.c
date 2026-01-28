@@ -69,7 +69,6 @@ int	load_all_textures(t_data *data)
 			return (printf("Can't load wall sprite %d\n", i), 0);
 		i++;
 	}
-	data->map.tex_weapon = load_texture(data->mlx,
-			"assets/textures/xpm/weapon.xpm");	
+	data->map.tex_weapon = load_texture(data->mlx, "assets/textures/xpm/weapon.xpm");	
 	return (1);
 }

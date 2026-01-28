@@ -23,10 +23,3 @@ int	get_texture_pixel(t_texture *tex, int x, int y)
 	color = *(unsigned int *)dst;
 	return (color);
 }
-
-t_texture	*get_animated_sprite(t_texture **sprites, int frame)
-{
-	if (!sprites || SPRITE_FRAMES_COUNT <= 0)
-		return (NULL);
-	return (sprites[frame % SPRITE_FRAMES_COUNT]);
-}
