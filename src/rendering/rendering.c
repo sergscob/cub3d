@@ -79,9 +79,11 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	else
 		wall_texture = data->map.tex_w;
 	/* plafond */
-	for (y = 0; y < mur_start; y++)
-		put_pixel(data, col, y, data->map.ceiling_color);
-	for (y = mur_start; y < mur_end; y++)
+	y = 0;
+	while(y < mur_start)
+		put_pixel(data, col, y++, data->map.ceiling_color);
+	y = mur_start;
+	while (y < mur_end)
 	{
 		if (y > SCREEN_HEIGHT || y < 0)
 			continue ;
@@ -95,10 +97,12 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 				* wall_texture->height);
 		color = get_texture_pixel(wall_texture, texture_x, texture_y);
 		put_pixel(data, col, y, color);
+		y++;
 	}
 	/* sol */
-	for (y = mur_end; y < SCREEN_HEIGHT; y++)
-		put_pixel(data, col, y, data->map.floor_color);
+	y = mur_end;
+	while (y < SCREEN_HEIGHT)
+		put_pixel(data, col, y++, data->map.floor_color);
 }
 
 void	raycast(t_data *data, double radian, t_ray_hit *hit)

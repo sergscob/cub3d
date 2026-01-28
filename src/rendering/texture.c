@@ -66,10 +66,12 @@ void	draw_sprite_column(t_data *data, int col, t_ray_hit hit)
 	if (!sprite_texture)
 		return ;
 	
-	for (y = 0; y < mur_start; y++)
-		put_pixel(data, col, y, data->map.ceiling_color);
+	y = 0;
+	while(y < mur_start)
+		put_pixel(data, col, y++, data->map.ceiling_color);
 	
-	for (y = mur_start; y < mur_end; y++)
+	y = mur_start;
+	while(y < mur_end)
 	{
 		texture_x = (int)((hit.hit_x - (int)hit.hit_x) * sprite_texture->width);
 		
@@ -78,8 +80,10 @@ void	draw_sprite_column(t_data *data, int col, t_ray_hit hit)
 		color = get_texture_pixel(sprite_texture, texture_x, texture_y);
 		
 		put_pixel(data, col, y, color);
+		y++;
 	}
 	
-	for (y = mur_end; y < SCREEN_HEIGHT; y++)
-		put_pixel(data, col, y, data->map.floor_color);
+	y = mur_end;
+	while(y < SCREEN_HEIGHT)
+		put_pixel(data, col, y++, data->map.floor_color);
 }

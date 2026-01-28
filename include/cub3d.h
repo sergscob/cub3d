@@ -141,7 +141,6 @@ t_bool			init_mlx(t_data *data);
 // door
 void			get_door_in_front(t_data *data, int *door_x, int *door_y);
 void			toggle_door(t_data *data);
-void			draw_door_column(t_data *data, int col, t_ray_hit hit);
 
 // player
 void			move_player(t_data *data, float delta_time);
