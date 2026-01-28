@@ -31,5 +31,5 @@ void	move_player(t_data *data, float delta_time)
 	if (data->key[RIGHT_ARROW])
 		turn_player_right(data, delta_time);
 
-	set_player_moving_state(data, was_moving);
+	data->is_moving = was_moving;
 }

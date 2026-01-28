@@ -20,10 +20,9 @@ int	game_loop(t_data *data)
 	delta_time = get_delta_time();
 	move_player(data, delta_time);
 	draw_view(data);
-	draw_player(data);
 	draw_map(data);
 	update_weapon_animation(data, delta_time);
-	draw_weapon(data);
+	draw_player(data);
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 	string_fps = get_fps();
 	if (string_fps)

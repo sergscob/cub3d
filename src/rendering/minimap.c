@@ -84,7 +84,7 @@ void	draw_player(t_data *data)
 				if (color != 0x007E5B77)
 				{
 					screen_x = SCREEN_WIDTH - data->map.tex_weapon->width + x;
-					screen_y = SCREEN_HEIGHT - data->map.tex_weapon->height + y;
+					screen_y = SCREEN_HEIGHT - data->map.tex_weapon->height + y + data->weapon_offset + 10;
 					put_pixel(data, screen_x, screen_y, color);
 				}
 				x++;

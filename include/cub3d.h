@@ -145,8 +145,6 @@ void			draw_view(t_data *data);
 void			put_pixel(t_data *data, int x, int y, int color);
 void			update_weapon_animation(t_data *data, float delta_time);
 void			draw_weapon(t_data *data);
-float			get_weapon_offset(t_data *data);
-void			set_player_moving_state(t_data *data, int is_moving);
 void			reset_weapon_animation(t_data *data);
 
 // parser
