@@ -85,8 +85,10 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	y = mur_start;
 	while (y < mur_end)
 	{
-		if (y > SCREEN_HEIGHT || y < 0)
+		if (y > SCREEN_HEIGHT || y < 0) {
+			y++;
 			continue ;
+		}
 		if (hit.direction == NORTH || hit.direction == SOUTH)
 			texture_x = (int)((hit.hit_x - (int)hit.hit_x)
 					* wall_texture->width);

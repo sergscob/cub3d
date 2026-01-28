@@ -46,7 +46,7 @@ void	update_sprite_animation(t_data *data)
 	update_interval = 250;
 	if (elapsed_ms >= update_interval)
 	{
-		printf("elapsed_ms = %ld data->map.cur_wall_sprite=%d\n", elapsed_ms, data->map.cur_wall_sprite);
+		// printf("elapsed_ms = %ld data->map.cur_wall_sprite=%d\n", elapsed_ms, data->map.cur_wall_sprite);
 		data->map.cur_wall_sprite++;
 		if (data->map.cur_wall_sprite >= SPRITE_FRAMES_COUNT)
 			data->map.cur_wall_sprite = 0;
