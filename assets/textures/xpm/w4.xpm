@@ -2,9 +2,9 @@
 static char *out[] = {
 /* columns rows colors chars-per-pixel */
 "64 64 3 1 ",
-"  c #657935",
-". c #898E33",
-"X c #A7992A",
+"  c #342E49",
+". c #3F3F63",
+"X c #4B537B",
 /* pixels */
 "XX  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  XXXXXXXXXXXXXXXXXXXXXXXXXXXX",
 "..  XXXX..........................  XXXX........................",
