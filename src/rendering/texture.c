@@ -83,29 +83,3 @@ void	draw_sprite_column(t_data *data, int col, t_ray_hit hit)
 	for (y = mur_end; y < SCREEN_HEIGHT; y++)
 		put_pixel(data, col, y, data->map.floor_color);
 }
-
-void	update_sprite_animation(t_data *data)
-{
-	struct timeval	current_time;
-	long			elapsed_ms;
-	long			update_interval;
-
-	if (!data)
-		return ;
-	gettimeofday(&current_time, NULL);
-	if (data->last_sprite_update == 0)
-	{
-		data->last_sprite_update = current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
-		return ;
-	}
-	long current_ms = current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
-	elapsed_ms = current_ms - data->last_sprite_update;
-	update_interval = 250;
-	if (elapsed_ms >= update_interval)
-	{
-		data->map.cur_wall_sprite++;
-		if (data->map.cur_wall_sprite >= SPRITE_FRAMES_COUNT)
-			data->map.cur_wall_sprite = 0;
-		data->last_sprite_update = current_ms;
-	}
-}

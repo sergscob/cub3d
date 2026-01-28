@@ -47,8 +47,8 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	int			texture_y;
 	t_texture	*wall_texture;
 
-	if (hit.wall_type == WALL_SPRITE)
-		return (draw_sprite_column(data, col, hit));
+	// if (hit.wall_type == WALL_SPRITE)
+		// return (draw_sprite_column(data, col, hit));
 
 	if (hit.distance < 0.05)
 		hit.distance = 0.05;
@@ -61,7 +61,14 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	// 	return ;
 	// if (mur_end > SCREEN_HEIGHT)
 	// 	return ;
-	if (hit.direction == NORTH)
+
+	if (hit.wall_type == WALL_SPRITE) {
+		wall_texture = get_animated_sprite(data->map.wall_sprites, 
+										data->map.cur_wall_sprite,
+										SPRITE_FRAMES_COUNT);
+			// printf("data->map.cur_wall_sprite = %d\n", data->map.cur_wall_sprite);
+		}
+	else if (hit.direction == NORTH)
 		wall_texture = data->map.tex_n;
 	else if (hit.direction == SOUTH)
 		wall_texture = data->map.tex_s;

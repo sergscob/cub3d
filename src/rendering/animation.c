@@ -28,3 +28,30 @@ void	reset_weapon_animation(t_data *data)
 	data->weapon_offset = 0.0f;
 	data->is_moving = 0;
 }
+
+void	update_sprite_animation(t_data *data)
+{
+	struct timeval	current_time;
+	long			elapsed_ms;
+	long			update_interval;
+
+	if (!data)
+		return ;
+	gettimeofday(&current_time, NULL);
+	if (data->last_sprite_update == 0)
+	{
+		data->last_sprite_update = current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
+		return ;
+	}
+	long current_ms = current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
+	elapsed_ms = current_ms - data->last_sprite_update;
+	update_interval = 250;
+	if (elapsed_ms >= update_interval)
+	{
+		printf("elapsed_ms = %ld data->map.cur_wall_sprite=%d\n", elapsed_ms, data->map.cur_wall_sprite);
+		data->map.cur_wall_sprite++;
+		if (data->map.cur_wall_sprite >= SPRITE_FRAMES_COUNT)
+			data->map.cur_wall_sprite = 0;
+		data->last_sprite_update = current_ms;
+	}
+}
