@@ -35,8 +35,6 @@ void	update_sprite_animation(t_data *data)
 	long			elapsed_ms;
 	long			update_interval;
 
-	if (!data)
-		return ;
 	gettimeofday(&current_time, NULL);
 	if (data->last_sprite_update == 0)
 	{

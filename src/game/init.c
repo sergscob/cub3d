@@ -39,6 +39,7 @@ void	init_data(t_data *data)
 	data->player.radian = 0.0f;
 	data->weapon_offset = 0.0f;
 	data->is_moving = 0;
+	data->last_sprite_update = 0;
 	i = 0;
 	while (i < 100000)
 		data->key[i++] = 0;

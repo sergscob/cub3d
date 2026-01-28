@@ -1,33 +1,38 @@
-NO ./assets/textures/xpm/wall.xpm
-SO ./assets/textures/xpm/S.xpm
-WE ./assets/textures/xpm/wall.xpm
-EA ./assets/textures/xpm/E.xpm
+NO ./assets/textures/xpm/w3.xpm
+SO ./assets/textures/xpm/w4.xpm
+WE ./assets/textures/xpm/w2.xpm
+EA ./assets/textures/xpm/w1.xpm
 
-SPR0 ./assets/textures/xpm/slime1.xpm
-SPR1 ./assets/textures/xpm/slime2.xpm
-SPR2 ./assets/textures/xpm/slime3.xpm
-SPR3 ./assets/textures/xpm/slime4.xpm
+SPR0 ./assets/textures/xpm/wf1.xpm
+SPR1 ./assets/textures/xpm/wf2.xpm
+SPR2 ./assets/textures/xpm/wf3.xpm
+SPR3 ./assets/textures/xpm/wf4.xpm
 
 F 100,100,100
 C 200,200,200
 
-        111111111
-        100000001
-        100000101
-    11111100001111
+
+
+        1111111111
+        1000000001
+        2000101001
+        1000000001
+        1000000001
+        2000000001
+    11111000001111
     10000000000001
-    10000010000001
-11111000111110011111
-10000000000000000001
-11120000N00000011001
-10010000000000010001
+    20000010000001
+11111000011110011111
+20000000000000000001
+11100000N00000011001
+20010000000000010001
 11111100000000011111
     11000000000001
-    10000000000001
+    20000000000001
     11111110001111
 11111111100000001
-10000000100000001
+20000000100000001
 10010000100000001111111
 10011111111000000000001
-10000000000000100000001
+20000000000000100000001
 11111111111111111111111
