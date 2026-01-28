@@ -26,10 +26,13 @@
 # define LEFT_ARROW 65361
 # define RIGHT_ARROW 65363
 # define ESC_KEY 65307
+# define O_KEY 111
 
 # define WALL ('1')
 # define WALL_SPRITE ('2')
 # define VIDE (' ')
+# define DOOR_CLOSED ('A')
+# define DOOR_OPEN ('X')
 
 # define PLAYER_MARK 2
 # define SPRITE_FRAMES_COUNT 4
@@ -85,6 +88,7 @@ typedef struct s_map
 	char		*tex_s_path;
 	char		*tex_e_path;
 	char		*tex_w_path;
+	char		*tex_door_path;
 	char 		*wall_sprites_path[SPRITE_FRAMES_COUNT];
 	t_texture	*tex_n;
 	t_texture	*tex_s;
@@ -92,6 +96,7 @@ typedef struct s_map
 	t_texture	*tex_w;
 	t_texture	*tex_player;
 	t_texture	*tex_weapon;
+	t_texture	*tex_door;
 	t_texture	*wall_sprites[SPRITE_FRAMES_COUNT];
 	int			cur_wall_sprite;
 	int			floor_color;
@@ -132,6 +137,11 @@ int				game_loop(t_data *data);
 int				close_game(t_data *data);
 void			init_data(t_data *data);
 t_bool			init_mlx(t_data *data);
+
+// door
+void			get_door_in_front(t_data *data, int *door_x, int *door_y);
+void			toggle_door(t_data *data);
+void			draw_door_column(t_data *data, int col, t_ray_hit hit);
 
 // player
 void			move_player(t_data *data, float delta_time);

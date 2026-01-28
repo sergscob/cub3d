@@ -68,6 +68,8 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 										SPRITE_FRAMES_COUNT);
 			// printf("data->map.cur_wall_sprite = %d\n", data->map.cur_wall_sprite);
 		}
+	else if (hit.wall_type == DOOR_CLOSED)
+		wall_texture = data->map.tex_door;
 	else if (hit.direction == NORTH)
 		wall_texture = data->map.tex_n;
 	else if (hit.direction == SOUTH)

@@ -54,7 +54,9 @@ static int	parse_color(char *line)
 
 int	parse_element(char *line, t_map *map_data)
 {
-	if (ft_strncmp(line, "NO ", 3) == 0)
+	if (ft_strncmp(line, "DOOR ", 5) == 0)
+		map_data->tex_door_path = get_path(line + 5);
+	else if (ft_strncmp(line, "NO ", 3) == 0)
 		map_data->tex_n_path = get_path(line + 3);
 	else if (ft_strncmp(line, "SO ", 3) == 0)
 		map_data->tex_s_path = get_path(line + 3);
@@ -66,7 +68,7 @@ int	parse_element(char *line, t_map *map_data)
 		map_data->floor_color = parse_color(line + 2);
 	else if (ft_strncmp(line, "C ", 2) == 0)
 		map_data->ceiling_color = parse_color(line + 2);
-	else if (ft_strncmp(line, "SPR ", 3) == 0)
+	else if (ft_strncmp(line, "SPR", 3) == 0)
 		load_sprite_path(line+3, map_data->wall_sprites_path);
 	else
 		return (ft_printf("Error\nUnknown element\n"), 0);

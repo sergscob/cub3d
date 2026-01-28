@@ -20,12 +20,14 @@ void	init_data(t_data *data)
 	data->map.tex_s_path = NULL;
 	data->map.tex_w_path = NULL;
 	data->map.tex_e_path = NULL;
+	data->map.tex_door_path = NULL;
 	data->map.tex_n = NULL;
 	data->map.tex_s = NULL;
 	data->map.tex_e = NULL;
 	data->map.tex_w = NULL;
 	data->map.tex_player = NULL;
 	data->map.tex_weapon = NULL;
+	data->map.tex_door = NULL;
 	data->map.floor_color = -1;
 	data->map.ceiling_color = -1;
 	data->map.mp = NULL;

@@ -7,13 +7,14 @@ static int	is_player_char(char c)
 
 int	is_wall(char c)
 {
-	return (c == WALL || c == WALL_SPRITE);
+	return (c == WALL || c == WALL_SPRITE || c == DOOR_CLOSED);
 }
 
 
 static int	is_valid_char(char c)
 {
-	return (c == '0' || is_wall(c) || c == VIDE || is_player_char(c));
+	return (c == '0' || is_wall(c) || c == VIDE || is_player_char(c) || 
+			c == DOOR_CLOSED || c == DOOR_OPEN);
 }
 
 static int	check_char(int x, int y, t_data *data)

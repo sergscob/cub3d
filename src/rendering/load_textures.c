@@ -59,6 +59,8 @@ int	load_all_textures(t_data *data)
 	if (!data->map.tex_n || !data->map.tex_s
 		|| !data->map.tex_e || !data->map.tex_w)
 		return (0);
+	data->map.tex_door = load_texture(data->mlx, data->map.tex_door_path);
+
 	i = 0;
 	while (i < SPRITE_FRAMES_COUNT)
 	{

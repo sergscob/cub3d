@@ -37,7 +37,7 @@ int	parse_file(const char *filename, t_data *data)
 		return (ft_printf("Error\nCannot open file\n"), 0);
 	init_data(data);
 	elements_done = 0;
-	while (elements_done < 10)
+	while (elements_done < 11)
 	{
 		line = get_next_line(fd, 0);
 		if (!line)

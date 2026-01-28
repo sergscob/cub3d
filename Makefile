@@ -21,7 +21,7 @@ FLAGS = -Wall -Wextra -Werror -g -std=gnu89
 SRCPATH = src
 
 SRCFILE = main.c \
-game/fps.c game/gaming_loop.c game/init.c game/close_game.c \
+game/fps.c game/gaming_loop.c game/init.c game/close_game.c game/door.c \
 hook/key_hook.c map/map.c \
 player/player.c player/move_player.c \
 rendering/rendering.c rendering/rendering_utils.c rendering/minimap.c rendering/animation.c \
