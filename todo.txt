@@ -1,0 +1,4 @@
+1. fish eye
+2. The W, A, S, and D keys must allow you to move the point of view through the maze.
+3. separer bonus (?)
+4. norm
