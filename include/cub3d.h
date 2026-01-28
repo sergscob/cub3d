@@ -28,9 +28,11 @@
 # define ESC_KEY 65307
 
 # define WALL ('1')
+# define WALL_SPRITE ('2')
 # define VIDE (' ')
 
 # define PLAYER_MARK 2
+# define SPRITE_FRAMES_COUNT 4
 
 # include "../libft/include/libft.h"
 # include "../minilibx-linux/mlx.h"
@@ -53,6 +55,7 @@ typedef struct s_ray_hit
 	t_direction	direction;
 	float		hit_x;
 	float		hit_y;
+	int			wall_type;
 }				t_ray_hit;
 
 typedef struct s_texture
@@ -82,12 +85,15 @@ typedef struct s_map
 	char		*tex_s_path;
 	char		*tex_e_path;
 	char		*tex_w_path;
+	char 		*wall_sprites_path[SPRITE_FRAMES_COUNT];
 	t_texture	*tex_n;
 	t_texture	*tex_s;
 	t_texture	*tex_e;
 	t_texture	*tex_w;
 	t_texture	*tex_player;
 	t_texture	*tex_weapon;
+	t_texture	*wall_sprites[SPRITE_FRAMES_COUNT];
+	int			cur_wall_sprite;
 	int			floor_color;
 	int			ceiling_color;
 	char		**mp;
@@ -106,6 +112,7 @@ typedef struct s_data
 	int			endian;
 	int			key[100000];
 	float		weapon_offset;
+	long		last_sprite_update;
 	int			is_moving;
 	t_map		map;
 	t_player	player;
@@ -113,6 +120,9 @@ typedef struct s_data
 
 // map
 int				get_map_value(t_map *map_data, int x, int y);
+int				is_map_wall(t_map *map_data, int x, int y);
+int				is_wall(char c);
+
 void			draw_player(t_data *data);
 
 // game
@@ -146,6 +156,9 @@ void			put_pixel(t_data *data, int x, int y, int color);
 void			update_weapon_animation(t_data *data, float delta_time);
 void			draw_weapon(t_data *data);
 void			reset_weapon_animation(t_data *data);
+t_texture		*get_animated_sprite(t_texture **sprites, int frame, int frames_count);
+void			draw_sprite_column(t_data *data, int col, t_ray_hit hit);
+void			update_sprite_animation(t_data *data);
 
 // parser
 int				parse_file(const char *filename, t_data *data);

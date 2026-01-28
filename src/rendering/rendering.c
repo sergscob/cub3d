@@ -47,6 +47,9 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	int			texture_y;
 	t_texture	*wall_texture;
 
+	if (hit.wall_type == WALL_SPRITE)
+		return (draw_sprite_column(data, col, hit));
+
 	if (hit.distance < 0.05)
 		hit.distance = 0.05;
 	wall_height = (int)(SCREEN_HEIGHT / (hit.distance / 1));
@@ -135,7 +138,7 @@ void	raycast(t_data *data, double radian, t_ray_hit *hit)
 		step_y = 1;
 		side_dist_y = (map_y + 1.0 - data->player.y) * delta_dist_y;
 	}
-	while (get_map_value(&data->map, map_x, map_y) != WALL)
+	while (!is_map_wall(&data->map, map_x, map_y))
 	{
 		if (side_dist_x < side_dist_y)
 		{
@@ -150,6 +153,7 @@ void	raycast(t_data *data, double radian, t_ray_hit *hit)
 			side = 1;
 		}
 	}
+	hit->wall_type = get_map_value(&data->map, map_x, map_y);
 	if (side == 0)
 	{
 		hit->distance = (map_x - data->player.x + (1 - step_x) / 2) / dir_x;

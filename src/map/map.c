@@ -19,3 +19,13 @@ int	get_map_value(t_map *map_data, int x, int y)
 	else
 		return (map_data->mp[y][x]);
 }
+
+int is_map_wall(t_map *map_data, int x, int y)
+{
+	int	cell;
+
+	cell = get_map_value(map_data, x, y);
+	if (is_wall(cell))
+		return (1);
+	return (0);
+}

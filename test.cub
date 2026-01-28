@@ -3,6 +3,11 @@ SO ./assets/textures/xpm/S.xpm
 WE ./assets/textures/xpm/wall.xpm
 EA ./assets/textures/xpm/E.xpm
 
+SPR0 ./assets/textures/xpm/slime1.xpm
+SPR1 ./assets/textures/xpm/slime2.xpm
+SPR2 ./assets/textures/xpm/slime3.xpm
+SPR3 ./assets/textures/xpm/slime4.xpm
+
 F 100,100,100
 C 200,200,200
 

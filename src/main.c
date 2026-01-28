@@ -24,6 +24,8 @@ int	main(int argc, const char **argv)
 		return (ft_free_all_malloc(), 1);
 	if (init_mlx(&data) == SUCCESS)
 		mlx_loop(data.mlx);
+	else
+		printf("Can't init game\n");
 	close_game(&data);
 	return (0);
 }

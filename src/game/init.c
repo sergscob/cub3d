@@ -31,6 +31,7 @@ void	init_data(t_data *data)
 	data->map.mp = NULL;
 	data->map.w = 0;
 	data->map.h = 0;
+	data->map.cur_wall_sprite = 0;
 	data->player.x = -1.0f;
 	data->player.y = -1.0f;
 	data->player.dx = 0.0f;
@@ -41,6 +42,13 @@ void	init_data(t_data *data)
 	i = 0;
 	while (i < 100000)
 		data->key[i++] = 0;
+	i = 0;
+	while (i < SPRITE_FRAMES_COUNT)
+	{
+		data->map.wall_sprites_path[i] = NULL;
+		data->map.wall_sprites[i] = NULL;
+		i++;
+	}
 }
 
 t_bool	init_mlx(t_data *data)

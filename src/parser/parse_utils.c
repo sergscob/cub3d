@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parse_utils.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/27 16:20:53 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/27 16:20:54 by dgibrat          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../include/cub3d.h"
 
 static char	*skip_spaces(char *str)
@@ -31,6 +19,17 @@ static char	*get_path(char *line)
 		end++;
 	len = end - start;
 	return (ft_substr(start, 0, len));
+}
+
+static int	load_sprite_path(char *line, char *sprite_paths[SPRITE_FRAMES_COUNT])
+{
+	int		i;
+
+	i = line[0] - '0';
+	if (i < 0 || i >= SPRITE_FRAMES_COUNT)
+		return (ft_printf("Error\nBad frames count\n"), 0);
+	sprite_paths[i] = get_path(line + 1);
+	return (1);
 }
 
 static int	parse_color(char *line)
@@ -64,18 +63,13 @@ int	parse_element(char *line, t_map *map_data)
 	else if (ft_strncmp(line, "EA ", 3) == 0)
 		map_data->tex_e_path = get_path(line + 3);
 	else if (ft_strncmp(line, "F ", 2) == 0)
-	{
 		map_data->floor_color = parse_color(line + 2);
-		if (map_data->floor_color == -1)
-			return (ft_printf("Error\nInvalid floor color\n"), 0);
-	}
 	else if (ft_strncmp(line, "C ", 2) == 0)
-	{
 		map_data->ceiling_color = parse_color(line + 2);
-		if (map_data->ceiling_color == -1)
-			return (ft_printf("Error\nInvalid ceiling color\n"), 0);
-	}
+	else if (ft_strncmp(line, "SPR ", 3) == 0)
+		load_sprite_path(line+3, map_data->wall_sprites_path);
 	else
 		return (ft_printf("Error\nUnknown element\n"), 0);
 	return (1);
 }
+

@@ -51,16 +51,22 @@ void	free_texture(void *mlx, t_texture *tex)
 
 int	load_all_textures(t_data *data)
 {
+	int i;
 	data->map.tex_n = load_texture(data->mlx, data->map.tex_n_path);
 	data->map.tex_s = load_texture(data->mlx, data->map.tex_s_path);
 	data->map.tex_e = load_texture(data->mlx, data->map.tex_e_path);
 	data->map.tex_w = load_texture(data->mlx, data->map.tex_w_path);
-	data->map.tex_weapon = load_texture(data->mlx,
-			"assets/textures/xpm/weapon.xpm");
-	data->map.tex_player = load_texture(data->mlx,
-			"assets/textures/xpm/player.xpm");
-	if (!data->map.tex_n || !data->map.tex_s || !data->map.tex_e
-		|| !data->map.tex_w)
+	if (!data->map.tex_n || !data->map.tex_s
+		|| !data->map.tex_e || !data->map.tex_w)
 		return (0);
+	i = 0;
+	while (i < SPRITE_FRAMES_COUNT)
+	{
+		data->map.wall_sprites[i] = load_texture(data->mlx, data->map.wall_sprites_path[i]);
+		if (!data->map.wall_sprites[i])
+			return (printf("Can't load wall sprite %d\n", i), 0);
+		i++;
+	}
+	
 	return (1);
 }

@@ -46,7 +46,7 @@ void	draw_vision_map(t_data *data)
 		dir_y = sin(angle) / 2;
 		ray_x = data->player.x;
 		ray_y = data->player.y;
-		while (get_map_value(&data->map, ray_x, ray_y) != WALL)
+		while (!is_map_wall(&data->map, ray_x, ray_y))
 		{
 			screen_x = (int)((ray_x - data->player.x) * 25.0f + MINIMAP_SIZE
 					/ 2);
@@ -113,7 +113,7 @@ void	draw_map(t_data *data)
 			map_y = data->player.y + ((float)(y - (SCREEN_HEIGHT
 							- MINIMAP_SIZE)) - MINIMAP_SIZE / 2.0f) / 25.0f;
 			cell = get_map_value(&data->map, (int)map_x, (int)map_y);
-			if (cell == WALL)
+			if (is_wall(cell))
 				color = data->map.ceiling_color;
 			else if (cell == VIDE)
 				color = 0x00000000;

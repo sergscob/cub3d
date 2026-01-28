@@ -5,9 +5,15 @@ static int	is_player_char(char c)
 	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
 }
 
+int	is_wall(char c)
+{
+	return (c == WALL || c == WALL_SPRITE);
+}
+
+
 static int	is_valid_char(char c)
 {
-	return (c == '0' || c == WALL || c == VIDE || is_player_char(c));
+	return (c == '0' || is_wall(c) || c == VIDE || is_player_char(c));
 }
 
 static int	check_char(int x, int y, t_data *data)
@@ -58,9 +64,9 @@ static int	check_all_elements(t_map *map_data)
 		|| !map_data->tex_e_path || !map_data->tex_w_path)
 		return (0);
 	if (map_data->floor_color == -1)
-		return (0);
+		return (ft_printf("Error\nInvalid floor color\n"), 0);
 	if (map_data->ceiling_color == -1)
-		return (0);
+		return (ft_printf("Error\nInvalid ceiling color\n"), 0);
 	return (1);
 }
 

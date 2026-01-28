@@ -23,19 +23,19 @@ void	move_player_forward(t_data *data, float delta_time)
 	speed = 3.0f;
 	new_x = data->player.x + data->player.dx * delta_time * speed;
 	new_y = data->player.y + data->player.dy * delta_time * speed;
-	if (get_map_value(&data->map, new_x + margin, data->player.y
-			+ margin) != WALL && get_map_value(&data->map, new_x - margin,
-			data->player.y + margin) != WALL && get_map_value(&data->map, new_x
-			+ margin, data->player.y - margin) != WALL
-		&& get_map_value(&data->map, new_x - margin, data->player.y
-			- margin) != WALL)
+	if (!is_map_wall(&data->map, new_x + margin, data->player.y
+			+ margin) && !is_map_wall(&data->map, new_x - margin,
+			data->player.y + margin) && !is_map_wall(&data->map, new_x
+			+ margin, data->player.y - margin) 
+		&& !is_map_wall(&data->map, new_x - margin, data->player.y
+			- margin) )
 		data->player.x = new_x;
-	if (get_map_value(&data->map, data->player.x + margin, new_y
-			+ margin) != WALL && get_map_value(&data->map, data->player.x
-			- margin, new_y + margin) != WALL && get_map_value(&data->map,
-			data->player.x + margin, new_y - margin) != WALL
-		&& get_map_value(&data->map, data->player.x - margin, new_y
-			- margin) != WALL)
+	if (!is_map_wall(&data->map, data->player.x + margin, new_y
+			+ margin) && !is_map_wall(&data->map, data->player.x
+			- margin, new_y + margin) && !is_map_wall(&data->map,
+			data->player.x + margin, new_y - margin) 
+		&& !is_map_wall(&data->map, data->player.x - margin, new_y
+			- margin) )
 		data->player.y = new_y;
 }
 
@@ -50,19 +50,19 @@ void	move_player_backward(t_data *data, float delta_time)
 	speed = 3.0f;
 	new_x = data->player.x - data->player.dx * delta_time * speed;
 	new_y = data->player.y - data->player.dy * delta_time * speed;
-	if (get_map_value(&data->map, new_x + margin, data->player.y
-			+ margin) != WALL && get_map_value(&data->map, new_x - margin,
-			data->player.y + margin) != WALL && get_map_value(&data->map, new_x
-			+ margin, data->player.y - margin) != WALL
-		&& get_map_value(&data->map, new_x - margin, data->player.y
-			- margin) != WALL)
+	if (!is_map_wall(&data->map, new_x + margin, data->player.y
+			+ margin) && !is_map_wall(&data->map, new_x - margin,
+			data->player.y + margin) && !is_map_wall(&data->map, new_x
+			+ margin, data->player.y - margin) 
+		&& !is_map_wall(&data->map, new_x - margin, data->player.y
+			- margin) )
 		data->player.x = new_x;
-	if (get_map_value(&data->map, data->player.x + margin, new_y
-			+ margin) != WALL && get_map_value(&data->map, data->player.x
-			- margin, new_y + margin) != WALL && get_map_value(&data->map,
-			data->player.x + margin, new_y - margin) != WALL
-		&& get_map_value(&data->map, data->player.x - margin, new_y
-			- margin) != WALL)
+	if (!is_map_wall(&data->map, data->player.x + margin, new_y
+			+ margin) && !is_map_wall(&data->map, data->player.x
+			- margin, new_y + margin) && !is_map_wall(&data->map,
+			data->player.x + margin, new_y - margin) 
+		&& !is_map_wall(&data->map, data->player.x - margin, new_y
+			- margin))
 		data->player.y = new_y;
 }
 

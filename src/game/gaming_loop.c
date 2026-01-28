@@ -22,6 +22,7 @@ int	game_loop(t_data *data)
 	draw_view(data);
 	draw_map(data);
 	update_weapon_animation(data, delta_time);
+	update_sprite_animation(data);
 	draw_player(data);
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 	string_fps = get_fps();
