@@ -15,25 +15,16 @@
 void	update_weapon_animation(t_data *data, float delta_time)
 {
 	static float	animation_time = 0;
-	float			amount;
-
-	if (!data || !data->map.tex_weapon)
-		return ;
 
 	if (data->is_moving)
 		animation_time += delta_time;
 	else
 		animation_time = 0;
-
-	amount = sinf(animation_time * 10.47f) * 10.0f;
-	data->weapon_offset = amount;
+	data->weapon_offset = sinf(animation_time * 10) * 10.0f;
 }
 
 void	reset_weapon_animation(t_data *data)
 {
-	if (data)
-	{
-		data->weapon_offset = 0.0f;
-		data->is_moving = 0;
-	}
+	data->weapon_offset = 0.0f;
+	data->is_moving = 0;
 }
