@@ -13,11 +13,13 @@
 #include "../../include/cub3d.h"
 #include <stdlib.h>
 
-static void	turn_monster_random(t_monster *monster)
+static void	turn_monster_random(t_monster *monster, int back)
 {
 	float	angle;
 	
-	angle = (float)rand() / (float)RAND_MAX * PI - PI/2;
+	angle = (float)rand() / (float)RAND_MAX * PI/2 - PI/4;
+	if (back)
+		angle += PI;
 	monster->dx = cosf(angle);
 	monster->dy = sinf(angle);
 	monster->next_turn_time = (float)rand() / (float)RAND_MAX * 20 + 10;
@@ -38,12 +40,12 @@ void	init_monster(t_data *data)
 			{
 				data->map.monster.x = x + 0.5f;
 				data->map.monster.y = y + 0.5f;
-				data->map.monster.dx = 1.0f;
+				data->map.monster.dx = -1.0f;
 				data->map.monster.dy = 0.0f;
 				data->map.monster.next_turn_time = 1;
 				data->map.monster.active = 1;
 				data->map.mp[y][x] = '0';
-				turn_monster_random(&data->map.monster);
+				turn_monster_random(&data->map.monster, 0);
 				return ;
 			}
 			x++;
@@ -82,7 +84,7 @@ void	update_monster(t_data *data, float delta_time)
 	
 	monster->next_turn_time -= delta_time;
 	if (monster->next_turn_time <= 0 || (float)rand() / (float)RAND_MAX < MONSTER_TURN_CHANCE)
-		turn_monster_random(monster);
+		turn_monster_random(monster, 0);
 	
 	new_x = monster->x + monster->dx * MONSTER_SPEED * delta_time;
 	new_y = monster->y + monster->dy * MONSTER_SPEED * delta_time;
@@ -93,7 +95,7 @@ void	update_monster(t_data *data, float delta_time)
 		monster->y = new_y;
 	}
 	else
-		turn_monster_random(monster);
+		turn_monster_random(monster, 1);
 }
 
 void	draw_monster(t_data *data)

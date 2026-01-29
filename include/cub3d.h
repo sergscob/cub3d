@@ -36,7 +36,7 @@
 
 # define PLAYER_MARK 2
 # define SPRITE_FRAMES_COUNT 4
-# define MONSTER_SPEED 0.4f
+# define MONSTER_SPEED 0.5f
 # define MONSTER_TURN_CHANCE 0.01f
 
 # include "../libft/include/libft.h"
