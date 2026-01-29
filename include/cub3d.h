@@ -42,6 +42,7 @@
 # define SPRITE_FRAMES_COUNT 4
 # define MONSTER_SPEED 0.5f
 # define MONSTER_TURN_CHANCE 0.01f
+# define MONSTER_RADIUS 0.3f
 
 # include "../libft/include/libft.h"
 # include "../minilibx-linux/mlx.h"
@@ -172,7 +173,6 @@ void			toggle_door(t_data *data);
 // monster
 void			init_monster(t_data *data);
 void			update_monster(t_data *data, float delta_time);
-void			calcul_monster(t_data *data, t_ray_hit *hit);
 void			turn_monster_random(t_monster *monster, int back);
 
 // player
@@ -204,7 +204,8 @@ void			update_sprite_animation(t_data *data);
 int				get_wall_color(t_direction direction);
 void			draw_player(t_data *data);
 void			raycast(t_data *data, float radian, t_ray_hit *hit);
-void			draw_monster(t_data *data, int index);
+void			draw_monster(t_data *data);
+void			draw_view(t_data *data);
 
 // parser
 int				parse_file(const char *filename, t_data *data);

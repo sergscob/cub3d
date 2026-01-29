@@ -14,15 +14,15 @@
 
 int	game_loop(t_data *data)
 {
-	char	*string_fps;
-	float	delta_time;
+	char *string_fps;
+	float delta_time;
 
 	delta_time = get_delta_time();
 	move_player(data, delta_time);
 	update_monster(data, delta_time);
-	calcul_view(data);
-	// draw_monster(data);
+	draw_view(data);
 	draw_map(data);
+	draw_monster(data);
 	update_weapon_animation(data, delta_time);
 	update_sprite_animation(data);
 	draw_player(data);
