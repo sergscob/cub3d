@@ -185,7 +185,7 @@ void			draw_weapon(t_data *data);
 void			reset_weapon_animation(t_data *data);
 t_texture		*get_animated_sprite(t_texture **sprites, int frame);
 void			update_sprite_animation(t_data *data);
-
+void			raycast(t_data *data, double radian, t_ray_hit *hit);
 // parser
 int				parse_file(const char *filename, t_data *data);
 int				parse_map_lines(int fd, t_data *data);
