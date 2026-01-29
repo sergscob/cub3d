@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:14:45 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 11:36:49 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 16:17:02 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ int	game_loop(t_data *data)
 	delta_time = get_delta_time();
 	move_player(data, delta_time);
 	update_monster(data, delta_time);
-	draw_view(data);
+	calcul_view(data);
+	// draw_monster(data);
 	draw_map(data);
-	draw_monster(data);
 	update_weapon_animation(data, delta_time);
 	update_sprite_animation(data);
 	draw_player(data);

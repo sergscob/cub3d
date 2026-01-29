@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 12:11:52 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 14:48:08 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	is_wall(char c)
 int	is_valid_char(char c)
 {
 	return (c == '0' || is_wall(c) || c == VIDE || is_player_char(c)
-		|| c == DOOR_CLOSED || c == DOOR_OPEN);
+		|| c == DOOR_CLOSED || c == DOOR_OPEN || c == 'M');
 }
 
 int	get_map_value(t_map *map_data, int x, int y)

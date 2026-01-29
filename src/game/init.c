@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 12:09:17 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 15:06:20 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,37 @@ static void	init_map(t_data *data)
 	data->map.cur_wall_sprite = 0;
 }
 
+void	init_monster(t_data *data)
+{
+	int	x;
+	int	y;
+
+	y = 0;
+	while (y < data->map.h)
+	{
+		x = 0;
+		while (x < data->map.w)
+		{
+			if (data->map.mp[y][x] == 'M')
+			{
+				data->map.monster.x = x + 0.5f;
+				data->map.monster.y = y + 0.5f;
+				data->map.monster.dx = -1.0f;
+				data->map.monster.dy = 0.0f;
+				data->map.monster.next_turn_time = 1;
+				data->map.monster.active = 1;
+				data->map.mp[y][x] = '0';
+				turn_monster_random(&data->map.monster, 0);
+				data->size_draw_tab++;
+				return ;
+			}
+			x++;
+		}
+		y++;
+	}
+	data->map.monster.active = 0;
+}
+
 static void	init_player(t_data *data)
 {
 	data->player.x = -1.0f;
@@ -53,6 +84,8 @@ void	init_data(t_data *data)
 	init_map(data);
 	init_player(data);
 	data->last_sprite_update = 0;
+	data->draw_tab = NULL;
+	data->size_draw_tab = SCREEN_WIDTH;
 	i = 0;
 	while (i < 100000)
 		data->key[i++] = 0;

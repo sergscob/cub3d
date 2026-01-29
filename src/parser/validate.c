@@ -6,28 +6,11 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:39:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 14:44:29 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 14:48:13 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
-
-static int	is_player_char(char c)
-{
-	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
-}
-
-int	is_wall(char c)
-{
-	return (c == WALL || c == WALL_SPRITE || c == DOOR_CLOSED);
-}
-
-
-static int	is_valid_char(char c)
-{
-	return (c == '0' || is_wall(c) || c == VIDE || is_player_char(c) || 
-			c == DOOR_CLOSED || c == DOOR_OPEN || c == 'M');
-}
 
 static int	check_char(int x, int y, t_data *data)
 {

@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 14:46:22 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 16:36:49 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,8 @@ typedef struct s_ray_hit
 	float		hit_x;
 	float		hit_y;
 	int			wall_type;
+	int			screen_x;
+	float		angle_to_monster;
 }				t_ray_hit;
 
 typedef struct s_texture
@@ -99,7 +101,6 @@ typedef struct s_monster
 
 typedef struct s_map
 {
-	int			map_size;
 	char		*tex_n_path;
 	char		*tex_s_path;
 	char		*tex_e_path;
@@ -124,6 +125,13 @@ typedef struct s_map
 	int			h;
 }				t_map;
 
+typedef struct s_draw
+{
+	t_ray_hit	*hit;
+	char		type;
+	int			col;
+}				t_draw;
+
 typedef struct s_data
 {
 	void		*mlx;
@@ -137,6 +145,8 @@ typedef struct s_data
 	float		weapon_offset;
 	long		last_sprite_update;
 	int			is_moving;
+	t_draw		**draw_tab;
+	int			size_draw_tab;
 	t_map		map;
 	t_player	player;
 }				t_data;
@@ -162,7 +172,8 @@ void			toggle_door(t_data *data);
 // monster
 void			init_monster(t_data *data);
 void			update_monster(t_data *data, float delta_time);
-void			draw_monster(t_data *data);
+void			calcul_monster(t_data *data, t_ray_hit *hit);
+void			turn_monster_random(t_monster *monster, int back);
 
 // player
 void			move_player(t_data *data, float delta_time);
@@ -184,7 +195,7 @@ t_texture		*load_texture(void *mlx, const char *path);
 int				get_texture_pixel(t_texture *tex, int x, int y);
 int				load_all_textures(t_data *data);
 void			draw_map(t_data *data);
-void			draw_view(t_data *data);
+void			calcul_view(t_data *data);
 void			put_pixel(t_data *data, int x, int y, int color);
 void			update_weapon_animation(t_data *data, float delta_time);
 void			reset_weapon_animation(t_data *data);
@@ -192,6 +203,8 @@ t_texture		*get_animated_sprite(t_texture **sprites, int frame);
 void			update_sprite_animation(t_data *data);
 int				get_wall_color(t_direction direction);
 void			draw_player(t_data *data);
+void			raycast(t_data *data, float radian, t_ray_hit *hit);
+void			draw_monster(t_data *data, int index);
 
 // parser
 int				parse_file(const char *filename, t_data *data);
