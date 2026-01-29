@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 11:00:10 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 14:44:01 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,13 @@ int	load_all_textures(t_data *data)
 	}
 	data->map.tex_weapon = load_texture(data->mlx,
 			"assets/textures/xpm/weapon.xpm");
-	data->map.tex_player = load_texture(data->mlx,
-			"assets/textures/xpm/player.xpm");
+	data->map.tex_monster[0] = load_texture(data->mlx,
+			"assets/textures/xpm/cr1.xpm");
+	data->map.tex_monster[1] = load_texture(data->mlx,
+			"assets/textures/xpm/cr2.xpm");
+	data->map.tex_monster[2] = load_texture(data->mlx,
+			"assets/textures/xpm/cr3.xpm");
+	data->map.tex_monster[3] = load_texture(data->mlx,
+			"assets/textures/xpm/cr4.xpm");
 	return (1);
 }
