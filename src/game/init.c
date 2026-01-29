@@ -6,16 +6,14 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 10:07:16 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 12:09:17 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-void	init_data(t_data *data)
+static void	init_map(t_data *data)
 {
-	int	i;
-
 	data->map.tex_n_path = NULL;
 	data->map.tex_s_path = NULL;
 	data->map.tex_w_path = NULL;
@@ -34,6 +32,10 @@ void	init_data(t_data *data)
 	data->map.w = 0;
 	data->map.h = 0;
 	data->map.cur_wall_sprite = 0;
+}
+
+static void	init_player(t_data *data)
+{
 	data->player.x = -1.0f;
 	data->player.y = -1.0f;
 	data->player.dx = 0.0f;
@@ -41,6 +43,14 @@ void	init_data(t_data *data)
 	data->player.radian = 0.0f;
 	data->weapon_offset = 0.0f;
 	data->is_moving = 0;
+}
+
+void	init_data(t_data *data)
+{
+	int	i;
+
+	init_map(data);
+	init_player(data);
 	data->last_sprite_update = 0;
 	i = 0;
 	while (i < 100000)

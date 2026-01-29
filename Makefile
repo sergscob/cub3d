@@ -6,7 +6,7 @@
 #    By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 12:35:08 by dgibrat           #+#    #+#              #
-#    Updated: 2026/01/27 16:38:33 by dgibrat          ###   ########.fr        #
+#    Updated: 2026/01/29 11:41:39 by dgibrat          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,10 +23,10 @@ SRCPATH = src
 SRCFILE = main.c \
 game/fps.c game/gaming_loop.c game/init.c game/close_game.c game/door.c \
 hook/key_hook.c map/map.c \
-player/player.c player/move_player.c \
+player/player.c player/move_player.c player/move_vision.c \
 rendering/rendering.c rendering/rendering_utils.c rendering/minimap.c rendering/animation.c \
 parser/parse_map.c parser/parse_utils.c parser/parser.c parser/validate.c \
-rendering/texture.c rendering/load_textures.c
+rendering/texture.c rendering/load_textures.c rendering/player.c
 
 SRC = $(addprefix $(SRCPATH)/, $(SRCFILE))
 

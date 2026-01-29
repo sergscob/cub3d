@@ -6,11 +6,27 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/26 14:10:37 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 12:11:52 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
+
+int	is_player_char(char c)
+{
+	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
+}
+
+int	is_wall(char c)
+{
+	return (c == WALL || c == WALL_SPRITE || c == DOOR_CLOSED);
+}
+
+int	is_valid_char(char c)
+{
+	return (c == '0' || is_wall(c) || c == VIDE || is_player_char(c)
+		|| c == DOOR_CLOSED || c == DOOR_OPEN);
+}
 
 int	get_map_value(t_map *map_data, int x, int y)
 {
@@ -20,7 +36,7 @@ int	get_map_value(t_map *map_data, int x, int y)
 		return (map_data->mp[y][x]);
 }
 
-int is_map_wall(t_map *map_data, int x, int y)
+int	is_map_wall(t_map *map_data, int x, int y)
 {
 	int	cell;
 

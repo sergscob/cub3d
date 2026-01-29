@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 09:56:38 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 12:04:01 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,8 +131,8 @@ typedef struct s_data
 int				get_map_value(t_map *map_data, int x, int y);
 int				is_map_wall(t_map *map_data, int x, int y);
 int				is_wall(char c);
-
-void			draw_player(t_data *data);
+int				is_valid_char(char c);
+int				is_player_char(char c);
 
 // game
 char			*get_fps(void);
@@ -153,6 +153,7 @@ void			move_player_left(t_data *data, float delta_time);
 void			move_player_right(t_data *data, float delta_time);
 void			turn_player_left(t_data *data, float delta_time);
 void			turn_player_right(t_data *data, float delta_time);
+int				set_player_position(t_data *data, char cardinal, int x, int y);
 
 // hook
 int				key_press(int key, t_data *data);
@@ -161,18 +162,17 @@ int				mouse_hook(int x, int y, t_data *data);
 
 // rendering
 t_texture		*load_texture(void *mlx, const char *path);
-void			free_texture(void *mlx, t_texture *tex);
 int				get_texture_pixel(t_texture *tex, int x, int y);
 int				load_all_textures(t_data *data);
-void			draw_vision_map(t_data *data);
 void			draw_map(t_data *data);
 void			draw_view(t_data *data);
 void			put_pixel(t_data *data, int x, int y, int color);
 void			update_weapon_animation(t_data *data, float delta_time);
-void			draw_weapon(t_data *data);
 void			reset_weapon_animation(t_data *data);
 t_texture		*get_animated_sprite(t_texture **sprites, int frame);
 void			update_sprite_animation(t_data *data);
+int				get_wall_color(t_direction direction);
+void			draw_player(t_data *data);
 
 // parser
 int				parse_file(const char *filename, t_data *data);

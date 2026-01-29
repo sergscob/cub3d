@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 10:00:26 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 11:00:10 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,14 +40,14 @@ t_texture	*load_texture(void *mlx, const char *path)
 	return (tex);
 }
 
-void	free_texture(void *mlx, t_texture *tex)
-{
-	if (!tex)
-		return ;
-	if (tex->img && mlx)
-		mlx_destroy_image(mlx, tex->img);
-	ft_free_malloc(tex);
-}
+// void	free_texture(void *mlx, t_texture *tex)
+// {
+// 	if (!tex)
+// 		return ;
+// 	if (tex->img && mlx)
+// 		mlx_destroy_image(mlx, tex->img);
+// 	ft_free_malloc(tex);
+// }
 
 int	load_all_textures(t_data *data)
 {

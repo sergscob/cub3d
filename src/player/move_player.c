@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:56:20 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 09:32:56 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 11:37:09 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,28 +116,4 @@ void	move_player_left(t_data *data, float delta_time)
 		&& !is_map_wall(&data->map, data->player.x + margin, new_y - margin)
 		&& !is_map_wall(&data->map, data->player.x - margin, new_y - margin))
 		data->player.y = new_y;
-}
-
-void	turn_player_left(t_data *data, float delta_time)
-{
-	float	rotation_speed;
-
-	rotation_speed = 1.5f;
-	data->player.radian -= rotation_speed * delta_time;
-	if (data->player.radian < 0)
-		data->player.radian += 2.0f * PI;
-	data->player.dx = cos(data->player.radian);
-	data->player.dy = sin(data->player.radian);
-}
-
-void	turn_player_right(t_data *data, float delta_time)
-{
-	float	rotation_speed;
-
-	rotation_speed = 1.5f;
-	data->player.radian += rotation_speed * delta_time;
-	if (data->player.radian > 2.0f * PI)
-		data->player.radian -= 2.0f * PI;
-	data->player.dx = cos(data->player.radian);
-	data->player.dy = sin(data->player.radian);
 }

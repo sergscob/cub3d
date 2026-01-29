@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:14:45 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 10:03:19 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 11:36:49 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	game_loop(t_data *data)
 {
-	char *string_fps;
-	float delta_time;
+	char	*string_fps;
+	float	delta_time;
 
 	delta_time = get_delta_time();
 	move_player(data, delta_time);

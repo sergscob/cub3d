@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/29 10:26:56 by dgibrat           #+#    #+#             */
+/*   Updated: 2026/01/29 10:26:57 by dgibrat          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../include/cub3d.h"
 
 static char	*skip_spaces(char *str)
@@ -21,9 +33,10 @@ static char	*get_path(char *line)
 	return (ft_substr(start, 0, len));
 }
 
-static int	load_sprite_path(char *line, char *sprite_paths[SPRITE_FRAMES_COUNT])
+static int	load_sprite_path(char *line,
+		char *sprite_paths[SPRITE_FRAMES_COUNT])
 {
-	int		i;
+	int	i;
 
 	i = line[0] - '0';
 	if (i < 0 || i >= SPRITE_FRAMES_COUNT)
@@ -69,9 +82,8 @@ int	parse_element(char *line, t_map *map_data)
 	else if (ft_strncmp(line, "C ", 2) == 0)
 		map_data->ceiling_color = parse_color(line + 2);
 	else if (ft_strncmp(line, "SPR", 3) == 0)
-		load_sprite_path(line+3, map_data->wall_sprites_path);
+		load_sprite_path(line + 3, map_data->wall_sprites_path);
 	else
 		return (ft_printf("Error\nUnknown element\n"), 0);
 	return (1);
 }
-

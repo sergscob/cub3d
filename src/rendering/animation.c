@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   weapon_animation.c                                 :+:      :+:    :+:   */
+/*   animation.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/28 18:00:00 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 12:12:34 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,19 +34,22 @@ void	update_sprite_animation(t_data *data)
 	struct timeval	current_time;
 	long			elapsed_ms;
 	long			update_interval;
+	long			current_ms;
 
 	gettimeofday(&current_time, NULL);
 	if (data->last_sprite_update == 0)
 	{
-		data->last_sprite_update = current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
+		data->last_sprite_update = current_time.tv_sec * 1000
+			+ current_time.tv_usec / 1000;
 		return ;
 	}
-	long current_ms = current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
+	current_ms = current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
 	elapsed_ms = current_ms - data->last_sprite_update;
 	update_interval = 250;
 	if (elapsed_ms >= update_interval)
 	{
-		// printf("elapsed_ms = %ld data->map.cur_wall_sprite=%d\n", elapsed_ms, data->map.cur_wall_sprite);
+		// printf("elapsed_ms = %ld data->map.cur_wall_sprite=%d\n", elapsed_ms,
+		//	data->map.cur_wall_sprite);
 		data->map.cur_wall_sprite++;
 		if (data->map.cur_wall_sprite >= SPRITE_FRAMES_COUNT)
 			data->map.cur_wall_sprite = 0;

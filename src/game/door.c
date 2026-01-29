@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/28 18:00:00 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 11:36:42 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,11 @@ void	get_door_in_front(t_data *data, int *door_x, int *door_y)
 	distance = 1.0f;
 	check_x = (int)(data->player.x + data->player.dx * distance);
 	check_y = (int)(data->player.y + data->player.dy * distance);
-	if (check_x < 0 || check_x >= data->map.w || 
-		check_y < 0 || check_y >= data->map.h)
+	if (check_x < 0 || check_x >= data->map.w || check_y < 0
+		|| check_y >= data->map.h)
 		return ;
-	if (data->map.mp[check_y][check_x] == DOOR_CLOSED ||
-		data->map.mp[check_y][check_x] == DOOR_OPEN)
+	if (data->map.mp[check_y][check_x] == DOOR_CLOSED
+		|| data->map.mp[check_y][check_x] == DOOR_OPEN)
 	{
 		*door_x = check_x;
 		*door_y = check_y;
@@ -47,4 +47,3 @@ void	toggle_door(t_data *data)
 	else if (data->map.mp[door_y][door_x] == DOOR_OPEN)
 		data->map.mp[door_y][door_x] = DOOR_CLOSED;
 }
-

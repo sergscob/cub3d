@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:20:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/27 20:21:59 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 10:52:29 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,47 +36,39 @@ static void	normalize_map_width(t_map *map_data)
 	}
 }
 
-// void	calculate_map_size(t_map *map)
-// {
-// 	int	max_size;
-// 	int	step;
+static int	get_map_line(int fd, t_data *data, int *count)
+{
+	char	*line;
+	int		len;
 
-// 	max_size = map->w;
-// 	if (map->h > max_size)
-// 		max_size = map->h;
-// 	step = MINIMAP_SIZE;
-// 	map->minimap_w = step * map->w;
-// 	map->minimap_h = step * map->h;
-// 	// printf("Map size: %dx%d, Minimap size: %dx%d, Step: %d\n",
-// 	// 	map->w, map->h, map->minimap_w, map->minimap_h, step);
-// 	// 	exit(0);
-// }
+	line = get_next_line(fd, 0);
+	if (!line || line[0] == 0 || (line[0] == '\n' && *count))
+		return (1);
+	if (line[0] == '\n' && !(*count))
+		return (0);
+	len = ft_strlen(line);
+	if (line[len - 1] == '\n')
+		line[len - 1] = '\0';
+	data->map.mp = (char **)ft_realloc(data->map.mp, sizeof(char *) * *count,
+			sizeof(char *) * (*count + 2));
+	if (!data->map.mp)
+		return (ft_printf("Error\nMemory reallocation failed\n"), 0);
+	data->map.mp[*count] = line;
+	if ((int)ft_strlen(line) > data->map.w)
+		data->map.w = ft_strlen(line);
+	(*count)++;
+	return (0);
+}
 
 int	parse_map_lines(int fd, t_data *data)
 {
-	char	*line;
-	int		count;
-	int		len;
+	int	count;
 
 	count = 0;
 	while (1)
 	{
-		line = get_next_line(fd, 0);
-		if (!line || line[0] == 0 || (line[0] == '\n' && count))
+		if (get_map_line(fd, data, &count))
 			break ;
-		if (line[0] == '\n' && !count)
-			continue ;
-		len = ft_strlen(line);
-		if (line[len - 1] == '\n')
-			line[len - 1] = '\0';
-		data->map.mp = (char **)ft_realloc(data->map.mp, sizeof(char *) * count,
-				sizeof(char *) * (count + 2));
-		if (!data->map.mp)
-			return (ft_printf("Error\nMemory reallocation failed\n"), 0);
-		data->map.mp[count] = line;
-		if ((int)ft_strlen(line) > data->map.w)
-			data->map.w = ft_strlen(line);
-		count++;
 	}
 	if (count == 0)
 		return (ft_printf("Error\nNo map found\n"), 0);
