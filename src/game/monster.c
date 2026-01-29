@@ -117,6 +117,12 @@ void	draw_monster(t_data *data)
 	int			texture_x;
 	int			texture_y;
 	int			color;
+	int			x;
+	int			x_draw;
+	int			sprite_w;
+	float		ray_distance;
+	t_ray_hit	hit;
+	double		ray_angle;
 
 	monster = &data->map.monster;
 	if (!monster->active || !data->map.tex_monster[0])
@@ -136,8 +142,6 @@ void	draw_monster(t_data *data)
 		angle_diff -= 2 * PI;
 	while (angle_diff < -PI)
 		angle_diff += 2 * PI;
-
-	// printf("monster draw andge %f\n", angle_diff);
 		
 	if (fabsf(angle_diff) > 0.4f)
 		return ;
@@ -148,29 +152,42 @@ void	draw_monster(t_data *data)
 	
 	screen_x = (int)((angle_diff / 0.8f + 0.5f) * SCREEN_WIDTH);
 	
-	int sprite_w = sprite_height;
+	sprite_w = sprite_height;
 	texture_x = data->map.tex_monster[data->map.cur_wall_sprite]->width / 2;
-	int x;
-	for (x = 0; x < sprite_w ; x++)
+	
+	x = 0;
+	while (x < sprite_w)
 	{
 		y = sprite_start;
-		texture_x = ((float)x / (float)sprite_w) * data->map.tex_monster[data->map.cur_wall_sprite]->width  ;
-		int x_draw =  x - sprite_w/2 + screen_x;
-		// printf("monster draw y=%d texture_x= %d screen_x=%d\n", y, texture_x, x_draw);
-		while (y < sprite_end)
+		texture_x = ((float)x / (float)sprite_w) * data->map.tex_monster[data->map.cur_wall_sprite]->width;
+		x_draw = x - sprite_w / 2 + screen_x;
+		
+		if (x_draw >= 0 && x_draw < SCREEN_WIDTH)
 		{
-			if (y >= 0 && y < SCREEN_HEIGHT && screen_x >= 0 && screen_x < SCREEN_WIDTH)
+			ray_angle = data->player.radian + (angle_diff / 0.8f * (0.4f / SCREEN_WIDTH) * (x - sprite_w / 2));
+			raycast(data, ray_angle, &hit);
+			ray_distance = hit.distance;
+			
+			y = sprite_start;
+			while (y < sprite_end)
 			{
-				texture_y = (int)(((y - sprite_start) / (float)sprite_height) 
-							* data->map.tex_monster[data->map.cur_wall_sprite]->height);
-				if (texture_y >= 0 && texture_y < data->map.tex_monster[data->map.cur_wall_sprite]->height)
+				if (y >= 0 && y < SCREEN_HEIGHT)
 				{
-					color = get_texture_pixel(data->map.tex_monster[data->map.cur_wall_sprite], texture_x, texture_y);
-					if ((color & 0x00FFFFFF) != 0)
-						put_pixel(data, x_draw, y+50, color);
+					texture_y = (int)(((y - sprite_start) / (float)sprite_height) 
+								* data->map.tex_monster[data->map.cur_wall_sprite]->height);
+					if (texture_y >= 0 && texture_y < data->map.tex_monster[data->map.cur_wall_sprite]->height)
+					{
+						color = get_texture_pixel(data->map.tex_monster[data->map.cur_wall_sprite], texture_x, texture_y);
+						if ((color & 0x00FFFFFF) != 0)
+						{
+							if (distance < ray_distance)
+								put_pixel(data, x_draw, y + 50, color);
+						}
+					}
 				}
+				y++;
 			}
-			y++;
 		}
+		x++;
 	}
 }
