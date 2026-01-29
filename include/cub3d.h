@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/27 23:04:57 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 09:56:38 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,12 @@
 # define DOWN_ARROW 65364
 # define LEFT_ARROW 65361
 # define RIGHT_ARROW 65363
+# define W_KEY 119
+# define S_KEY 115
+# define A_KEY 97
+# define D_KEY 100
+# define E_KEY 101
 # define ESC_KEY 65307
-# define O_KEY 111
 
 # define WALL ('1')
 # define WALL_SPRITE ('2')
@@ -89,7 +93,7 @@ typedef struct s_map
 	char		*tex_e_path;
 	char		*tex_w_path;
 	char		*tex_door_path;
-	char 		*wall_sprites_path[SPRITE_FRAMES_COUNT];
+	char		*wall_sprites_path[SPRITE_FRAMES_COUNT];
 	t_texture	*tex_n;
 	t_texture	*tex_s;
 	t_texture	*tex_e;
@@ -145,12 +149,15 @@ void			toggle_door(t_data *data);
 void			move_player(t_data *data, float delta_time);
 void			move_player_forward(t_data *data, float delta_time);
 void			move_player_backward(t_data *data, float delta_time);
+void			move_player_left(t_data *data, float delta_time);
+void			move_player_right(t_data *data, float delta_time);
 void			turn_player_left(t_data *data, float delta_time);
 void			turn_player_right(t_data *data, float delta_time);
 
 // hook
 int				key_press(int key, t_data *data);
 int				key_release(int key, t_data *data);
+int				mouse_hook(int x, int y, t_data *data);
 
 // rendering
 t_texture		*load_texture(void *mlx, const char *path);

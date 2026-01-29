@@ -1,4 +1,4 @@
-1. fish eye
-2. The W, A, S, and D keys must allow you to move the point of view through the maze.
+2. Closing door
 3. separer bonus (?)
 4. norm
+5. Animated sprite

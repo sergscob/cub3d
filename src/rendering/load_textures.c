@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/27 22:28:53 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 10:00:26 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,24 +51,28 @@ void	free_texture(void *mlx, t_texture *tex)
 
 int	load_all_textures(t_data *data)
 {
-	int i;
+	int	i;
+
 	data->map.tex_n = load_texture(data->mlx, data->map.tex_n_path);
 	data->map.tex_s = load_texture(data->mlx, data->map.tex_s_path);
 	data->map.tex_e = load_texture(data->mlx, data->map.tex_e_path);
 	data->map.tex_w = load_texture(data->mlx, data->map.tex_w_path);
-	if (!data->map.tex_n || !data->map.tex_s
-		|| !data->map.tex_e || !data->map.tex_w)
+	if (!data->map.tex_n || !data->map.tex_s || !data->map.tex_e
+		|| !data->map.tex_w)
 		return (0);
 	data->map.tex_door = load_texture(data->mlx, data->map.tex_door_path);
-
 	i = 0;
 	while (i < SPRITE_FRAMES_COUNT)
 	{
-		data->map.wall_sprites[i] = load_texture(data->mlx, data->map.wall_sprites_path[i]);
+		data->map.wall_sprites[i] = load_texture(data->mlx,
+				data->map.wall_sprites_path[i]);
 		if (!data->map.wall_sprites[i])
 			return (printf("Can't load wall sprite %d\n", i), 0);
 		i++;
 	}
-	data->map.tex_weapon = load_texture(data->mlx, "assets/textures/xpm/weapon.xpm");	
+	data->map.tex_weapon = load_texture(data->mlx,
+			"assets/textures/xpm/weapon.xpm");
+	data->map.tex_player = load_texture(data->mlx,
+			"assets/textures/xpm/player.xpm");
 	return (1);
 }

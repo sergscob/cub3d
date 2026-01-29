@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:28:45 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/27 16:48:35 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 10:01:51 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,10 @@ int	close_game(t_data *data)
 	mlx_destroy_image(data->mlx, data->map.tex_s->img);
 	mlx_destroy_image(data->mlx, data->map.tex_e->img);
 	mlx_destroy_image(data->mlx, data->map.tex_w->img);
+	if (data->map.tex_weapon)
+		mlx_destroy_image(data->mlx, data->map.tex_weapon->img);
+	if (data->map.tex_player)
+		mlx_destroy_image(data->mlx, data->map.tex_player->img);
 	mlx_destroy_window(data->mlx, data->win);
 	mlx_destroy_display(data->mlx);
 	free(data->mlx);
@@ -57,7 +61,6 @@ void	free_map_data(t_data *data)
 		free_texture(data->mlx, data->map.tex_e);
 	if (data->map.tex_w)
 		free_texture(data->mlx, data->map.tex_w);
-
 	i = 0;
 	while (i < SPRITE_FRAMES_COUNT)
 	{
@@ -67,5 +70,4 @@ void	free_map_data(t_data *data)
 			free_texture(data->mlx, data->map.wall_sprites[i]);
 		i++;
 	}
-
 }

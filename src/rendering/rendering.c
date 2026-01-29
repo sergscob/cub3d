@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:54 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/27 20:00:30 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 08:42:29 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,11 +58,13 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	// 	return ;
 	// if (mur_end > SCREEN_HEIGHT)
 	// 	return ;
-
-	if (hit.wall_type == WALL_SPRITE) {
-		wall_texture = get_animated_sprite(data->map.wall_sprites, data->map.cur_wall_sprite);
-			// printf("data->map.cur_wall_sprite = %d\n", data->map.cur_wall_sprite);
-		}
+	if (hit.wall_type == WALL_SPRITE)
+	{
+		wall_texture = get_animated_sprite(data->map.wall_sprites,
+				data->map.cur_wall_sprite);
+		// printf("data->map.cur_wall_sprite = %d\n",
+		//	data->map.cur_wall_sprite);
+	}
 	else if (hit.wall_type == DOOR_CLOSED)
 		wall_texture = data->map.tex_door;
 	else if (hit.direction == NORTH)
@@ -75,12 +77,13 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 		wall_texture = data->map.tex_w;
 	/* plafond */
 	y = 0;
-	while(y < mur_start)
+	while (y < mur_start)
 		put_pixel(data, col, y++, data->map.ceiling_color);
 	y = mur_start;
 	while (y < mur_end)
 	{
-		if (y > SCREEN_HEIGHT || y < 0) {
+		if (y > SCREEN_HEIGHT || y < 0)
+		{
 			y++;
 			continue ;
 		}
@@ -115,11 +118,21 @@ void	raycast(t_data *data, double radian, t_ray_hit *hit)
 	int		step_x;
 	int		step_y;
 	int		side;
+	float	radian_diff;
 
 	dir_x = cos(radian);
 	dir_y = sin(radian);
 	map_x = (int)data->player.x;
 	map_y = (int)data->player.y;
+	if (radian < 0)
+		radian += 2.0f * PI;
+	if (radian > 2.0f * PI)
+		radian -= 2.0f * PI;
+	radian_diff = data->player.radian - radian;
+	if (radian_diff > 2.0f * PI)
+		radian_diff -= 2.0f * PI;
+	if (radian_diff > 2.0f * PI)
+		radian_diff -= 2.0f * PI;
 	if (dir_x == 0.0f)
 		delta_dist_x = __FLT_MAX__;
 	else
@@ -127,7 +140,7 @@ void	raycast(t_data *data, double radian, t_ray_hit *hit)
 	if (dir_y == 0.0f)
 		delta_dist_y = __FLT_MAX__;
 	else
-		delta_dist_y = fabs(1 / dir_y);
+		delta_dist_y = ft_absf(1 / dir_y);
 	if (dir_x < 0)
 	{
 		step_x = -1;
@@ -182,6 +195,7 @@ void	raycast(t_data *data, double radian, t_ray_hit *hit)
 			hit->direction = NORTH;
 		hit->hit_x = data->player.x + hit->distance * dir_x;
 	}
+	hit->distance *= cos(radian_diff);
 }
 
 void	draw_view(t_data *data)

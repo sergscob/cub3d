@@ -6,22 +6,11 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:23:31 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/27 23:35:39 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 10:05:05 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
-
-void	mmap_mlx_pixel_put(t_data *data, short x, short y, int color)
-{
-	char	*dst1;
-
-	// x = SCREEN_WIDTH - data->map.minimap_w + x;
-	// printf("minimap put x=%d y=%d color=%x\n", x, y, color);
-	dst1 = data->addr + (y * data->line_length + x * (data->bits_per_pixel
-				/ 8));
-	*(unsigned int *)dst1 = color;
-}
 
 void	draw_vision_map(t_data *data)
 {
@@ -55,7 +44,7 @@ void	draw_vision_map(t_data *data)
 			if (screen_x >= 0 && screen_x < MINIMAP_SIZE
 				&& screen_y >= SCREEN_HEIGHT - MINIMAP_SIZE
 				&& screen_y < SCREEN_HEIGHT)
-				mmap_mlx_pixel_put(data, screen_x, screen_y, (short)0);
+				put_pixel(data, screen_x, screen_y, (short)0);
 			ray_x += dir_x;
 			ray_y += dir_y;
 		}
@@ -84,7 +73,8 @@ void	draw_player(t_data *data)
 				if (color != 0x007E5B77)
 				{
 					screen_x = SCREEN_WIDTH - data->map.tex_weapon->width + x;
-					screen_y = SCREEN_HEIGHT - data->map.tex_weapon->height + y + data->weapon_offset + 10;
+					screen_y = SCREEN_HEIGHT - data->map.tex_weapon->height + y
+						+ data->weapon_offset + 10;
 					put_pixel(data, screen_x, screen_y, color);
 				}
 				x++;
@@ -119,13 +109,10 @@ void	draw_map(t_data *data)
 				color = 0x00000000;
 			else
 				color = 0x00FFFFFF;
-			mmap_mlx_pixel_put(data, x, y, color);
+			put_pixel(data, x, y, color);
 			x++;
 		}
 		y++;
 	}
-	mmap_mlx_pixel_put(data, SCREEN_WIDTH - MINIMAP_SIZE + MINIMAP_SIZE / 2,
-		SCREEN_HEIGHT - MINIMAP_SIZE + MINIMAP_SIZE / 2, 0x0000FF00);
 	draw_vision_map(data);
-	// draw_player(data);
 }
