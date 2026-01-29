@@ -25,7 +25,7 @@ static void	turn_monster_random(t_monster *monster)
 	angle = random_float() * 2.0f * PI;
 	monster->dx = cosf(angle);
 	monster->dy = sinf(angle);
-	monster->next_turn_time = random_float() * 3.0f + 1.0f;
+	monster->next_turn_time = random_float() * 10 + 10;
 }
 
 void	init_monster(t_data *data)
@@ -164,8 +164,9 @@ void	draw_monster(t_data *data)
 		
 		if (x_draw >= 0 && x_draw < SCREEN_WIDTH)
 		{
-			ray_angle = data->player.radian + (angle_diff / 0.8f * (0.4f / SCREEN_WIDTH) * (x - sprite_w / 2));
+			ray_angle = angle_to_monster + atanf((float)(x - sprite_w / 2)/(float)SCREEN_WIDTH/ distance);
 			raycast(data, ray_angle, &hit);
+			printf("angle_to_monster=%f x - sprite_w / 2=%f, distance=%f\n", angle_to_monster, (float)(x  )/(float)SCREEN_WIDTH, distance);
 			ray_distance = hit.distance;
 			
 			y = sprite_start;
@@ -180,7 +181,8 @@ void	draw_monster(t_data *data)
 						color = get_texture_pixel(data->map.tex_monster[data->map.cur_wall_sprite], texture_x, texture_y);
 						if ((color & 0x00FFFFFF) != 0)
 						{
-							if (distance < ray_distance)
+							if (distance < ray_distance) 
+
 								put_pixel(data, x_draw, y + 50, color);
 						}
 					}
