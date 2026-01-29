@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:39:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 14:48:13 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 22:11:21 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@ static int	check_char(int x, int y, t_data *data)
 
 	mp = data->map.mp;
 	if (!is_valid_char(mp[y][x]))
-		return (ft_printf("Error\nInvalid character in map\n"), 0);
+		return (ft_printf("Error\nInvalid character in map\n%c\n", mp[y][x]),
+			0);
 	if (is_player_char(mp[y][x]))
 	{
 		if (!set_player_position(data, mp[y][x], x, y))

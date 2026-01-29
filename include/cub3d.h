@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 16:36:49 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 22:33:28 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,11 @@
 # define SCREEN_WIDTH 1080
 # define SCREEN_HEIGHT 720
 # define MINIMAP_SIZE 200
-// # define MINIMAP_W 240
-// # define MINIMAP_H 240
 
-# define PI 3.141
+# define PI 3.14159265358979323846f
+# define PI_2 1.57079632679489661923f
+# define TWO_PI 6.28318530717958647692f
+# define TRIG_TABLE_SIZE 3600
 
 # define UP_ARROW 65362
 # define DOWN_ARROW 65364
@@ -40,7 +41,13 @@
 
 # define PLAYER_MARK 2
 # define SPRITE_FRAMES_COUNT 4
-# define MONSTER_SPEED 0.5f
+
+# define FOV 0.8f
+# define FOV_HALF 0.4f
+# define PLAYER_RADIUS 0.2f
+# define PLAYER_SPEED 3.0f
+
+# define MONSTER_SPEED 1.0f
 # define MONSTER_TURN_CHANCE 0.01f
 # define MONSTER_RADIUS 0.3f
 
@@ -88,6 +95,7 @@ typedef struct s_player
 	float		dx;
 	float		dy;
 	float		radian;
+	float		dist[SCREEN_WIDTH];
 }				t_player;
 
 typedef struct s_monster
@@ -112,12 +120,13 @@ typedef struct s_map
 	t_texture	*tex_s;
 	t_texture	*tex_e;
 	t_texture	*tex_w;
-	t_texture	*tex_player;
+	t_texture	*tex_player_minimap;
 	t_texture	*tex_weapon;
 	t_texture	*tex_door;
 	t_texture	*wall_sprites[SPRITE_FRAMES_COUNT];
 	int			cur_wall_sprite;
-	t_texture	*tex_monster[SPRITE_FRAMES_COUNT];
+	char		*monster_sprites_path[SPRITE_FRAMES_COUNT];
+	t_texture	*monster_sprites[SPRITE_FRAMES_COUNT];
 	t_monster	monster;
 	int			floor_color;
 	int			ceiling_color;
@@ -125,13 +134,6 @@ typedef struct s_map
 	int			w;
 	int			h;
 }				t_map;
-
-typedef struct s_draw
-{
-	t_ray_hit	*hit;
-	char		type;
-	int			col;
-}				t_draw;
 
 typedef struct s_data
 {
@@ -146,8 +148,8 @@ typedef struct s_data
 	float		weapon_offset;
 	long		last_sprite_update;
 	int			is_moving;
-	t_draw		**draw_tab;
-	int			size_draw_tab;
+	float		cos_table[TRIG_TABLE_SIZE];
+	float		sin_table[TRIG_TABLE_SIZE];
 	t_map		map;
 	t_player	player;
 }				t_data;
@@ -166,6 +168,10 @@ int				game_loop(t_data *data);
 int				close_game(t_data *data);
 void			init_data(t_data *data);
 t_bool			init_mlx(t_data *data);
+void			init_trig_tables(t_data *data);
+float			fast_cos(t_data *data, float angle);
+float			fast_sin(t_data *data, float angle);
+float			normalize_angle(float angle);
 
 // door
 void			toggle_door(t_data *data);
@@ -184,11 +190,14 @@ void			move_player_right(t_data *data, float delta_time);
 void			turn_player_left(t_data *data, float delta_time);
 void			turn_player_right(t_data *data, float delta_time);
 int				set_player_position(t_data *data, char cardinal, int x, int y);
+int				can_move_player(t_data *data, float new_x, float new_y);
+void			player_attack(t_data *data);
 
 // hook
 int				key_press(int key, t_data *data);
 int				key_release(int key, t_data *data);
 int				mouse_hook(int x, int y, t_data *data);
+int				mouse_bouton_hook(int bouton, int x, int y, t_data *data);
 
 // rendering
 t_texture		*load_texture(void *mlx, const char *path);

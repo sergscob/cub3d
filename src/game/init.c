@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 15:06:20 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 22:30:21 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static void	init_map(t_data *data)
 	data->map.tex_s = NULL;
 	data->map.tex_e = NULL;
 	data->map.tex_w = NULL;
-	data->map.tex_player = NULL;
+	data->map.tex_player_minimap = NULL;
 	data->map.tex_weapon = NULL;
 	data->map.tex_door = NULL;
 	data->map.monster.active = 0;
@@ -56,7 +56,6 @@ void	init_monster(t_data *data)
 				data->map.monster.active = 1;
 				data->map.mp[y][x] = '0';
 				turn_monster_random(&data->map.monster, 0);
-				data->size_draw_tab++;
 				return ;
 			}
 			x++;
@@ -83,9 +82,8 @@ void	init_data(t_data *data)
 
 	init_map(data);
 	init_player(data);
+	init_trig_tables(data);
 	data->last_sprite_update = 0;
-	data->draw_tab = NULL;
-	data->size_draw_tab = SCREEN_WIDTH;
 	i = 0;
 	while (i < 100000)
 		data->key[i++] = 0;
@@ -94,7 +92,8 @@ void	init_data(t_data *data)
 	{
 		data->map.wall_sprites_path[i] = NULL;
 		data->map.wall_sprites[i] = NULL;
-		data->map.tex_monster[i] = NULL;
+		data->map.monster_sprites_path[i] = NULL;
+		data->map.monster_sprites[i] = NULL;
 		i++;
 	}
 }
@@ -103,22 +102,23 @@ t_bool	init_mlx(t_data *data)
 {
 	data->mlx = mlx_init();
 	if (!data->mlx)
-		return (FAIL);
+		return (close_game(data), FAIL);
 	data->win = mlx_new_window(data->mlx, SCREEN_WIDTH, SCREEN_HEIGHT, "cub3d");
 	if (!data->win)
-		return (FAIL);
+		return (close_game(data), FAIL);
 	data->img = mlx_new_image(data->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
 	if (!data->img)
-		return (FAIL);
+		return (close_game(data), FAIL);
 	data->addr = mlx_get_data_addr(data->img, &data->bits_per_pixel,
 			&data->line_length, &data->endian);
 	if (!data->addr)
-		return (FAIL);
+		return (close_game(data), FAIL);
 	if (!load_all_textures(data))
-		return (FAIL);
+		return (close_game(data), FAIL);
 	mlx_hook(data->win, 2, 1L << 0, key_press, data);
 	mlx_hook(data->win, 3, 1L << 1, key_release, data);
 	mlx_hook(data->win, 6, 1L << 6 | 1L << 2, mouse_hook, data);
+	mlx_mouse_hook(data->win, mouse_bouton_hook, data);
 	mlx_hook(data->win, 17, 17, close_game, data);
 	mlx_mouse_hide(data->mlx, data->win);
 	mlx_loop_hook(data->mlx, game_loop, data);

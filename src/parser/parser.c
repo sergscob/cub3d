@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:05 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 14:56:01 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 22:15:35 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	parse_file(const char *filename, t_data *data)
 		return (ft_printf("Error\nCannot open file\n"), 0);
 	init_data(data);
 	elements_done = 0;
-	while (elements_done < 11)
+	while (elements_done < 15)
 	{
 		line = get_next_line(fd, 0);
 		if (!line)

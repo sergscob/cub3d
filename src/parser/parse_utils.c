@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:26:56 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 10:26:57 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 22:14:12 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,8 @@ int	parse_element(char *line, t_map *map_data)
 		map_data->ceiling_color = parse_color(line + 2);
 	else if (ft_strncmp(line, "SPR", 3) == 0)
 		load_sprite_path(line + 3, map_data->wall_sprites_path);
+	else if (ft_strncmp(line, "MONSTER", 7) == 0)
+		load_sprite_path(line + 7, map_data->monster_sprites_path);
 	else
 		return (ft_printf("Error\nUnknown element\n"), 0);
 	return (1);

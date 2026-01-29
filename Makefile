@@ -6,7 +6,7 @@
 #    By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 12:35:08 by dgibrat           #+#    #+#              #
-#    Updated: 2026/01/29 14:58:51 by dgibrat          ###   ########.fr        #
+#    Updated: 2026/01/29 21:35:01 by dgibrat          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,7 @@ FLAGS = -Wall -Wextra -Werror -g -std=gnu89
 SRCPATH = src
 
 SRCFILE = main.c \
-game/fps.c game/gaming_loop.c game/init.c game/close_game.c game/door.c game/monster.c \
+game/fps.c game/gaming_loop.c game/init.c game/close_game.c game/door.c game/monster.c game/trig_utils.c \
 hook/key_hook.c map/map.c \
 player/player.c player/move_player.c player/move_vision.c \
 rendering/rendering.c rendering/rendering_utils.c rendering/minimap.c rendering/animation.c \

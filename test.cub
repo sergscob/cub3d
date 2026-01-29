@@ -8,6 +8,11 @@ SPR1 ./assets/textures/xpm/wf2.xpm
 SPR2 ./assets/textures/xpm/wf3.xpm
 SPR3 ./assets/textures/xpm/wf4.xpm
 
+MONSTER0 ./assets/textures/xpm/zombie_mush1.xpm
+MONSTER1 ./assets/textures/xpm/zombie_mush2.xpm
+MONSTER2 ./assets/textures/xpm/zombie_mush3.xpm
+MONSTER3 ./assets/textures/xpm/zombie_mush4.xpm
+
 DOOR ./assets/textures/xpm/exit_closed.xpm
 
 F 30,30,50

@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 14:57:54 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 15:19:27 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 21:35:01 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,19 +27,12 @@ void	raycast(t_data *data, float radian, t_ray_hit *hit)
 	int		side;
 	float	radian_diff;
 
-	dir_x = cos(radian);
-	dir_y = sin(radian);
+	dir_x = fast_cos(data, radian);
+	dir_y = fast_sin(data, radian);
 	map_x = (int)data->player.x;
 	map_y = (int)data->player.y;
-	if (radian < 0)
-		radian += 2.0f * PI;
-	if (radian > 2.0f * PI)
-		radian -= 2.0f * PI;
-	radian_diff = data->player.radian - radian;
-	if (radian_diff > 2.0f * PI)
-		radian_diff -= 2.0f * PI;
-	if (radian_diff > 2.0f * PI)
-		radian_diff -= 2.0f * PI;
+	radian = normalize_angle(radian);
+	radian_diff = normalize_angle(data->player.radian - radian);
 	if (dir_x == 0.0f)
 		delta_dist_x = __FLT_MAX__;
 	else
@@ -102,5 +95,5 @@ void	raycast(t_data *data, float radian, t_ray_hit *hit)
 			hit->direction = NORTH;
 		hit->hit_x = data->player.x + hit->distance * dir_x;
 	}
-	hit->distance *= cos(radian_diff);
+	hit->distance *= fast_cos(data, radian_diff);
 }

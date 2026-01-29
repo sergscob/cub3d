@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:54 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 16:52:43 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 21:35:01 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,16 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 	// 	return ;
 	// if (mur_end > SCREEN_HEIGHT)
 	// 	return ;
-
-	if (hit.wall_type == WALL_SPRITE) {
-		wall_texture = get_animated_sprite(data->map.wall_sprites, data->map.cur_wall_sprite);
-			// printf("data->map.cur_wall_sprite = %d\n", data->map.cur_wall_sprite);
-		}
-	else if (hit.wall_type == DOOR_CLOSED)
+	if (hit.wall_type == WALL_SPRITE)
+	{
+		wall_texture = get_animated_sprite(data->map.wall_sprites,
+				data->map.cur_wall_sprite);
+		if (wall_texture)
+			wall_texture = data->map.tex_w;
+		// printf("data->map.cur_wall_sprite = %d\n",
+		//	data->map.cur_wall_sprite);
+	}
+	else if (hit.wall_type == DOOR_CLOSED && data->map.tex_door)
 		wall_texture = data->map.tex_door;
 	else if (hit.direction == NORTH)
 		wall_texture = data->map.tex_n;
@@ -51,12 +55,13 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 		wall_texture = data->map.tex_w;
 	/* plafond */
 	y = 0;
-	while(y < mur_start)
+	while (y < mur_start)
 		put_pixel(data, col, y++, data->map.ceiling_color);
 	y = mur_start;
 	while (y < mur_end)
 	{
-		if (y > SCREEN_HEIGHT || y < 0) {
+		if (y > SCREEN_HEIGHT || y < 0)
+		{
 			y++;
 			continue ;
 		}
@@ -78,45 +83,19 @@ void	draw_column(t_data *data, int col, t_ray_hit hit)
 		put_pixel(data, col, y++, data->map.floor_color);
 }
 
-
-void	sort_draw_tab(t_draw **draw_tab, size_t size)
-{
-	size_t	i;
-	size_t	j;
-	t_draw	*tmp;
-
-	i = 0;
-	while (i < size - 1)
-	{
-		j = 0;
-		while (j < size - i - 1)
-		{
-			if (draw_tab[j]->hit->distance < draw_tab[j + 1]->hit->distance)
-			{
-				tmp = draw_tab[j];
-				draw_tab[j] = draw_tab[j + 1];
-				draw_tab[j + 1] = tmp;
-			}
-			j++;
-		}
-		i++;
-	}
-}
-
 void	draw_view(t_data *data)
 {
 	t_ray_hit	hit;
 	float		radian;
 	int			col;
-	float		fov_half;
 
-	fov_half = 0.4f;
 	col = 0;
 	while (col < SCREEN_WIDTH)
 	{
-		radian = data->player.radian - fov_half + (fov_half * 2.0f) * (col
+		radian = data->player.radian - FOV_HALF + FOV * (col
 				/ (float)SCREEN_WIDTH);
 		raycast(data, radian, &hit);
+		data->player.dist[col] = hit.distance;
 		draw_column(data, col, hit);
 		col++;
 	}

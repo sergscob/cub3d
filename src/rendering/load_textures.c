@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 14:44:01 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 23:12:53 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ t_texture	*load_texture(void *mlx, const char *path)
 	if (!tex->img)
 	{
 		ft_printf("Error\nCannot load texture: %s\n", path);
-		ft_free_malloc(tex);
 		return (NULL);
 	}
 	tex->addr = mlx_get_data_addr(tex->img, &tex->bits_per_pixel,
@@ -34,7 +33,6 @@ t_texture	*load_texture(void *mlx, const char *path)
 	if (!tex->addr)
 	{
 		mlx_destroy_image(mlx, tex->img);
-		ft_free_malloc(tex);
 		return (NULL);
 	}
 	return (tex);
@@ -72,13 +70,16 @@ int	load_all_textures(t_data *data)
 	}
 	data->map.tex_weapon = load_texture(data->mlx,
 			"assets/textures/xpm/weapon.xpm");
-	data->map.tex_monster[0] = load_texture(data->mlx,
-			"assets/textures/xpm/cr1.xpm");
-	data->map.tex_monster[1] = load_texture(data->mlx,
-			"assets/textures/xpm/cr2.xpm");
-	data->map.tex_monster[2] = load_texture(data->mlx,
-			"assets/textures/xpm/cr3.xpm");
-	data->map.tex_monster[3] = load_texture(data->mlx,
-			"assets/textures/xpm/cr4.xpm");
+	data->map.tex_player_minimap = load_texture(data->mlx,
+			"assets/textures/xpm/player_minimap.xpm");
+	i = 0;
+	while (i < SPRITE_FRAMES_COUNT)
+	{
+		data->map.monster_sprites[i] = load_texture(data->mlx,
+				data->map.monster_sprites_path[i]);
+		if (!data->map.monster_sprites[i])
+			return (printf("Can't load monster sprite %d\n", i), 0);
+		i++;
+	}
 	return (1);
 }

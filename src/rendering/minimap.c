@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:23:31 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 12:28:19 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 22:19:27 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ static void	calcul_ray_minimap(t_data *data, float radian)
 		radian += 2 * PI;
 	if (radian > 2 * PI)
 		radian -= 2 * PI;
-	dir_x = cos(radian) / 2;
-	dir_y = sin(radian) / 2;
+	dir_x = fast_cos(data, radian);
+	dir_y = fast_sin(data, radian);
 	ray_x = data->player.x;
 	ray_y = data->player.y;
 	while (!is_map_wall(&data->map, ray_x, ray_y))
@@ -54,12 +54,12 @@ static void	draw_view_map(t_data *data)
 	int		i;
 
 	i = 0;
-	radian = data->player.radian - 0.4;
-	while (i < 80)
+	radian = data->player.radian - FOV / 2;
+	while (i < FOV * 100)
 	{
 		calcul_ray_minimap(data, radian);
-		radian += 0.01;
-		i++;
+		radian += 0.02;
+		i += 2;
 	}
 }
 
@@ -95,7 +95,7 @@ void	draw_map(t_data *data)
 			else if (is_wall(cell) && cell != DOOR_CLOSED)
 				color = data->map.ceiling_color;
 			else
-				color = 0x00FFFFFF;
+				color = data->map.floor_color;
 			put_pixel(data, x++, y, color);
 		}
 		y++;

@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:28:45 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 12:00:46 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 22:03:00 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,26 +18,41 @@ int	close_game(t_data *data)
 
 	/////LEAKS MOUSE HIDE !!
 	mlx_mouse_show(data->mlx, data->win);
-	mlx_destroy_image(data->mlx, data->img);
-	mlx_destroy_image(data->mlx, data->map.tex_n->img);
-	mlx_destroy_image(data->mlx, data->map.tex_s->img);
-	mlx_destroy_image(data->mlx, data->map.tex_e->img);
-	mlx_destroy_image(data->mlx, data->map.tex_w->img);
-	if (data->map.tex_door)
+	if (data->img)
+		mlx_destroy_image(data->mlx, data->img);
+	if (data->map.tex_n && data->map.tex_n->img)
+		mlx_destroy_image(data->mlx, data->map.tex_n->img);
+	if (data->map.tex_s && data->map.tex_s->img)
+		mlx_destroy_image(data->mlx, data->map.tex_s->img);
+	if (data->map.tex_e && data->map.tex_e->img)
+		mlx_destroy_image(data->mlx, data->map.tex_e->img);
+	if (data->map.tex_w && data->map.tex_w->img)
+		mlx_destroy_image(data->mlx, data->map.tex_w->img);
+	if (data->map.tex_door && data->map.tex_door->img)
 		mlx_destroy_image(data->mlx, data->map.tex_door->img);
-	if (data->map.tex_weapon)
+	if (data->map.tex_weapon && data->map.tex_weapon->img)
 		mlx_destroy_image(data->mlx, data->map.tex_weapon->img);
-	if (data->map.tex_player)
-		mlx_destroy_image(data->mlx, data->map.tex_player->img);
+	if (data->map.tex_player_minimap && data->map.tex_player_minimap->img)
+		mlx_destroy_image(data->mlx, data->map.tex_player_minimap->img);
 	i = 0;
 	while (i < SPRITE_FRAMES_COUNT)
 	{
-		if (data->map.wall_sprites_path[i])
+		if (data->map.monster_sprites[i] && data->map.monster_sprites[i]->img)
+			mlx_destroy_image(data->mlx, data->map.monster_sprites[i]->img);
+		i++;
+	}
+	i = 0;
+	while (i < SPRITE_FRAMES_COUNT)
+	{
+		if (data->map.wall_sprites[i] && data->map.wall_sprites[i]->img)
 			mlx_destroy_image(data->mlx, data->map.wall_sprites[i]->img);
 		i++;
 	}
-	(mlx_destroy_window(data->mlx, data->win), mlx_destroy_display(data->mlx),
-		free(data->mlx), ft_free_all_malloc(), exit(0));
+	if (data->win)
+		mlx_destroy_window(data->mlx, data->win);
+	if (data->mlx)
+		mlx_destroy_display(data->mlx);
+	(free(data->mlx), ft_free_all_malloc(), exit(0));
 	return (0);
 }
 

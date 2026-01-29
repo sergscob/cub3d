@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:47 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 09:56:28 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 22:37:57 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,5 +42,14 @@ int	mouse_hook(int x, int y, t_data *data)
 		turn_player_right(data, 0.004);
 	if (x != center_x)
 		mlx_mouse_move(data->mlx, data->win, center_x, center_y);
+	return (0);
+}
+
+int	mouse_bouton_hook(int bouton, int x, int y, t_data *data)
+{
+	(void)x;
+	(void)y;
+	if (bouton == 1)
+		player_attack(data);
 	return (0);
 }
