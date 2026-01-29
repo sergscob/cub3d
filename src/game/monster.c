@@ -119,7 +119,7 @@ void	draw_monster(t_data *data)
 	int			color;
 
 	monster = &data->map.monster;
-	if (!monster->active || !data->map.tex_monster)
+	if (!monster->active || !data->map.tex_monster[0])
 		return ;
 	
 	dx = monster->x - data->player.x;
@@ -136,7 +136,9 @@ void	draw_monster(t_data *data)
 		angle_diff -= 2 * PI;
 	while (angle_diff < -PI)
 		angle_diff += 2 * PI;
-	
+
+	// printf("monster draw andge %f\n", angle_diff);
+		
 	if (fabsf(angle_diff) > 0.4f)
 		return ;
 	
@@ -146,22 +148,29 @@ void	draw_monster(t_data *data)
 	
 	screen_x = (int)((angle_diff / 0.8f + 0.5f) * SCREEN_WIDTH);
 	
-	texture_x = data->map.tex_monster->width / 2;
-	
-	y = sprite_start;
-	while (y < sprite_end)
+	int sprite_w = sprite_height;
+	texture_x = data->map.tex_monster[data->map.cur_wall_sprite]->width / 2;
+	int x;
+	for (x = 0; x < sprite_w ; x++)
 	{
-		if (y >= 0 && y < SCREEN_HEIGHT && screen_x >= 0 && screen_x < SCREEN_WIDTH)
+		y = sprite_start;
+		texture_x = ((float)x / (float)sprite_w) * data->map.tex_monster[data->map.cur_wall_sprite]->width  ;
+		int x_draw =  x - sprite_w/2 + screen_x;
+		// printf("monster draw y=%d texture_x= %d screen_x=%d\n", y, texture_x, x_draw);
+		while (y < sprite_end)
 		{
-			texture_y = (int)(((y - sprite_start) / (float)sprite_height) 
-						* data->map.tex_monster->height);
-			if (texture_y >= 0 && texture_y < data->map.tex_monster->height)
+			if (y >= 0 && y < SCREEN_HEIGHT && screen_x >= 0 && screen_x < SCREEN_WIDTH)
 			{
-				color = get_texture_pixel(data->map.tex_monster, texture_x, texture_y);
-				if ((color & 0x00FFFFFF) != 0)
-					put_pixel(data, screen_x, y, color);
+				texture_y = (int)(((y - sprite_start) / (float)sprite_height) 
+							* data->map.tex_monster[data->map.cur_wall_sprite]->height);
+				if (texture_y >= 0 && texture_y < data->map.tex_monster[data->map.cur_wall_sprite]->height)
+				{
+					color = get_texture_pixel(data->map.tex_monster[data->map.cur_wall_sprite], texture_x, texture_y);
+					if ((color & 0x00FFFFFF) != 0)
+						put_pixel(data, x_draw, y+50, color);
+				}
 			}
+			y++;
 		}
-		y++;
 	}
 }

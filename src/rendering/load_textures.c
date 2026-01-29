@@ -70,6 +70,9 @@ int	load_all_textures(t_data *data)
 		i++;
 	}
 	data->map.tex_weapon = load_texture(data->mlx, "assets/textures/xpm/weapon.xpm");
-	data->map.tex_monster = load_texture(data->mlx, "assets/textures/xpm/cr1.xpm");
+	data->map.tex_monster[0] = load_texture(data->mlx, "assets/textures/xpm/cr1.xpm");
+	data->map.tex_monster[1] = load_texture(data->mlx, "assets/textures/xpm/cr1.xpm");
+	data->map.tex_monster[2] = load_texture(data->mlx, "assets/textures/xpm/cr1.xpm");
+	data->map.tex_monster[3] = load_texture(data->mlx, "assets/textures/xpm/cr1.xpm");
 	return (1);
 }

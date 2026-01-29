@@ -28,7 +28,6 @@ void	init_data(t_data *data)
 	data->map.tex_player = NULL;
 	data->map.tex_weapon = NULL;
 	data->map.tex_door = NULL;
-	data->map.tex_monster = NULL;
 	data->map.monster.active = 0;
 	data->map.floor_color = -1;
 	data->map.ceiling_color = -1;
@@ -52,6 +51,7 @@ void	init_data(t_data *data)
 	{
 		data->map.wall_sprites_path[i] = NULL;
 		data->map.wall_sprites[i] = NULL;
+		data->map.tex_monster[i] = NULL;
 		i++;
 	}
 }

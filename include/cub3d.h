@@ -111,7 +111,7 @@ typedef struct s_map
 	t_texture	*tex_door;
 	t_texture	*wall_sprites[SPRITE_FRAMES_COUNT];
 	int			cur_wall_sprite;
-	t_texture	*tex_monster;
+	t_texture	*tex_monster[SPRITE_FRAMES_COUNT];
 	t_monster	monster;
 	int			floor_color;
 	int			ceiling_color;
