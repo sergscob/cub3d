@@ -17,7 +17,7 @@ static void	turn_monster_random(t_monster *monster)
 {
 	float	angle;
 	
-	angle = (float)rand() / (float)RAND_MAX;
+	angle = (float)rand() / (float)RAND_MAX * PI - PI/2;
 	monster->dx = cosf(angle);
 	monster->dy = sinf(angle);
 	monster->next_turn_time = (float)rand() / (float)RAND_MAX * 20 + 10;
