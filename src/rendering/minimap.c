@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:23:31 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 12:07:41 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 12:28:19 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ static void	put_pixel_minimap(t_data *data, float x, float y)
 	int	screen_x;
 	int	screen_y;
 
-	screen_x = (int)((x - data->player.x) * 25.0f + MINIMAP_SIZE / 2);
-	screen_y = (int)((y - data->player.y) * 25.0f + MINIMAP_SIZE / 2)
+	screen_x = (int)((x - data->player.x) * 20.0f + MINIMAP_SIZE / 2);
+	screen_y = (int)((y - data->player.y) * 20.0f + MINIMAP_SIZE / 2)
 		+ (SCREEN_HEIGHT - MINIMAP_SIZE);
 	if (screen_x >= 0 && screen_x < MINIMAP_SIZE && screen_y >= SCREEN_HEIGHT
 		- MINIMAP_SIZE && screen_y < SCREEN_HEIGHT)
@@ -69,9 +69,9 @@ static int	convert_screen_minimap_to_map(t_data *data, int x, int y)
 	float	map_x;
 	float	map_y;
 
-	map_x = data->player.x + ((float)x - MINIMAP_SIZE / 2.0f) / 25.0f;
+	map_x = data->player.x + ((float)x - MINIMAP_SIZE / 2.0f) / 20.0f;
 	map_y = data->player.y + ((float)(y - (SCREEN_HEIGHT - MINIMAP_SIZE))
-			- MINIMAP_SIZE / 2.0f) / 25.0f;
+			- MINIMAP_SIZE / 2.0f) / 20.0f;
 	cell = get_map_value(&data->map, (int)map_x, (int)map_y);
 	return (cell);
 }
@@ -90,14 +90,13 @@ void	draw_map(t_data *data)
 		while (x < MINIMAP_SIZE)
 		{
 			cell = convert_screen_minimap_to_map(data, x, y);
-			if (is_wall(cell))
+			if (cell == DOOR_CLOSED)
+				color = 0x00E29F57;
+			else if (is_wall(cell) && cell != DOOR_CLOSED)
 				color = data->map.ceiling_color;
-			else if (cell == VIDE)
-				color = 0x00000000;
 			else
 				color = 0x00FFFFFF;
-			put_pixel(data, x, y, color);
-			x++;
+			put_pixel(data, x++, y, color);
 		}
 		y++;
 	}

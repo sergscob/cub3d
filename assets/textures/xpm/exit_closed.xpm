@@ -124,7 +124,7 @@ static const char *xpm_[] = {
 "9. c #D99A55",
 "0. c #DC9E57",
 "q. c #DB9E58",
-"w. c #E29F57",
+"w. c #e29f57",
 "e. c #E3A058",
 "r. c #E4A158",
 "t. c #E5A158",
