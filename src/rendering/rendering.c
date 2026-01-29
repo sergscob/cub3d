@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:54 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/27 20:00:30 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 14:29:35 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,11 +123,11 @@ void	raycast(t_data *data, double radian, t_ray_hit *hit)
 	if (dir_x == 0.0f)
 		delta_dist_x = __FLT_MAX__;
 	else
-		delta_dist_x = ft_absf(1 / dir_x);
+		delta_dist_x = fabsf(1 / dir_x);
 	if (dir_y == 0.0f)
 		delta_dist_y = __FLT_MAX__;
 	else
-		delta_dist_y = fabs(1 / dir_y);
+		delta_dist_y = fabsf(1 / dir_y);
 	if (dir_x < 0)
 	{
 		step_x = -1;
