@@ -13,19 +13,14 @@
 #include "../../include/cub3d.h"
 #include <stdlib.h>
 
-static float	random_float(void)
-{
-	return ((float)rand() / (float)RAND_MAX);
-}
-
 static void	turn_monster_random(t_monster *monster)
 {
 	float	angle;
 	
-	angle = random_float() * 2.0f * PI;
+	angle = (float)rand() / (float)RAND_MAX;
 	monster->dx = cosf(angle);
 	monster->dy = sinf(angle);
-	monster->next_turn_time = random_float() * 10 + 10;
+	monster->next_turn_time = (float)rand() / (float)RAND_MAX * 20 + 10;
 }
 
 void	init_monster(t_data *data)
@@ -45,7 +40,7 @@ void	init_monster(t_data *data)
 				data->map.monster.y = y + 0.5f;
 				data->map.monster.dx = 1.0f;
 				data->map.monster.dy = 0.0f;
-				data->map.monster.next_turn_time = random_float() * 3.0f;
+				data->map.monster.next_turn_time = 1;
 				data->map.monster.active = 1;
 				data->map.mp[y][x] = '0';
 				turn_monster_random(&data->map.monster);
@@ -86,7 +81,7 @@ void	update_monster(t_data *data, float delta_time)
 		return ;
 	
 	monster->next_turn_time -= delta_time;
-	if (monster->next_turn_time <= 0 || random_float() < MONSTER_TURN_CHANCE)
+	if (monster->next_turn_time <= 0 || (float)rand() / (float)RAND_MAX < MONSTER_TURN_CHANCE)
 		turn_monster_random(monster);
 	
 	new_x = monster->x + monster->dx * MONSTER_SPEED * delta_time;
@@ -166,7 +161,7 @@ void	draw_monster(t_data *data)
 		{
 			ray_angle = angle_to_monster + atanf((float)(x - sprite_w / 2)/(float)SCREEN_WIDTH/ distance);
 			raycast(data, ray_angle, &hit);
-			printf("angle_to_monster=%f x - sprite_w / 2=%f, distance=%f\n", angle_to_monster, (float)(x  )/(float)SCREEN_WIDTH, distance);
+			// printf("angle_to_monster=%f x - sprite_w / 2=%f, distance=%f\n", angle_to_monster, (float)(x  )/(float)SCREEN_WIDTH, distance);
 			ray_distance = hit.distance;
 			
 			y = sprite_start;
