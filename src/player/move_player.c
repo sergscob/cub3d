@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:56:20 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 21:50:12 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:00:59 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,16 @@ void	move_player_forward(t_data *data, float delta_time)
 	float	speed;
 
 	speed = PLAYER_SPEED;
-	if (data->key[A_KEY] || data->key[D_KEY])
+	if (data->input.key[A_KEY] || data->input.key[D_KEY])
 		speed = PLAYER_SPEED - 1.0f;
-	new_x = data->player.x + data->player.dx * delta_time * speed;
-	new_y = data->player.y + data->player.dy * delta_time * speed;
-	if (can_move_player(data, new_x, data->player.y))
-		data->player.x = new_x;
-	if (can_move_player(data, data->player.x, new_y))
-		data->player.y = new_y;
+	new_x = data->entities.player.x + data->entities.player.dx * delta_time
+		* speed;
+	new_y = data->entities.player.y + data->entities.player.dy * delta_time
+		* speed;
+	if (can_move_player(data, new_x, data->entities.player.y))
+		data->entities.player.x = new_x;
+	if (can_move_player(data, data->entities.player.x, new_y))
+		data->entities.player.y = new_y;
 }
 
 void	move_player_backward(t_data *data, float delta_time)
@@ -36,14 +38,16 @@ void	move_player_backward(t_data *data, float delta_time)
 	float	speed;
 
 	speed = PLAYER_SPEED;
-	if (data->key[A_KEY] || data->key[D_KEY])
+	if (data->input.key[A_KEY] || data->input.key[D_KEY])
 		speed = PLAYER_SPEED - 1.0f;
-	new_x = data->player.x - data->player.dx * delta_time * speed;
-	new_y = data->player.y - data->player.dy * delta_time * speed;
-	if (can_move_player(data, new_x, data->player.y))
-		data->player.x = new_x;
-	if (can_move_player(data, data->player.x, new_y))
-		data->player.y = new_y;
+	new_x = data->entities.player.x - data->entities.player.dx * delta_time
+		* speed;
+	new_y = data->entities.player.y - data->entities.player.dy * delta_time
+		* speed;
+	if (can_move_player(data, new_x, data->entities.player.y))
+		data->entities.player.x = new_x;
+	if (can_move_player(data, data->entities.player.x, new_y))
+		data->entities.player.y = new_y;
 }
 
 void	move_player_right(t_data *data, float delta_time)
@@ -53,17 +57,17 @@ void	move_player_right(t_data *data, float delta_time)
 	float	speed;
 
 	speed = PLAYER_SPEED - 0.5f;
-	if (data->key[W_KEY] || data->key[S_KEY] || data->key[UP_ARROW]
-		|| data->key[DOWN_ARROW])
+	if (data->input.key[W_KEY] || data->input.key[S_KEY]
+		|| data->input.key[UP_ARROW] || data->input.key[DOWN_ARROW])
 		speed = PLAYER_SPEED - 1.0f;
-	new_x = data->player.x + fast_cos(data, data->player.radian + PI_2)
-		* delta_time * speed;
-	new_y = data->player.y + fast_sin(data, data->player.radian + PI_2)
-		* delta_time * speed;
-	if (can_move_player(data, new_x, data->player.y))
-		data->player.x = new_x;
-	if (can_move_player(data, data->player.x, new_y))
-		data->player.y = new_y;
+	new_x = data->entities.player.x + fast_cos(data,
+			data->entities.player.radian + PI_2) * delta_time * speed;
+	new_y = data->entities.player.y + fast_sin(data,
+			data->entities.player.radian + PI_2) * delta_time * speed;
+	if (can_move_player(data, new_x, data->entities.player.y))
+		data->entities.player.x = new_x;
+	if (can_move_player(data, data->entities.player.x, new_y))
+		data->entities.player.y = new_y;
 }
 
 void	move_player_left(t_data *data, float delta_time)
@@ -73,15 +77,15 @@ void	move_player_left(t_data *data, float delta_time)
 	float	speed;
 
 	speed = PLAYER_SPEED - 0.5f;
-	if (data->key[W_KEY] || data->key[S_KEY] || data->key[UP_ARROW]
-		|| data->key[DOWN_ARROW])
+	if (data->input.key[W_KEY] || data->input.key[S_KEY]
+		|| data->input.key[UP_ARROW] || data->input.key[DOWN_ARROW])
 		speed = PLAYER_SPEED - 1.0f;
-	new_x = data->player.x - fast_cos(data, data->player.radian + PI_2)
-		* delta_time * speed;
-	new_y = data->player.y - fast_sin(data, data->player.radian + PI_2)
-		* delta_time * speed;
-	if (can_move_player(data, new_x, data->player.y))
-		data->player.x = new_x;
-	if (can_move_player(data, data->player.x, new_y))
-		data->player.y = new_y;
+	new_x = data->entities.player.x - fast_cos(data,
+			data->entities.player.radian + PI_2) * delta_time * speed;
+	new_y = data->entities.player.y - fast_sin(data,
+			data->entities.player.radian + PI_2) * delta_time * speed;
+	if (can_move_player(data, new_x, data->entities.player.y))
+		data->entities.player.x = new_x;
+	if (can_move_player(data, data->entities.player.x, new_y))
+		data->entities.player.y = new_y;
 }

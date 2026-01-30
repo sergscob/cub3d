@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:47 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 22:37:57 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:48:13 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	key_press(int key, t_data *data)
 {
-	data->key[key] = 1;
+	data->input.key[key] = 1;
 	if (key == ESC_KEY)
 		close_game(data);
 	if (key == E_KEY)
@@ -24,7 +24,7 @@ int	key_press(int key, t_data *data)
 
 int	key_release(int key, t_data *data)
 {
-	data->key[key] = 0;
+	data->input.key[key] = 0;
 	return (0);
 }
 
@@ -41,7 +41,8 @@ int	mouse_hook(int x, int y, t_data *data)
 	else if (x > center_x)
 		turn_player_right(data, 0.004);
 	if (x != center_x)
-		mlx_mouse_move(data->mlx, data->win, center_x, center_y);
+		mlx_mouse_move(data->renderer.mlx, data->renderer.win, center_x,
+			center_y);
 	return (0);
 }
 

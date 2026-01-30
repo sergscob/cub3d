@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 14:48:08 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:01:00 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,10 @@ int	is_valid_char(char c)
 
 int	get_map_value(t_map *map_data, int x, int y)
 {
-	if (x >= map_data->w || y >= map_data->h || x < 0 || y < 0)
+	if (x >= map_data->width || y >= map_data->height || x < 0 || y < 0)
 		return (-1);
 	else
-		return (map_data->mp[y][x]);
+		return (map_data->grid[y][x]);
 }
 
 int	is_map_wall(t_map *map_data, int x, int y)

@@ -6,162 +6,102 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 22:02:40 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:52:02 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
-#include <stdlib.h>
 
-void	turn_monster_random(t_monster *monster, int back)
+void	turn_monster_random(t_monster *monster)
 {
-	float	angle;
+	float	radian;
 
-	angle = (float)rand() / (float)RAND_MAX * PI_2 - PI / 4;
-	if (back)
-		angle += PI;
-	monster->dx = cosf(angle);
-	monster->dy = sinf(angle);
-	monster->next_turn_time = (float)rand() / (float)RAND_MAX * 20 + 10;
-}
-
-static int	can_move_monster(t_data *data, float new_x, float new_y)
-{
-	if (new_x < MONSTER_RADIUS || new_y < MONSTER_RADIUS || new_x >= data->map.w
-		- MONSTER_RADIUS || new_y >= data->map.h - MONSTER_RADIUS)
-		return (0);
-	if (is_map_wall(&data->map, (int)(new_x - MONSTER_RADIUS), (int)(new_y)))
-		return (0);
-	if (is_map_wall(&data->map, (int)(new_x + MONSTER_RADIUS), (int)(new_y)))
-		return (0);
-	if (is_map_wall(&data->map, (int)(new_x), (int)(new_y - MONSTER_RADIUS)))
-		return (0);
-	if (is_map_wall(&data->map, (int)(new_x), (int)(new_y + MONSTER_RADIUS)))
-		return (0);
-	return (1);
+	radian = fmodf((float)ft_rand(), TWO_PI);
+	monster->dx = cosf(radian);
+	monster->dy = sinf(radian);
+	monster->next_turn_time = fmodf((float)ft_rand(), 10.0f);
 }
 
 void	update_monster(t_data *data, float delta_time)
 {
 	t_monster	*monster;
-	float		new_x;
-	float		new_y;
+	int			i;
 
-	monster = &data->map.monster;
-	if (!monster->active)
-		return ;
-	monster->next_turn_time -= delta_time;
-	if (monster->next_turn_time <= 0 || (float)rand()
-		/ (float)RAND_MAX < MONSTER_TURN_CHANCE)
-		turn_monster_random(monster, 0);
-	new_x = monster->x + monster->dx * MONSTER_SPEED * delta_time;
-	new_y = monster->y + monster->dy * MONSTER_SPEED * delta_time;
-	if (can_move_monster(data, new_x, new_y))
+	i = 0;
+	while (i < data->entities.monsters_count)
 	{
-		monster->x = new_x;
-		monster->y = new_y;
+		monster = &data->entities.monsters[i];
+		if (!monster->active)
+		{
+			i++;
+			continue ;
+		}
+		monster->next_turn_time -= delta_time;
+		if (monster->next_turn_time <= 0 || (float)ft_rand()
+			/ (float)RAND_MAX < MONSTER_TURN_CHANCE)
+			turn_monster_random(monster);
+		try_move_monster(data, monster, delta_time);
+		i++;
 	}
-	else
-		turn_monster_random(monster, 1);
+}
+
+int	init_monster_render_list(t_data *data, t_monster_render **monsters_render)
+{
+	int			i;
+	int			active_count;
+	float		monster_distance;
+	t_monster	*monster;
+
+	monster = data->entities.monsters;
+	*monsters_render = ft_malloc(data->entities.monsters_count,
+			sizeof(t_monster_render));
+	active_count = 0;
+	i = 0;
+	while (i < data->entities.monsters_count)
+	{
+		if (monster[i].active)
+		{
+			(*monsters_render)[active_count].monster = &monster[i];
+			monster_distance = calculate_monster_distance(&monster[i],
+					&data->entities.player);
+			(*monsters_render)[active_count].distance = monster_distance;
+			active_count++;
+		}
+		i++;
+	}
+	return (active_count);
+}
+
+void	render_monster_list(t_data *data, t_monster_render *monsters_render,
+		int active_count)
+{
+	int	i;
+
+	sort_monsters_by_distance(monsters_render, active_count);
+	i = 0;
+	while (i < active_count)
+	{
+		draw_single_monster(data, monsters_render[i].monster,
+			monsters_render[i].distance);
+		i++;
+	}
 }
 
 void	draw_monster(t_data *data)
 {
-	t_monster	*monster;
-	float		dx;
-	float		dy;
-	float		distance;
-	float		angle_to_monster;
-	float		angle_diff;
-	int			screen_x;
-	int			sprite_height;
-	int			sprite_start;
-	int			sprite_end;
-	int			y;
-	int			texture_x;
-	int			texture_y;
-	int			color;
-	int			x;
-	int			x_draw;
-	int			sprite_w;
-	float		wall_distance;
+	t_monster_render	*monsters_render;
+	int					active_count;
 
-	// float		camera_x;
-	// t_ray_hit	hit;
-	// double		ray_angle;
-	monster = &data->map.monster;
-	if (!monster->active || !data->map.monster_sprites[0]
-		|| !data->map.monster_sprites[1] || !data->map.monster_sprites[2]
-		|| !data->map.monster_sprites[3])
+	if (data->entities.monsters_count == 0 || !data->assets.monster_sprites[0]
+		|| !data->assets.monster_sprites[1] || !data->assets.monster_sprites[2]
+		|| !data->assets.monster_sprites[3])
 		return ;
-	dx = monster->x - data->player.x;
-	dy = monster->y - data->player.y;
-	distance = sqrtf(dx * dx + dy * dy);
-	if (distance < 0.1f)
-		distance = 0.1f;
-	angle_to_monster = atan2f(dy, dx);
-	angle_diff = angle_to_monster - data->player.radian;
-	/* нормализация угла */
-	while (angle_diff > PI)
-		angle_diff -= 2 * PI;
-	while (angle_diff < -PI)
-		angle_diff += 2 * PI;
-	/* FIX 1: корректный FOV */
-	if (fabsf(angle_diff) > FOV * 0.5f)
-		return ;
-	sprite_height = (int)(SCREEN_HEIGHT / distance);
-	if (sprite_height > SCREEN_HEIGHT * 2) // FIX 2: ограничение
-		sprite_height = SCREEN_HEIGHT * 2;
-	sprite_start = (SCREEN_HEIGHT - sprite_height) / 2;
-	sprite_end = sprite_start + sprite_height;
-	/* позиция на экране */
-	screen_x = (int)((angle_diff / FOV + 0.5f) * SCREEN_WIDTH);
-	sprite_w = sprite_height;
-	x = 0;
-	while (x < sprite_w)
+	active_count = init_monster_render_list(data, &monsters_render);
+	if (active_count == 0)
 	{
-		x_draw = x - sprite_w / 2 + screen_x;
-		if (x_draw >= 0 && x_draw < SCREEN_WIDTH)
-		{
-			/* FIX 3: ray_angle считается от экранной колонки */
-			// camera_x = 2.0f * x_draw / (float)SCREEN_WIDTH - 1.0f;
-			// ray_angle = data->player.radian + camera_x * (FOV / 2.0f);
-			// raycast(data, ray_angle, &hit);
-			wall_distance = data->player.dist[x_draw];
-			if (distance > wall_distance)
-			{
-				x++;
-				y++;
-				continue ;
-			}
-			/* FIX 4: корректный texture_x + clamp */
-			texture_x = (int)(((float)x / (float)sprite_w)
-					* data->map.monster_sprites[data->map.cur_wall_sprite]->width);
-			if (texture_x >= data->map.monster_sprites[data->map.cur_wall_sprite]->width)
-				texture_x = data->map.monster_sprites[data->map.cur_wall_sprite]->width
-					- 1;
-			y = sprite_start;
-			while (y < sprite_end)
-			{
-				if (y < 0 && y > SCREEN_HEIGHT)
-				{
-					y++;
-					continue ;
-				}
-				texture_y = (int)(((float)(y - sprite_start)
-							/ (float)sprite_height)
-						* data->map.monster_sprites[data->map.cur_wall_sprite]->height);
-				if (texture_y >= 0
-					&& texture_y < data->map.monster_sprites[data->map.cur_wall_sprite]->height)
-				{
-					color = get_texture_pixel(data->map.monster_sprites[data->map.cur_wall_sprite],
-							texture_x, texture_y);
-					if ((color & 0x00FFFFFF) != 0)
-						put_pixel(data, x_draw, y, color);
-				}
-				y++;
-			}
-		}
-		x++;
+		ft_free_malloc(monsters_render);
+		return ;
 	}
+	render_monster_list(data, monsters_render, active_count);
+	ft_free_malloc(monsters_render);
 }

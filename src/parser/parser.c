@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:05 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 22:15:35 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:01:00 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	parse_file(const char *filename, t_data *data)
 		line = get_next_line(fd, 0);
 		if (!line)
 			return (close(fd), ft_printf("Error\nMissing elements\n"), 0);
-		if (line[0] != '\n' && !parse_element(line, &data->map))
+		if (line[0] != '\n' && !parse_element(line, data))
 			return (close(fd), ft_free_malloc(line), 0);
 		if (line[0] != '\n')
 			elements_done++;

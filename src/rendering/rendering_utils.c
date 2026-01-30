@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:24:46 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 12:12:16 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 15:33:23 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@ void	put_pixel(t_data *data, int x, int y, int color)
 
 	if (x < 0 || x >= SCREEN_WIDTH || y < 0 || y >= SCREEN_HEIGHT)
 		return ;
-	dst = data->addr + (y * data->line_length + x * (data->bits_per_pixel / 8));
+	dst = data->renderer.addr + (y * data->renderer.line_length + x
+			* (data->renderer.bits_per_pixel / 8));
 	*(unsigned int *)dst = color;
 }
 
@@ -32,4 +33,39 @@ int	get_wall_color(t_direction direction)
 		return (0x0000FF);
 	else
 		return (0xFFFF00);
+}
+
+t_texture	*get_wall_texture(t_data *data, t_ray_hit hit)
+{
+	t_texture	*wall_texture;
+
+	if (hit.wall_type == WALL_SPRITE)
+	{
+		wall_texture = get_animated_sprite(data->assets.wall_sprites,
+				data->animation.cur_wall_sprite);
+		if (wall_texture)
+			wall_texture = data->assets.tex_w;
+	}
+	else if (hit.wall_type == DOOR_CLOSED && data->assets.tex_door)
+		wall_texture = data->assets.tex_door;
+	else if (hit.direction == NORTH)
+		wall_texture = data->assets.tex_n;
+	else if (hit.direction == SOUTH)
+		wall_texture = data->assets.tex_s;
+	else if (hit.direction == EAST)
+		wall_texture = data->assets.tex_e;
+	else
+		wall_texture = data->assets.tex_w;
+	return (wall_texture);
+}
+
+int	calculate_texture_x(t_ray_hit hit, t_texture *wall_texture)
+{
+	int	texture_x;
+
+	if (hit.direction == NORTH || hit.direction == SOUTH)
+		texture_x = (int)((hit.hit_x - (int)hit.hit_x) * wall_texture->width);
+	else
+		texture_x = (int)((hit.hit_y - (int)hit.hit_y) * wall_texture->width);
+	return (texture_x);
 }

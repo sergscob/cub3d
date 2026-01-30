@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 21:05:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 21:35:01 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:55:16 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,41 +15,41 @@
 void	init_trig_tables(t_data *data)
 {
 	int		i;
-	float	angle;
+	float	radian;
 
 	i = 0;
 	while (i < TRIG_TABLE_SIZE)
 	{
-		angle = (float)i * TWO_PI / (float)TRIG_TABLE_SIZE;
-		data->cos_table[i] = cosf(angle);
-		data->sin_table[i] = sinf(angle);
+		radian = (float)i * TWO_PI / (float)TRIG_TABLE_SIZE;
+		data->math.cos_table[i] = cosf(radian);
+		data->math.sin_table[i] = sinf(radian);
 		i++;
 	}
 }
 
-float	normalize_angle(float angle)
+float	normalize_radian(float radian)
 {
-	while (angle < 0.0f)
-		angle += TWO_PI;
-	while (angle >= TWO_PI)
-		angle -= TWO_PI;
-	return (angle);
+	while (radian < 0.0f)
+		radian += TWO_PI;
+	while (radian >= TWO_PI)
+		radian -= TWO_PI;
+	return (radian);
 }
 
-float	fast_cos(t_data *data, float angle)
+float	fast_cos(t_data *data, float radian)
 {
 	int	index;
 
-	angle = normalize_angle(angle);
-	index = (int)((angle / TWO_PI) * (float)TRIG_TABLE_SIZE) % TRIG_TABLE_SIZE;
-	return (data->cos_table[index]);
+	radian = normalize_radian(radian);
+	index = (int)((radian / TWO_PI) * (float)TRIG_TABLE_SIZE) % TRIG_TABLE_SIZE;
+	return (data->math.cos_table[index]);
 }
 
-float	fast_sin(t_data *data, float angle)
+float	fast_sin(t_data *data, float radian)
 {
 	int	index;
 
-	angle = normalize_angle(angle);
-	index = (int)((angle / TWO_PI) * (float)TRIG_TABLE_SIZE) % TRIG_TABLE_SIZE;
-	return (data->sin_table[index]);
+	radian = normalize_radian(radian);
+	index = (int)((radian / TWO_PI) * (float)TRIG_TABLE_SIZE) % TRIG_TABLE_SIZE;
+	return (data->math.sin_table[index]);
 }

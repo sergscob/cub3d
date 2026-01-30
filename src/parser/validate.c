@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:39:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 22:11:21 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:47:31 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,19 +16,18 @@ static int	check_char(int x, int y, t_data *data)
 {
 	char	**mp;
 
-	mp = data->map.mp;
+	mp = data->map.grid;
 	if (!is_valid_char(mp[y][x]))
 		return (ft_printf("Error\nInvalid character in map\n%c\n", mp[y][x]),
 			0);
 	if (is_player_char(mp[y][x]))
 	{
 		if (!set_player_position(data, mp[y][x], x, y))
-			return (0);
-		mp[y][x] = '0';
+			return (mp[y][x] = '0', 0);
 	}
 	if (mp[y][x] == '0' || is_player_char(mp[y][x]))
 	{
-		if (y == 0 || y == data->map.h - 1)
+		if (y == 0 || y == data->map.height - 1)
 			return (ft_printf("Error\nMap not closed (top/bottom)\n"), 0);
 		if (x == 0 || x == (int)ft_strlen(mp[y]) - 1)
 			return (ft_printf("Error\nMap not closed (sides)\n"), 0);
@@ -42,14 +41,14 @@ static int	check_char(int x, int y, t_data *data)
 	return (1);
 }
 
-static int	check_all_elements(t_map *map_data)
+static int	check_all_elements(t_data *data)
 {
-	if (!map_data->tex_n_path || !map_data->tex_s_path || !map_data->tex_e_path
-		|| !map_data->tex_w_path)
+	if (!data->assets_paths.tex_n_path || !data->assets_paths.tex_s_path
+		|| !data->assets_paths.tex_e_path || !data->assets_paths.tex_w_path)
 		return (0);
-	if (map_data->floor_color == -1)
+	if (data->map.floor_color == -1)
 		return (ft_printf("Error\nInvalid floor color\n"), 0);
-	if (map_data->ceiling_color == -1)
+	if (data->map.ceiling_color == -1)
 		return (ft_printf("Error\nInvalid ceiling color\n"), 0);
 	return (1);
 }
@@ -60,10 +59,10 @@ int	validate_map(t_data *data)
 	int	y;
 
 	y = 0;
-	while (y < data->map.h)
+	while (y < data->map.height)
 	{
 		x = 0;
-		while (data->map.mp[y][x])
+		while (data->map.grid[y][x])
 		{
 			if (!check_char(x, y, data))
 				return (0);
@@ -71,9 +70,9 @@ int	validate_map(t_data *data)
 		}
 		y++;
 	}
-	if (!check_all_elements(&data->map))
+	if (!check_all_elements(data))
 		return (0);
-	if (data->player.x < 0)
+	if (data->entities.player.x < 0)
 		return (ft_printf("Error\nPlayer not found\n"), 0);
 	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:14:45 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 22:15:57 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:21:00 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	game_loop(t_data *data)
 {
-	char *string_fps;
-	float delta_time;
+	char	*string_fps;
+	float	delta_time;
 
 	delta_time = get_delta_time();
 	move_player(data, delta_time);
@@ -26,13 +26,15 @@ int	game_loop(t_data *data)
 	update_weapon_animation(data, delta_time);
 	update_sprite_animation(data);
 	draw_player(data);
-	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
+	mlx_put_image_to_window(data->renderer.mlx, data->renderer.win,
+		data->renderer.img, 0, 0);
 	string_fps = get_fps();
 	if (string_fps)
-		mlx_string_put(data->mlx, data->win, 2, 10, 0x00FFFFFF, string_fps);
-	if (data->map.tex_player_minimap)
-		mlx_put_image_to_window(data->mlx, data->win,
-			data->map.tex_player_minimap->img, MINIMAP_SIZE / 2 - 10,
+		mlx_string_put(data->renderer.mlx, data->renderer.win, 2, 10,
+			0x00FFFFFF, string_fps);
+	if (data->assets.tex_player_minimap)
+		mlx_put_image_to_window(data->renderer.mlx, data->renderer.win,
+			data->assets.tex_player_minimap->img, MINIMAP_SIZE / 2 - 10,
 			SCREEN_HEIGHT - 10 - MINIMAP_SIZE / 2);
 	return (1);
 }
