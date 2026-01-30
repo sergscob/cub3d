@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:05 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 14:56:01 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:01:00 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,12 @@ int	parse_file(const char *filename, t_data *data)
 		return (ft_printf("Error\nCannot open file\n"), 0);
 	init_data(data);
 	elements_done = 0;
-	while (elements_done < 11)
+	while (elements_done < 15)
 	{
 		line = get_next_line(fd, 0);
 		if (!line)
 			return (close(fd), ft_printf("Error\nMissing elements\n"), 0);
-		if (line[0] != '\n' && !parse_element(line, &data->map))
+		if (line[0] != '\n' && !parse_element(line, data))
 			return (close(fd), ft_free_malloc(line), 0);
 		if (line[0] != '\n')
 			elements_done++;

@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:23:31 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 12:28:19 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 15:20:31 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ static void	put_pixel_minimap(t_data *data, float x, float y)
 	int	screen_x;
 	int	screen_y;
 
-	screen_x = (int)((x - data->player.x) * 20.0f + MINIMAP_SIZE / 2);
-	screen_y = (int)((y - data->player.y) * 20.0f + MINIMAP_SIZE / 2)
+	screen_x = (int)((x - data->entities.player.x) * 20.0f + MINIMAP_SIZE / 2);
+	screen_y = (int)((y - data->entities.player.y) * 20.0f + MINIMAP_SIZE / 2)
 		+ (SCREEN_HEIGHT - MINIMAP_SIZE);
 	if (screen_x >= 0 && screen_x < MINIMAP_SIZE && screen_y >= SCREEN_HEIGHT
 		- MINIMAP_SIZE && screen_y < SCREEN_HEIGHT)
@@ -36,10 +36,10 @@ static void	calcul_ray_minimap(t_data *data, float radian)
 		radian += 2 * PI;
 	if (radian > 2 * PI)
 		radian -= 2 * PI;
-	dir_x = cos(radian) / 2;
-	dir_y = sin(radian) / 2;
-	ray_x = data->player.x;
-	ray_y = data->player.y;
+	dir_x = fast_cos(data, radian);
+	dir_y = fast_sin(data, radian);
+	ray_x = data->entities.player.x;
+	ray_y = data->entities.player.y;
 	while (!is_map_wall(&data->map, ray_x, ray_y))
 	{
 		put_pixel_minimap(data, ray_x, ray_y);
@@ -54,12 +54,12 @@ static void	draw_view_map(t_data *data)
 	int		i;
 
 	i = 0;
-	radian = data->player.radian - 0.4;
-	while (i < 80)
+	radian = data->entities.player.radian - FOV / 2;
+	while (i < FOV * 100)
 	{
 		calcul_ray_minimap(data, radian);
-		radian += 0.01;
-		i++;
+		radian += 0.02;
+		i += 2;
 	}
 }
 
@@ -69,9 +69,9 @@ static int	convert_screen_minimap_to_map(t_data *data, int x, int y)
 	float	map_x;
 	float	map_y;
 
-	map_x = data->player.x + ((float)x - MINIMAP_SIZE / 2.0f) / 20.0f;
-	map_y = data->player.y + ((float)(y - (SCREEN_HEIGHT - MINIMAP_SIZE))
-			- MINIMAP_SIZE / 2.0f) / 20.0f;
+	map_x = data->entities.player.x + ((float)x - MINIMAP_SIZE / 2.0f) / 20.0f;
+	map_y = data->entities.player.y + ((float)(y - (SCREEN_HEIGHT
+					- MINIMAP_SIZE)) - MINIMAP_SIZE / 2.0f) / 20.0f;
 	cell = get_map_value(&data->map, (int)map_x, (int)map_y);
 	return (cell);
 }

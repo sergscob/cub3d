@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 16:57:39 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/14 15:31:12 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/29 20:37:07 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,10 +75,10 @@ void	*ft_malloc(size_t nmemb, size_t size)
 	malloc_list = get_malloc_list();
 	result = ft_calloc(nmemb, size);
 	if (!result)
-		return (ft_free_all_malloc(), exit(1), NULL);
+		return (ft_free_all_malloc(), NULL);
 	new = new_node(result);
 	if (!new)
-		return (ft_free_all_malloc(), exit(1), NULL);
+		return (ft_free_all_malloc(), NULL);
 	if (!*malloc_list)
 		*malloc_list = new;
 	else

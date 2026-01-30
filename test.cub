@@ -8,6 +8,11 @@ SPR1 ./assets/textures/xpm/wf2.xpm
 SPR2 ./assets/textures/xpm/wf3.xpm
 SPR3 ./assets/textures/xpm/wf4.xpm
 
+MONSTER0 ./assets/textures/xpm/zombie_mush1.xpm
+MONSTER1 ./assets/textures/xpm/zombie_mush2.xpm
+MONSTER2 ./assets/textures/xpm/zombie_mush3.xpm
+MONSTER3 ./assets/textures/xpm/zombie_mush4.xpm
+
 DOOR ./assets/textures/xpm/exit_closed.xpm
 
 F 30,30,50
@@ -16,7 +21,7 @@ C 80,80,100
 
 
         1111111111
-        1000000001
+        100M0000M1
         2000101001
         1000000001
         1000000001
@@ -34,8 +39,8 @@ C 80,80,100
     11111000001111
 11111111100000001
 20000000100000001
-10010000100000001111111
+1001MMMM100000001111111
 10011111111000000000001
-20000000000000100000001
+20000000M00000100000M01
 10111011101110111011101
 121 121 121 121 121 121

@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 14:44:01 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 15:30:05 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ t_texture	*load_texture(void *mlx, const char *path)
 	if (!tex->img)
 	{
 		ft_printf("Error\nCannot load texture: %s\n", path);
-		ft_free_malloc(tex);
 		return (NULL);
 	}
 	tex->addr = mlx_get_data_addr(tex->img, &tex->bits_per_pixel,
@@ -34,51 +33,75 @@ t_texture	*load_texture(void *mlx, const char *path)
 	if (!tex->addr)
 	{
 		mlx_destroy_image(mlx, tex->img);
-		ft_free_malloc(tex);
 		return (NULL);
 	}
 	return (tex);
 }
 
-// void	free_texture(void *mlx, t_texture *tex)
-// {
-// 	if (!tex)
-// 		return ;
-// 	if (tex->img && mlx)
-// 		mlx_destroy_image(mlx, tex->img);
-// 	ft_free_malloc(tex);
-// }
+static int	load_wall_textures(t_data *data)
+{
+	data->assets.tex_n = load_texture(data->renderer.mlx,
+			data->assets_paths.tex_n_path);
+	data->assets.tex_s = load_texture(data->renderer.mlx,
+			data->assets_paths.tex_s_path);
+	data->assets.tex_e = load_texture(data->renderer.mlx,
+			data->assets_paths.tex_e_path);
+	data->assets.tex_w = load_texture(data->renderer.mlx,
+			data->assets_paths.tex_w_path);
+	if (!data->assets.tex_n || !data->assets.tex_s || !data->assets.tex_e
+		|| !data->assets.tex_w)
+		return (0);
+	data->assets.tex_door = load_texture(data->renderer.mlx,
+			data->assets_paths.tex_door_path);
+	return (1);
+}
 
-int	load_all_textures(t_data *data)
+static int	load_sprites(t_data *data)
 {
 	int	i;
 
-	data->map.tex_n = load_texture(data->mlx, data->map.tex_n_path);
-	data->map.tex_s = load_texture(data->mlx, data->map.tex_s_path);
-	data->map.tex_e = load_texture(data->mlx, data->map.tex_e_path);
-	data->map.tex_w = load_texture(data->mlx, data->map.tex_w_path);
-	if (!data->map.tex_n || !data->map.tex_s || !data->map.tex_e
-		|| !data->map.tex_w)
-		return (0);
-	data->map.tex_door = load_texture(data->mlx, data->map.tex_door_path);
 	i = 0;
 	while (i < SPRITE_FRAMES_COUNT)
 	{
-		data->map.wall_sprites[i] = load_texture(data->mlx,
-				data->map.wall_sprites_path[i]);
-		if (!data->map.wall_sprites[i])
-			return (printf("Can't load wall sprite %d\n", i), 0);
+		data->assets.wall_sprites[i] = load_texture(data->renderer.mlx,
+				data->assets_paths.wall_sprites_path[i]);
+		if (!data->assets.wall_sprites[i])
+			return (ft_printf("Can't load wall sprite %d\n", i), 0);
 		i++;
 	}
-	data->map.tex_weapon = load_texture(data->mlx,
+	i = 0;
+	while (i < SPRITE_FRAMES_COUNT)
+	{
+		data->assets.monster_sprites[i] = load_texture(data->renderer.mlx,
+				data->assets_paths.monster_sprites_path[i]);
+		if (!data->assets.monster_sprites[i])
+			return (ft_printf("Can't load monster sprite %d\n", i), 0);
+		i++;
+	}
+	return (1);
+}
+
+static int	load_weapon_textures(t_data *data)
+{
+	data->assets.tex_weapon = load_texture(data->renderer.mlx,
 			"assets/textures/xpm/weapon.xpm");
-	data->map.tex_monster[0] = load_texture(data->mlx,
-			"assets/textures/xpm/cr1.xpm");
-	data->map.tex_monster[1] = load_texture(data->mlx,
-			"assets/textures/xpm/cr2.xpm");
-	data->map.tex_monster[2] = load_texture(data->mlx,
-			"assets/textures/xpm/cr3.xpm");
-	data->map.tex_monster[3] = load_texture(data->mlx,
-			"assets/textures/xpm/cr4.xpm");
+	data->assets.tex_weapon_attack = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/weapon_attack.xpm");
+	data->assets.tex_player_minimap = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/player_minimap.xpm");
+	if (!data->assets.tex_weapon || !data->assets.tex_weapon_attack
+		|| !data->assets.tex_player_minimap)
+		return (0);
+	return (1);
+}
+
+int	load_all_textures(t_data *data)
+{
+	if (!load_wall_textures(data))
+		return (0);
+	if (!load_sprites(data))
+		return (0);
+	if (!load_weapon_textures(data))
+		return (0);
 	return (1);
 }

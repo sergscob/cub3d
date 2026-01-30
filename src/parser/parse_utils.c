@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:26:56 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 10:26:57 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:01:00 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,24 +65,26 @@ static int	parse_color(char *line)
 	return ((r << 16) | (g << 8) | b);
 }
 
-int	parse_element(char *line, t_map *map_data)
+int	parse_element(char *line, t_data *data)
 {
 	if (ft_strncmp(line, "DOOR ", 5) == 0)
-		map_data->tex_door_path = get_path(line + 5);
+		data->assets_paths.tex_door_path = get_path(line + 5);
 	else if (ft_strncmp(line, "NO ", 3) == 0)
-		map_data->tex_n_path = get_path(line + 3);
+		data->assets_paths.tex_n_path = get_path(line + 3);
 	else if (ft_strncmp(line, "SO ", 3) == 0)
-		map_data->tex_s_path = get_path(line + 3);
+		data->assets_paths.tex_s_path = get_path(line + 3);
 	else if (ft_strncmp(line, "WE ", 3) == 0)
-		map_data->tex_w_path = get_path(line + 3);
+		data->assets_paths.tex_w_path = get_path(line + 3);
 	else if (ft_strncmp(line, "EA ", 3) == 0)
-		map_data->tex_e_path = get_path(line + 3);
+		data->assets_paths.tex_e_path = get_path(line + 3);
 	else if (ft_strncmp(line, "F ", 2) == 0)
-		map_data->floor_color = parse_color(line + 2);
+		data->map.floor_color = parse_color(line + 2);
 	else if (ft_strncmp(line, "C ", 2) == 0)
-		map_data->ceiling_color = parse_color(line + 2);
+		data->map.ceiling_color = parse_color(line + 2);
 	else if (ft_strncmp(line, "SPR", 3) == 0)
-		load_sprite_path(line + 3, map_data->wall_sprites_path);
+		load_sprite_path(line + 3, data->assets_paths.wall_sprites_path);
+	else if (ft_strncmp(line, "MONSTER", 7) == 0)
+		load_sprite_path(line + 7, data->assets_paths.monster_sprites_path);
 	else
 		return (ft_printf("Error\nUnknown element\n"), 0);
 	return (1);

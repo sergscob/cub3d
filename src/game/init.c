@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/29 15:06:20 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 14:18:38 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,67 +14,78 @@
 
 static void	init_map(t_data *data)
 {
-	data->map.tex_n_path = NULL;
-	data->map.tex_s_path = NULL;
-	data->map.tex_w_path = NULL;
-	data->map.tex_e_path = NULL;
-	data->map.tex_door_path = NULL;
-	data->map.tex_n = NULL;
-	data->map.tex_s = NULL;
-	data->map.tex_e = NULL;
-	data->map.tex_w = NULL;
-	data->map.tex_player = NULL;
-	data->map.tex_weapon = NULL;
-	data->map.tex_door = NULL;
-	data->map.monster.active = 0;
+	data->assets_paths.tex_n_path = NULL;
+	data->assets_paths.tex_s_path = NULL;
+	data->assets_paths.tex_w_path = NULL;
+	data->assets_paths.tex_e_path = NULL;
+	data->assets_paths.tex_door_path = NULL;
+	data->assets.tex_n = NULL;
+	data->assets.tex_s = NULL;
+	data->assets.tex_e = NULL;
+	data->assets.tex_w = NULL;
+	data->assets.tex_player_minimap = NULL;
+	data->assets.tex_weapon = NULL;
+	data->assets.tex_weapon_attack = NULL;
+	data->assets.tex_door = NULL;
+	data->entities.monsters = NULL;
+	data->entities.monsters_count = 0;
 	data->map.floor_color = -1;
 	data->map.ceiling_color = -1;
-	data->map.mp = NULL;
-	data->map.w = 0;
-	data->map.h = 0;
-	data->map.cur_wall_sprite = 0;
+	data->map.grid = NULL;
+	data->map.width = 0;
+	data->map.height = 0;
+	data->animation.cur_wall_sprite = 0;
 }
 
-void	init_monster(t_data *data)
+static void	init_monster(t_data *data, t_monster *monster, int x, int y)
+{
+	monster->x = x + 0.5f;
+	monster->y = y + 0.5f;
+	monster->dx = -1.0f;
+	monster->dy = 0.0f;
+	monster->next_turn_time = 1;
+	monster->active = 1;
+	data->map.grid[y][x] = '0';
+	turn_monster_random(monster);
+}
+
+void	init_all_monster(t_data *data)
 {
 	int	x;
 	int	y;
+	int	i;
 
-	y = 0;
-	while (y < data->map.h)
+	data->entities.monsters_count = count_monsters(data);
+	if (data->entities.monsters_count == 0)
 	{
-		x = 0;
-		while (x < data->map.w)
-		{
-			if (data->map.mp[y][x] == 'M')
-			{
-				data->map.monster.x = x + 0.5f;
-				data->map.monster.y = y + 0.5f;
-				data->map.monster.dx = -1.0f;
-				data->map.monster.dy = 0.0f;
-				data->map.monster.next_turn_time = 1;
-				data->map.monster.active = 1;
-				data->map.mp[y][x] = '0';
-				turn_monster_random(&data->map.monster, 0);
-				data->size_draw_tab++;
-				return ;
-			}
-			x++;
-		}
-		y++;
+		data->entities.monsters = NULL;
+		return ;
 	}
-	data->map.monster.active = 0;
+	data->entities.monsters = ft_malloc(data->entities.monsters_count,
+			sizeof(t_monster));
+	i = 0;
+	y = -1;
+	while (++y < data->map.height)
+	{
+		x = -1;
+		while (++x < data->map.width)
+		{
+			if (data->map.grid[y][x] == 'M')
+				init_monster(data, &data->entities.monsters[i++], x, y);
+		}
+	}
 }
 
 static void	init_player(t_data *data)
 {
-	data->player.x = -1.0f;
-	data->player.y = -1.0f;
-	data->player.dx = 0.0f;
-	data->player.dy = -1.0f;
-	data->player.radian = 0.0f;
-	data->weapon_offset = 0.0f;
-	data->is_moving = 0;
+	data->entities.player.x = -1.0f;
+	data->entities.player.y = -1.0f;
+	data->entities.player.dx = 0.0f;
+	data->entities.player.dy = -1.0f;
+	data->entities.player.radian = 0.0f;
+	data->animation.weapon_offset = 0.0f;
+	data->animation.attack_end_time = 0;
+	data->animation.is_moving = 0;
 }
 
 void	init_data(t_data *data)
@@ -83,44 +94,18 @@ void	init_data(t_data *data)
 
 	init_map(data);
 	init_player(data);
-	data->last_sprite_update = 0;
-	data->draw_tab = NULL;
-	data->size_draw_tab = SCREEN_WIDTH;
+	init_trig_tables(data);
+	data->animation.last_sprite_update = 0;
 	i = 0;
 	while (i < 100000)
-		data->key[i++] = 0;
+		data->input.key[i++] = 0;
 	i = 0;
 	while (i < SPRITE_FRAMES_COUNT)
 	{
-		data->map.wall_sprites_path[i] = NULL;
-		data->map.wall_sprites[i] = NULL;
-		data->map.tex_monster[i] = NULL;
+		data->assets_paths.wall_sprites_path[i] = NULL;
+		data->assets.wall_sprites[i] = NULL;
+		data->assets_paths.monster_sprites_path[i] = NULL;
+		data->assets.monster_sprites[i] = NULL;
 		i++;
 	}
-}
-
-t_bool	init_mlx(t_data *data)
-{
-	data->mlx = mlx_init();
-	if (!data->mlx)
-		return (FAIL);
-	data->win = mlx_new_window(data->mlx, SCREEN_WIDTH, SCREEN_HEIGHT, "cub3d");
-	if (!data->win)
-		return (FAIL);
-	data->img = mlx_new_image(data->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
-	if (!data->img)
-		return (FAIL);
-	data->addr = mlx_get_data_addr(data->img, &data->bits_per_pixel,
-			&data->line_length, &data->endian);
-	if (!data->addr)
-		return (FAIL);
-	if (!load_all_textures(data))
-		return (FAIL);
-	mlx_hook(data->win, 2, 1L << 0, key_press, data);
-	mlx_hook(data->win, 3, 1L << 1, key_release, data);
-	mlx_hook(data->win, 6, 1L << 6 | 1L << 2, mouse_hook, data);
-	mlx_hook(data->win, 17, 17, close_game, data);
-	mlx_mouse_hide(data->mlx, data->win);
-	mlx_loop_hook(data->mlx, game_loop, data);
-	return (SUCCESS);
 }

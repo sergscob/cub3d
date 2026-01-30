@@ -6,7 +6,7 @@
 #    By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 12:35:08 by dgibrat           #+#    #+#              #
-#    Updated: 2026/01/29 14:58:51 by dgibrat          ###   ########.fr        #
+#    Updated: 2026/01/30 14:28:46 by dgibrat          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,17 +16,18 @@ HEADERS = include/cub3d.h
 
 CC = cc
 
-FLAGS = -Wall -Wextra -Werror -g -std=gnu89
+FLAGS = -Wall -Wextra -Werror -std=gnu89
 
 SRCPATH = src
 
 SRCFILE = main.c \
-game/fps.c game/gaming_loop.c game/init.c game/close_game.c game/door.c game/monster.c \
+game/fps.c game/gaming_loop.c game/init.c game/close_game.c game/door.c \
+game/monster.c game/trig_utils.c game/rand.c game/init_mlx.c game/monster_utils.c\
 hook/key_hook.c map/map.c \
 player/player.c player/move_player.c player/move_vision.c \
 rendering/rendering.c rendering/rendering_utils.c rendering/minimap.c rendering/animation.c \
 parser/parse_map.c parser/parse_utils.c parser/parser.c parser/validate.c \
-rendering/texture.c rendering/load_textures.c rendering/player.c rendering/raycast.c
+rendering/texture.c rendering/load_textures.c rendering/player_view.c rendering/raycast.c rendering/monster_draw.c
 
 SRC = $(addprefix $(SRCPATH)/, $(SRCFILE))
 
