@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 15:35:52 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 16:07:58 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -245,7 +245,7 @@ int					is_valid_char(char c);
 int					is_player_char(char c);
 
 // game
-char				*get_fps(void);
+char				*get_fps(t_data *data);
 float				get_delta_time(void);
 int					game_loop(t_data *data);
 int					close_game(t_data *data);
