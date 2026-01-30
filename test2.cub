@@ -1,0 +1,46 @@
+NO ./assets/textures/xpm/w3.xpm
+SO ./assets/textures/xpm/w4.xpm
+WE ./assets/textures/xpm/w2.xpm
+EA ./assets/textures/xpm/w1.xpm
+
+SPR0 ./assets/textures/xpm/wf1.xpm
+SPR1 ./assets/textures/xpm/wf2.xpm
+SPR2 ./assets/textures/xpm/wf3.xpm
+SPR3 ./assets/textures/xpm/wf4.xpm
+
+MONSTER0 ./assets/textures/xpm/bat1.xpm
+MONSTER1 ./assets/textures/xpm/bat2.xpm
+MONSTER2 ./assets/textures/xpm/bat3.xpm
+MONSTER3 ./assets/textures/xpm/bat4.xpm
+
+DOOR ./assets/textures/xpm/exit_closed.xpm
+
+F 30,30,50
+C 80,80,100
+
+
+
+        1111111111
+        100M0000M1
+        2000101001
+        1000000001
+        1000000001
+        2000000001
+    11111000001111
+    10M000000000M1
+    20000010000001
+11111000011111A11111
+20000000000000000001
+11100000N00000011001
+20000000000000010001
+10111100000000011111
+121  11000000000002
+    200000000000011
+    11210000001111
+11111111000000001
+20000000000000001
+1001M00M100000001111111
+10011111110000000000001
+20000000M00000100000M01
+10111011101110111011101
+121 121 121 121 121 121
