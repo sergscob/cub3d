@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:24:46 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 15:33:23 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/30 15:59:34 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ t_texture	*get_wall_texture(t_data *data, t_ray_hit hit)
 	{
 		wall_texture = get_animated_sprite(data->assets.wall_sprites,
 				data->animation.cur_wall_sprite);
-		if (wall_texture)
+		if (!wall_texture)
 			wall_texture = data->assets.tex_w;
 	}
 	else if (hit.wall_type == DOOR_CLOSED && data->assets.tex_door)
