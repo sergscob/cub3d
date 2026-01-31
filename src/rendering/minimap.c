@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:23:31 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 15:20:31 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 14:52:37 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ static void	put_pixel_minimap(t_data *data, float x, float y)
 	screen_x = (int)((x - data->entities.player.x) * 20.0f + MINIMAP_SIZE / 2);
 	screen_y = (int)((y - data->entities.player.y) * 20.0f + MINIMAP_SIZE / 2)
 		+ (SCREEN_HEIGHT - MINIMAP_SIZE);
-	if (screen_x >= 0 && screen_x < MINIMAP_SIZE && screen_y >= SCREEN_HEIGHT
-		- MINIMAP_SIZE && screen_y < SCREEN_HEIGHT)
+	if (screen_x >= 0 && screen_x <= MINIMAP_SIZE && screen_y >= SCREEN_HEIGHT
+		- MINIMAP_SIZE && screen_y <= SCREEN_HEIGHT)
 		put_pixel(data, screen_x, screen_y, (short)0);
 }
 
@@ -40,7 +40,8 @@ static void	calcul_ray_minimap(t_data *data, float radian)
 	dir_y = fast_sin(data, radian);
 	ray_x = data->entities.player.x;
 	ray_y = data->entities.player.y;
-	while (!is_map_wall(&data->map, ray_x, ray_y))
+	while (!is_map_wall(&data->map, ray_x, ray_y) && ray_x < data->map.width
+		&& ray_x > 0 && ray_y < data->map.height && ray_y > 0)
 	{
 		put_pixel_minimap(data, ray_x, ray_y);
 		ray_x += dir_x;

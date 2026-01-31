@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:18:52 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 16:07:33 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 14:02:54 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ char	*get_fps(t_data *data)
 	gettimeofday(&time, NULL);
 	if (nbr_img && last_time.tv_sec != time.tv_sec)
 	{
+		ft_free_malloc(result);
 		result = ft_itoa(nbr_img);
 		if (!result)
 			close_game(data);

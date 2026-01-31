@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 16:07:58 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 15:04:00 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@
 # define VIDE (' ')
 # define DOOR_CLOSED ('A')
 # define DOOR_OPEN ('X')
+# define FLOOR ('0')
 
 # define PLAYER_MARK 2
 # define SPRITE_FRAMES_COUNT 4
@@ -46,7 +47,7 @@
 # define FOV_HALF 0.4f
 # define PLAYER_RADIUS 0.2f
 # define PLAYER_SPEED 3.0f
-# define PLAYER_ROTATION_SPEED 1.5f
+# define PLAYER_ROTATION_SPEED 2.0f
 
 # define MONSTER_SPEED 1.0f
 # define MONSTER_TURN_CHANCE 0.01f
@@ -316,6 +317,7 @@ void				draw_monster(t_data *data);
 void				draw_view(t_data *data);
 t_texture			*get_wall_texture(t_data *data, t_ray_hit hit);
 int					calculate_texture_x(t_ray_hit hit, t_texture *wall_texture);
+long				get_current_time_ms(void);
 
 // parser
 int					parse_file(const char *filename, t_data *data);

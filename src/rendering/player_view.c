@@ -6,13 +6,13 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 11:38:07 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 15:30:35 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 14:32:48 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-static long	get_current_time_ms(void)
+long	get_current_time_ms(void)
 {
 	struct timeval	current_time;
 

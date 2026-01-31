@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:52 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:48:41 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 14:34:39 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,8 @@ static int	can_attack_monster(t_data *data, t_monster *monster)
 	dx = monster->x - attack_x;
 	dy = monster->y - attack_y;
 	distance = sqrtf(dx * dx + dy * dy);
-	if (distance < 0.8f && monster->active)
+	if (distance < 0.8f && monster->active
+		&& get_current_time_ms() > data->animation.attack_end_time)
 		return (1);
 	return (0);
 }

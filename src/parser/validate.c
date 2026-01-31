@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:39:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:47:31 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 14:23:51 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ static int	check_char(int x, int y, t_data *data)
 	if (is_player_char(mp[y][x]))
 	{
 		if (!set_player_position(data, mp[y][x], x, y))
-			return (mp[y][x] = '0', 0);
+			return (mp[y][x] = FLOOR, 0);
 	}
-	if (mp[y][x] == '0' || is_player_char(mp[y][x]))
+	if (mp[y][x] != WALL && mp[y][x] != WALL_SPRITE && mp[y][x] != VIDE)
 	{
 		if (y == 0 || y == data->map.height - 1)
 			return (ft_printf("Error\nMap not closed (top/bottom)\n"), 0);

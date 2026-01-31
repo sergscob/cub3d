@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 20:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:52:02 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 15:00:11 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,12 @@ void	update_monster(t_data *data, float delta_time)
 			/ (float)RAND_MAX < MONSTER_TURN_CHANCE)
 			turn_monster_random(monster);
 		try_move_monster(data, monster, delta_time);
+		if (calculate_monster_distance(monster,
+				&data->entities.player) < PLAYER_RADIUS + MONSTER_RADIUS)
+		{
+			ft_printf("GAME OVER !\n");
+			close_game(data);
+		}
 		i++;
 	}
 }

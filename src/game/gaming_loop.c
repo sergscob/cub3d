@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:14:45 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 16:07:37 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 14:53:23 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,8 @@ int	game_loop(t_data *data)
 		data->renderer.img, 0, 0);
 	string_fps = get_fps(data);
 	if (string_fps)
-		(mlx_string_put(data->renderer.mlx, data->renderer.win, 2, 10,
-				0x00FFFFFF, string_fps), ft_free_malloc(string_fps));
+		mlx_string_put(data->renderer.mlx, data->renderer.win, 2, 10,
+			0x00FFFFFF, string_fps);
 	if (data->assets.tex_player_minimap)
 		mlx_put_image_to_window(data->renderer.mlx, data->renderer.win,
 			data->assets.tex_player_minimap->img, MINIMAP_SIZE / 2 - 10,

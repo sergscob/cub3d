@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:18:38 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/01/31 14:18:53 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static void	init_monster(t_data *data, t_monster *monster, int x, int y)
 	monster->dy = 0.0f;
 	monster->next_turn_time = 1;
 	monster->active = 1;
-	data->map.grid[y][x] = '0';
+	data->map.grid[y][x] = FLOOR;
 	turn_monster_random(monster);
 }
 
