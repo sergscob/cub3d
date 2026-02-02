@@ -6,15 +6,15 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/31 15:04:00 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/02 10:11:58 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# define SCREEN_WIDTH 1080
-# define SCREEN_HEIGHT 720
+# define SCREEN_WIDTH 1920
+# define SCREEN_HEIGHT 1080
 # define MINIMAP_SIZE 200
 
 # define PI 3.14159265358979323846f
@@ -47,7 +47,7 @@
 # define FOV_HALF 0.4f
 # define PLAYER_RADIUS 0.2f
 # define PLAYER_SPEED 3.0f
-# define PLAYER_ROTATION_SPEED 2.0f
+# define PLAYER_ROTATION_SPEED 4.5f
 
 # define MONSTER_SPEED 1.0f
 # define MONSTER_TURN_CHANCE 0.01f

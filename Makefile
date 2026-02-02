@@ -6,7 +6,7 @@
 #    By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 12:35:08 by dgibrat           #+#    #+#              #
-#    Updated: 2026/01/30 14:28:46 by dgibrat          ###   ########.fr        #
+#    Updated: 2026/02/02 10:08:37 by dgibrat          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ HEADERS = include/cub3d.h
 
 CC = cc
 
-FLAGS = -Wall -Wextra -Werror -std=gnu89
+FLAGS = -Wall -Wextra -Werror
 
 SRCPATH = src
 
