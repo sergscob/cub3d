@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:28:45 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:08:18 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/02 14:06:15 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,8 +71,6 @@ static void	close_render(t_data *data)
 
 int	close_game(t_data *data)
 {
-	/// LEAKS MOUSE HIDE !!!
-	mlx_mouse_show(data->renderer.mlx, data->renderer.win);
 	close_assets(data);
 	close_sprites(data);
 	if (data->entities.monsters)

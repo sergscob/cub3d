@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/30 14:18:26 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:25:51 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/02 14:06:07 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ static void	init_hook_mlx(t_data *data)
 	mlx_hook(data->renderer.win, 6, 1L << 6 | 1L << 2, mouse_hook, data);
 	mlx_mouse_hook(data->renderer.win, mouse_bouton_hook, data);
 	mlx_hook(data->renderer.win, 17, 17, close_game, data);
-	mlx_mouse_hide(data->renderer.mlx, data->renderer.win);
 	mlx_loop_hook(data->renderer.mlx, game_loop, data);
 }
 
