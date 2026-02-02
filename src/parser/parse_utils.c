@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:26:56 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:01:00 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/02 17:27:53 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,9 @@ static int	parse_color(char *line)
 	rgb = ft_split(line, ',');
 	if (!rgb || !rgb[0] || !rgb[1] || !rgb[2])
 		return (ft_free_tab((void **)rgb), -1);
+	if (!ft_isdigit(rgb[0][0]) || !ft_isdigit(rgb[1][0])
+		|| !ft_isdigit(rgb[2][0]))
+		return (-1);
 	r = ft_atoi(rgb[0]);
 	g = ft_atoi(rgb[1]);
 	b = ft_atoi(rgb[2]);

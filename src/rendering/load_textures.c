@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 15:30:05 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/02 17:15:33 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,32 +52,34 @@ static int	load_wall_textures(t_data *data)
 		|| !data->assets.tex_w)
 		return (0);
 	data->assets.tex_door = load_texture(data->renderer.mlx,
-			data->assets_paths.tex_door_path);
+			"assets/textures/xpm/exit_closed.xpm");
 	return (1);
 }
 
 static int	load_sprites(t_data *data)
 {
-	int	i;
-
-	i = 0;
-	while (i < SPRITE_FRAMES_COUNT)
-	{
-		data->assets.wall_sprites[i] = load_texture(data->renderer.mlx,
-				data->assets_paths.wall_sprites_path[i]);
-		if (!data->assets.wall_sprites[i])
-			return (ft_printf("Can't load wall sprite %d\n", i), 0);
-		i++;
-	}
-	i = 0;
-	while (i < SPRITE_FRAMES_COUNT)
-	{
-		data->assets.monster_sprites[i] = load_texture(data->renderer.mlx,
-				data->assets_paths.monster_sprites_path[i]);
-		if (!data->assets.monster_sprites[i])
-			return (ft_printf("Can't load monster sprite %d\n", i), 0);
-		i++;
-	}
+	data->assets.wall_sprites[0] = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/wf1.xpm");
+	data->assets.wall_sprites[1] = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/wf2.xpm");
+	data->assets.wall_sprites[2] = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/wf3.xpm");
+	data->assets.wall_sprites[3] = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/wf4.xpm");
+	if (!data->assets.wall_sprites[0] || !data->assets.wall_sprites[1]
+		|| !data->assets.wall_sprites[2] || !data->assets.wall_sprites[3])
+		return (ft_printf("Can't load wall sprite\n"), 0);
+	data->assets.monster_sprites[0] = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/bat1.xpm");
+	data->assets.monster_sprites[1] = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/bat2.xpm");
+	data->assets.monster_sprites[2] = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/bat3.xpm");
+	data->assets.monster_sprites[3] = load_texture(data->renderer.mlx,
+			"assets/textures/xpm/bat4.xpm");
+	if (!data->assets.monster_sprites[0] || !data->assets.monster_sprites[1]
+		|| !data->assets.monster_sprites[2] || !data->assets.monster_sprites[3])
+		return (ft_printf("Can't load monster sprite\n"), 0);
 	return (1);
 }
 

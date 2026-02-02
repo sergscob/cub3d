@@ -3,24 +3,8 @@ SO ./assets/textures/xpm/w4.xpm
 WE ./assets/textures/xpm/w2.xpm
 EA ./assets/textures/xpm/w1.xpm
 
-SPR0 ./assets/textures/xpm/wf1.xpm
-SPR1 ./assets/textures/xpm/wf2.xpm
-SPR2 ./assets/textures/xpm/wf3.xpm
-SPR3 ./assets/textures/xpm/wf4.xpm
-
-MONSTER0 ./assets/textures/xpm/bat1.xpm
-MONSTER1 ./assets/textures/xpm/bat2.xpm
-MONSTER2 ./assets/textures/xpm/bat3.xpm
-MONSTER3 ./assets/textures/xpm/bat4.xpm
-
-DOOR ./assets/textures/xpm/exit_closed.xpm
-
 F 30,30,50
-C 80,80,100
-
-
-
-
+C 80,80,0
 
 
                     1112111112111121
@@ -35,8 +19,8 @@ C 80,80,100
                     11111110000001111111
                     100M00000000000000M1
                     100000000M0000000001
-                    20000000111112A1220011111112
-              1111112A1111121    1MMM10000000M0011
+                    20000000111112A12200111111121
+              1111112A1111121    1MMM10000000M0001
               10000000020001     1MMM100000000M001
               100M0000000001     12220000000000001
               10000000000001     100000000M0000001
