@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   load_textures.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/02 17:15:33 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 20:00:01 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,13 @@ t_texture	*load_texture(void *mlx, const char *path)
 static int	load_wall_textures(t_data *data)
 {
 	data->assets.tex_n = load_texture(data->renderer.mlx,
-			data->assets_paths.tex_n_path);
+			data->paths.tex_n_path);
 	data->assets.tex_s = load_texture(data->renderer.mlx,
-			data->assets_paths.tex_s_path);
+			data->paths.tex_s_path);
 	data->assets.tex_e = load_texture(data->renderer.mlx,
-			data->assets_paths.tex_e_path);
+			data->paths.tex_e_path);
 	data->assets.tex_w = load_texture(data->renderer.mlx,
-			data->assets_paths.tex_w_path);
+			data->paths.tex_w_path);
 	if (!data->assets.tex_n || !data->assets.tex_s || !data->assets.tex_e
 		|| !data->assets.tex_w)
 		return (0);

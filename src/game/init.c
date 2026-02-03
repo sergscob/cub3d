@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/31 14:18:53 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 19:59:12 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 static void	init_map(t_data *data)
 {
-	data->assets_paths.tex_n_path = NULL;
-	data->assets_paths.tex_s_path = NULL;
-	data->assets_paths.tex_w_path = NULL;
-	data->assets_paths.tex_e_path = NULL;
-	data->assets_paths.tex_door_path = NULL;
+	data->paths.tex_n_path = NULL;
+	data->paths.tex_s_path = NULL;
+	data->paths.tex_w_path = NULL;
+	data->paths.tex_e_path = NULL;
+	data->paths.tex_door_path = NULL;
 	data->assets.tex_n = NULL;
 	data->assets.tex_s = NULL;
 	data->assets.tex_e = NULL;
@@ -102,9 +102,9 @@ void	init_data(t_data *data)
 	i = 0;
 	while (i < SPRITE_FRAMES_COUNT)
 	{
-		data->assets_paths.wall_sprites_path[i] = NULL;
+		data->paths.wall_sprites_path[i] = NULL;
 		data->assets.wall_sprites[i] = NULL;
-		data->assets_paths.monster_sprites_path[i] = NULL;
+		data->paths.monster_sprites_path[i] = NULL;
 		data->assets.monster_sprites[i] = NULL;
 		i++;
 	}

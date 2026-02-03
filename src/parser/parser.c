@@ -6,7 +6,7 @@
 /*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:05 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 19:45:19 by sskobyak         ###   ########.fr       */
+/*   Updated: 2026/02/03 20:01:13 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ static int	check_extension(const char *filename)
 
 static int	check_all_elements(t_data *data)
 {
-	if (!data->assets_paths.tex_n_path)
+	if (!data->paths.tex_n_path)
 		return (ft_printf("Error\nInvalid texture NO\n"), 0);
-	if (!data->assets_paths.tex_s_path)
+	if (!data->paths.tex_s_path)
 		return (ft_printf("Error\nInvalid texture SO\n"), 0);
-	if (!data->assets_paths.tex_e_path)
+	if (!data->paths.tex_e_path)
 		return (ft_printf("Error\nInvalid texture EA\n"), 0);
-	if (!data->assets_paths.tex_w_path)
+	if (!data->paths.tex_w_path)
 		return (ft_printf("Error\nInvalid texture WE\n"), 0);
 	if (data->map.floor_color == -1)
 		return (ft_printf("Error\nInvalid floor color\n"), 0);
@@ -65,9 +65,7 @@ int	parse_file(const char *filename, t_data *data)
 			elements_done++;
 		ft_free_malloc(line);
 	}
-	if (!check_all_elements(data))
-		return (0);
-	if (!parse_map_lines(fd, data))
+	if (!check_all_elements(data) || !parse_map_lines(fd, data))
 		return (close(fd), 0);
 	return (close(fd), 1);
 }

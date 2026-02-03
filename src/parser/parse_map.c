@@ -6,7 +6,7 @@
 /*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:20:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 19:49:27 by sskobyak         ###   ########.fr       */
+/*   Updated: 2026/02/03 19:53:07 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,12 +49,10 @@ static int	get_map_line(int fd, t_data *data, int *count)
 	len = ft_strlen(line);
 	if (line[len - 1] == '\n')
 		line[len - 1] = '\0';
-
 	if (ft_strncmp(line, "NO ", 3) == 0 || ft_strncmp(line, "SO ", 3) == 0
 		|| ft_strncmp(line, "WE ", 3) == 0 || ft_strncmp(line, "EA ", 3) == 0
 		|| ft_strncmp(line, "F ", 2) == 0 || ft_strncmp(line, "C ", 2) == 0)
 		return (ft_printf("Error\nDuplicate element\n"), -1);
-
 	data->map.grid = (char **)ft_realloc(data->map.grid, sizeof(char *)
 			* *count, sizeof(char *) * (*count + 2));
 	if (!data->map.grid)
@@ -74,7 +72,6 @@ int	parse_map_lines(int fd, t_data *data)
 	count = 0;
 	while (1)
 	{
-		// ft_printf("Reading map line %d\n", count + 1);
 		ret = get_map_line(fd, data, &count);
 		if (ret)
 			break ;

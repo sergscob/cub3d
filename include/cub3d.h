@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 18:38:04 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 19:59:03 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -231,7 +231,7 @@ typedef struct s_data
 {
 	t_renderer		renderer;
 	t_assets		assets;
-	t_assets_paths	assets_paths;
+	t_assets_paths	paths;
 	t_map			map;
 	t_entities		entities;
 	t_animation		animation;
