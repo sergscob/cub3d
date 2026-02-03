@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 18:38:04 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 18:47:33 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 # define A_KEY 97
 # define D_KEY 100
 # define E_KEY 101
+# define L_KEY 108
 # define ESC_KEY 65307
 
 # define WALL ('1')

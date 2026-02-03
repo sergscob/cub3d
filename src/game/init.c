@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/31 14:18:53 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 19:16:24 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,7 @@ void	init_data(t_data *data)
 	i = 0;
 	while (i < 100000)
 		data->input.key[i++] = 0;
+	data->input.mouse_lock = 0;
 	i = 0;
 	while (i < SPRITE_FRAMES_COUNT)
 	{
