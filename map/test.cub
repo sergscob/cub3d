@@ -2,8 +2,8 @@ NO ./assets/textures/xpm/w3.xpm
 SO ./assets/textures/xpm/w4.xpm
 WE ./assets/textures/xpm/w2.xpm
 
-F 255,30,50
-C 255,80,80
+F 15,18,70
+C 5,8,100
 
 EA ./assets/textures/xpm/w1.xpm
 
