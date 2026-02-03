@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:39:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 18:30:14 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 19:27:17 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ static int	check_char(int x, int y, t_data *data)
 {
 	char	**mp;
 
+	printf("Checking char at (%d, %d): %c\n", x, y, data->map.grid[y][x]);
 	mp = data->map.grid;
 	if (!is_valid_char(mp[y][x]))
 		return (ft_printf("Error\nInvalid character in map\n%c\n", mp[y][x]),
@@ -41,23 +42,6 @@ static int	check_char(int x, int y, t_data *data)
 	return (1);
 }
 
-static int	check_all_elements(t_data *data)
-{
-	if (!data->assets_paths.tex_n_path)
-		return (ft_printf("Error\nInvalid texture NO\n"), 0);
-	if (!data->assets_paths.tex_s_path)
-		return (ft_printf("Error\nInvalid texture SO\n"), 0);
-	if (!data->assets_paths.tex_e_path)
-		return (ft_printf("Error\nInvalid texture EA\n"), 0);
-	if (!data->assets_paths.tex_w_path)
-		return (ft_printf("Error\nInvalid texture WE\n"), 0);
-	if (data->map.floor_color == -1)
-		return (ft_printf("Error\nInvalid floor color\n"), 0);
-	if (data->map.ceiling_color == -1)
-		return (ft_printf("Error\nInvalid ceiling color\n"), 0);
-	return (1);
-}
-
 int	validate_map(t_data *data)
 {
 	int	x;
@@ -75,8 +59,6 @@ int	validate_map(t_data *data)
 		}
 		y++;
 	}
-	if (!check_all_elements(data))
-		return (0);
 	if (data->entities.player.x < 0)
 		return (ft_printf("Error\nPlayer not found\n"), 0);
 	return (1);

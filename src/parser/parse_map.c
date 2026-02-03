@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:20:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 18:22:45 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 19:25:42 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ int	parse_map_lines(int fd, t_data *data)
 	count = 0;
 	while (1)
 	{
+		ft_printf("Reading map line %d\n", count + 1);
 		if (get_map_line(fd, data, &count))
 			break ;
 	}

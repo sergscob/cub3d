@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:26:56 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 18:36:40 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 19:21:07 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,22 +56,34 @@ static int	parse_color(char *line)
 	return ((r << 16) | (g << 8) | b);
 }
 
+static int set_path(char **path, char *from, char *name)
+{
+	if (*path)
+		return (ft_printf("Error\nDuplicate %s texture path \n", name), 0);
+	*path = from;
+	return (1);
+}
+
 int	parse_element(char *line, t_data *data)
 {
-	if (ft_strncmp(line, "DOOR ", 5) == 0)
-		data->assets_paths.tex_door_path = get_path(line + 5);
-	else if (ft_strncmp(line, "NO ", 3) == 0)
-		data->assets_paths.tex_n_path = get_path(line + 3);
+	if (ft_strncmp(line, "NO ", 3) == 0)
+		return set_path(&data->assets_paths.tex_n_path, get_path(line + 3), "NO");
 	else if (ft_strncmp(line, "SO ", 3) == 0)
-		data->assets_paths.tex_s_path = get_path(line + 3);
+		return set_path(&data->assets_paths.tex_s_path, get_path(line + 3), "SO");
 	else if (ft_strncmp(line, "WE ", 3) == 0)
-		data->assets_paths.tex_w_path = get_path(line + 3);
+		return set_path(&data->assets_paths.tex_w_path, get_path(line + 3), "WE");
 	else if (ft_strncmp(line, "EA ", 3) == 0)
-		data->assets_paths.tex_e_path = get_path(line + 3);
+		return set_path(&data->assets_paths.tex_e_path, get_path(line + 3), "EA");
 	else if (ft_strncmp(line, "F ", 2) == 0)
-		data->map.floor_color = parse_color(line + 2);
+		if (data->map.floor_color != -1)
+			return (ft_printf("Error\nDuplicate floor color\n"), 0);
+		else
+			data->map.floor_color = parse_color(line + 2);
 	else if (ft_strncmp(line, "C ", 2) == 0)
-		data->map.ceiling_color = parse_color(line + 2);
+		if (data->map.ceiling_color != -1)
+			return (ft_printf("Error\nDuplicate ceiling color\n"), 0);
+		else	
+			data->map.ceiling_color = parse_color(line + 2);
 	else
 		return (ft_printf("Error\nUnknown element\n"), 0);
 	return (1);
