@@ -6,7 +6,7 @@
 /*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:39:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 19:27:17 by sskobyak         ###   ########.fr       */
+/*   Updated: 2026/02/03 19:49:38 by sskobyak         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	check_char(int x, int y, t_data *data)
 {
 	char	**mp;
 
-	printf("Checking char at (%d, %d): %c\n", x, y, data->map.grid[y][x]);
+	// printf("Checking char at (%d, %d): %c\n", x, y, data->map.grid[y][x]);
 	mp = data->map.grid;
 	if (!is_valid_char(mp[y][x]))
 		return (ft_printf("Error\nInvalid character in map\n%c\n", mp[y][x]),
