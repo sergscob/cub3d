@@ -3,8 +3,8 @@ SO ./assets/textures/xpm/w4.xpm
 WE ./assets/textures/xpm/w2.xpm
 EA ./assets/textures/xpm/w1.xpm
 
-F 30,30,50
-C 80,80,80
+F 255,30,50
+C 255,80,80
 
         1111111111
         1000000001

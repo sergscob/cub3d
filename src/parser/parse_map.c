@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:20:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:48:26 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 18:22:45 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	get_map_line(int fd, t_data *data, int *count)
 	int		len;
 
 	line = get_next_line(fd, 0);
-	if (!line || line[0] == 0 || (line[0] == '\n' && *count))
+	if (!line || line[0] == 0)
 		return (1);
 	if (line[0] == '\n' && !(*count))
 		return (0);

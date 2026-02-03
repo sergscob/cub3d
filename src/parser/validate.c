@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:39:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/31 14:23:51 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 18:30:14 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,14 @@ static int	check_char(int x, int y, t_data *data)
 
 static int	check_all_elements(t_data *data)
 {
-	if (!data->assets_paths.tex_n_path || !data->assets_paths.tex_s_path
-		|| !data->assets_paths.tex_e_path || !data->assets_paths.tex_w_path)
-		return (0);
+	if (!data->assets_paths.tex_n_path)
+		return (ft_printf("Error\nInvalid texture NO\n"), 0);
+	if (!data->assets_paths.tex_s_path)
+		return (ft_printf("Error\nInvalid texture SO\n"), 0);
+	if (!data->assets_paths.tex_e_path)
+		return (ft_printf("Error\nInvalid texture EA\n"), 0);
+	if (!data->assets_paths.tex_w_path)
+		return (ft_printf("Error\nInvalid texture WE\n"), 0);
 	if (data->map.floor_color == -1)
 		return (ft_printf("Error\nInvalid floor color\n"), 0);
 	if (data->map.ceiling_color == -1)

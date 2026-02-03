@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 12:12:50 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 10:04:40 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 18:38:04 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -218,6 +218,7 @@ typedef struct s_renderer
 typedef struct s_input
 {
 	int				key[100000];
+	short			mouse_lock;
 }					t_input;
 
 typedef struct s_math_cache

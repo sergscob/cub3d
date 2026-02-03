@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:26:56 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/02 17:27:53 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 18:36:40 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,18 +33,6 @@ static char	*get_path(char *line)
 	return (ft_substr(start, 0, len));
 }
 
-static int	load_sprite_path(char *line,
-		char *sprite_paths[SPRITE_FRAMES_COUNT])
-{
-	int	i;
-
-	i = line[0] - '0';
-	if (i < 0 || i >= SPRITE_FRAMES_COUNT)
-		return (ft_printf("Error\nBad frames count\n"), 0);
-	sprite_paths[i] = get_path(line + 1);
-	return (1);
-}
-
 static int	parse_color(char *line)
 {
 	int		r;
@@ -54,7 +42,7 @@ static int	parse_color(char *line)
 
 	line = skip_spaces(line);
 	rgb = ft_split(line, ',');
-	if (!rgb || !rgb[0] || !rgb[1] || !rgb[2])
+	if (!rgb || !rgb[0] || !rgb[1] || !rgb[2] || rgb[3])
 		return (ft_free_tab((void **)rgb), -1);
 	if (!ft_isdigit(rgb[0][0]) || !ft_isdigit(rgb[1][0])
 		|| !ft_isdigit(rgb[2][0]))
@@ -84,10 +72,6 @@ int	parse_element(char *line, t_data *data)
 		data->map.floor_color = parse_color(line + 2);
 	else if (ft_strncmp(line, "C ", 2) == 0)
 		data->map.ceiling_color = parse_color(line + 2);
-	else if (ft_strncmp(line, "SPR", 3) == 0)
-		load_sprite_path(line + 3, data->assets_paths.wall_sprites_path);
-	else if (ft_strncmp(line, "MONSTER", 7) == 0)
-		load_sprite_path(line + 7, data->assets_paths.monster_sprites_path);
 	else
 		return (ft_printf("Error\nUnknown element\n"), 0);
 	return (1);
