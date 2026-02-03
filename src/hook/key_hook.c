@@ -6,7 +6,7 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 11:17:47 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 14:48:13 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/02/03 19:20:38 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 int	key_press(int key, t_data *data)
 {
 	data->input.key[key] = 1;
+	if (key == L_KEY)
+		data->input.mouse_lock = !data->input.mouse_lock;
 	if (key == ESC_KEY)
 		close_game(data);
 	if (key == E_KEY)
@@ -36,6 +38,8 @@ int	mouse_hook(int x, int y, t_data *data)
 	(void)y;
 	center_x = SCREEN_WIDTH / 2;
 	center_y = SCREEN_HEIGHT / 2;
+	if (!data->input.mouse_lock)
+		return (0);
 	if (x < center_x)
 		turn_player_left(data, 0.004);
 	else if (x > center_x)
