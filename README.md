@@ -5,6 +5,8 @@ This project focuses on real-time rendering, map parsing, collision handling, an
 
 [![42 School Project](https://img.shields.io/badge/42-Project-blue)](https://www.42.fr/)
 
+![Cub3D gameplay](assets/screenshots/gameplay.png)
+
 ## Description
 
 Cub3D is a first-person exploration game engine written in C.
@@ -45,6 +47,8 @@ cub3d/
 │   └── src/                          # Utility functions (strings, memory, printf, gnl, ...)
 ├── minilibx-linux/                   # MLX graphics library (Linux)
 ├── assets/
+│   ├── screenshots/
+│   │   └── gameplay.png              # Gameplay preview used in README
 │   └── textures/
 │       └── xpm/                      # Wall, door, monster, weapon, UI textures
 ├── map/
