@@ -3,30 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   validate.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 10:39:43 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 19:57:36 by sskobyak         ###   ########.fr       */
+/*   Updated: 2026/03/29 17:59:03 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-static int	check_char(int x, int y, t_data *data)
-{
-	char	**mp;
+static int check_char(int x, int y, t_data* data) {
+	char** mp;
 
 	mp = data->map.grid;
 	if (!is_valid_char(mp[y][x]))
 		return (ft_printf("Error\nInvalid character in map\n%c\n", mp[y][x]),
-			0);
-	if (is_player_char(mp[y][x]))
-	{
+				0);
+	if (is_player_char(mp[y][x])) {
 		if (!set_player_position(data, mp[y][x], x, y))
 			return (mp[y][x] = FLOOR, 0);
 	}
-	if (mp[y][x] != WALL && mp[y][x] != WALL_SPRITE && mp[y][x] != VIDE)
-	{
+	if (mp[y][x] != WALL && mp[y][x] != WALL_SPRITE && mp[y][x] != VIDE) {
 		if (y == 0 || y == data->map.height - 1)
 			return (ft_printf("Error\nMap not closed (top/bottom)\n"), 0);
 		if (x == 0 || x == (int)ft_strlen(mp[y]) - 1)
@@ -41,19 +38,15 @@ static int	check_char(int x, int y, t_data *data)
 	return (1);
 }
 
-int	validate_map(t_data *data)
-{
-	int	x;
-	int	y;
+int validate_map(t_data* data) {
+	int x;
+	int y;
 
 	y = 0;
-	while (y < data->map.height)
-	{
+	while (y < data->map.height) {
 		x = 0;
-		while (data->map.grid[y][x])
-		{
-			if (!check_char(x, y, data))
-				return (0);
+		while (data->map.grid[y][x]) {
+			if (!check_char(x, y, data)) return (0);
 			x++;
 		}
 		y++;

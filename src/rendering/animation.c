@@ -6,15 +6,14 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 18:00:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 15:21:29 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/03/29 17:59:03 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-void	update_weapon_animation(t_data *data, float delta_time)
-{
-	static float	animation_time = 0;
+void update_weapon_animation(t_data* data, float delta_time) {
+	static float animation_time = 0;
 
 	if (data->animation.is_moving)
 		animation_time += delta_time;
@@ -23,31 +22,27 @@ void	update_weapon_animation(t_data *data, float delta_time)
 	data->animation.weapon_offset = sinf(animation_time * 10) * 10.0f;
 }
 
-void	reset_weapon_animation(t_data *data)
-{
+void reset_weapon_animation(t_data* data) {
 	data->animation.weapon_offset = 0.0f;
 	data->animation.is_moving = 0;
 }
 
-void	update_sprite_animation(t_data *data)
-{
-	struct timeval	current_time;
-	long			elapsed_ms;
-	long			update_interval;
-	long			current_ms;
+void update_sprite_animation(t_data* data) {
+	struct timeval current_time;
+	long elapsed_ms;
+	long update_interval;
+	long current_ms;
 
 	gettimeofday(&current_time, NULL);
-	if (data->animation.last_sprite_update == 0)
-	{
-		data->animation.last_sprite_update = current_time.tv_sec * 1000
-			+ current_time.tv_usec / 1000;
-		return ;
+	if (data->animation.last_sprite_update == 0) {
+		data->animation.last_sprite_update =
+			current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
+		return;
 	}
 	current_ms = current_time.tv_sec * 1000 + current_time.tv_usec / 1000;
 	elapsed_ms = current_ms - data->animation.last_sprite_update;
 	update_interval = 250;
-	if (elapsed_ms >= update_interval)
-	{
+	if (elapsed_ms >= update_interval) {
 		data->animation.cur_wall_sprite++;
 		if (data->animation.cur_wall_sprite >= SPRITE_FRAMES_COUNT)
 			data->animation.cur_wall_sprite = 0;
@@ -55,9 +50,7 @@ void	update_sprite_animation(t_data *data)
 	}
 }
 
-t_texture	*get_animated_sprite(t_texture **sprites, int frame)
-{
-	if (!sprites || SPRITE_FRAMES_COUNT <= 0)
-		return (NULL);
+t_texture* get_animated_sprite(t_texture** sprites, int frame) {
+	if (!sprites || SPRITE_FRAMES_COUNT <= 0) return (NULL);
 	return (sprites[frame % SPRITE_FRAMES_COUNT]);
 }

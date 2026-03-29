@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sskobyak <sskobyak@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/27 16:35:00 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/02/03 20:03:32 by sskobyak         ###   ########.fr       */
+/*   Updated: 2026/03/29 20:58:16 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-static void	init_map(t_data *data)
-{
+static void init_map(t_data* data) {
 	data->paths.tex_n_path = NULL;
 	data->paths.tex_s_path = NULL;
 	data->paths.tex_w_path = NULL;
@@ -37,8 +36,7 @@ static void	init_map(t_data *data)
 	data->animation.cur_wall_sprite = 0;
 }
 
-static void	init_monster(t_data *data, t_monster *monster, int x, int y)
-{
+static void init_monster(t_data* data, t_monster* monster, int x, int y) {
 	monster->x = x + 0.5f;
 	monster->y = y + 0.5f;
 	monster->dx = -1.0f;
@@ -49,35 +47,30 @@ static void	init_monster(t_data *data, t_monster *monster, int x, int y)
 	turn_monster_random(monster);
 }
 
-void	init_all_monster(t_data *data)
-{
-	int	x;
-	int	y;
-	int	i;
+void init_all_monster(t_data* data) {
+	int x;
+	int y;
+	int i;
 
 	data->entities.monsters_count = count_monsters(data);
-	if (data->entities.monsters_count == 0)
-	{
+	if (data->entities.monsters_count == 0) {
 		data->entities.monsters = NULL;
-		return ;
+		return;
 	}
-	data->entities.monsters = ft_malloc(data->entities.monsters_count,
-			sizeof(t_monster));
+	data->entities.monsters =
+		ft_malloc(data->entities.monsters_count, sizeof(t_monster));
 	i = 0;
 	y = -1;
-	while (++y < data->map.height)
-	{
+	while (++y < data->map.height) {
 		x = -1;
-		while (++x < data->map.width)
-		{
+		while (++x < data->map.width) {
 			if (data->map.grid[y][x] == 'M')
 				init_monster(data, &data->entities.monsters[i++], x, y);
 		}
 	}
 }
 
-static void	init_player(t_data *data)
-{
+static void init_player(t_data* data) {
 	data->entities.player.x = -1.0f;
 	data->entities.player.y = -1.0f;
 	data->entities.player.dx = 0.0f;
@@ -88,21 +81,20 @@ static void	init_player(t_data *data)
 	data->animation.is_moving = 0;
 }
 
-void	init_data(t_data *data)
-{
-	int	i;
+void init_data(t_data* data) {
+	int i;
 
 	init_map(data);
 	init_player(data);
 	init_trig_tables(data);
 	data->animation.last_sprite_update = 0;
 	i = 0;
-	while (i < 100000)
-		data->input.key[i++] = 0;
+	while (i < 100000) data->input.key[i++] = 0;
 	data->input.mouse_lock = 0;
+	data->input.mouse_initialized = 0;
+	data->input.mouse_last_x = 0;
 	i = 0;
-	while (i < SPRITE_FRAMES_COUNT)
-	{
+	while (i < SPRITE_FRAMES_COUNT) {
 		data->paths.wall_sprites_path[i] = NULL;
 		data->assets.wall_sprites[i] = NULL;
 		data->paths.monster_sprites_path[i] = NULL;

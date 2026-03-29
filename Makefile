@@ -6,13 +6,14 @@
 #    By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 12:35:08 by dgibrat           #+#    #+#              #
-#    Updated: 2026/02/02 14:12:16 by dgibrat          ###   ########.fr        #
+#    Updated: 2026/03/29 18:06:31 by dgibrat          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3d
 
-HEADERS = include/cub3d.h
+HEADERS = include/cub3d.h include/game.h include/hook.h include/map.h \
+		include/parser.h include/player.h include/rendering.h
 
 CC = cc
 

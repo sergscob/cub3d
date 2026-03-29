@@ -6,14 +6,13 @@
 /*   By: dgibrat <dgibrat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 14:57:54 by dgibrat           #+#    #+#             */
-/*   Updated: 2026/01/30 15:35:52 by dgibrat          ###   ########.fr       */
+/*   Updated: 2026/03/29 17:59:03 by dgibrat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-static void	init_ray_delta(t_raycast_data *ray, float dir_x, float dir_y)
-{
+static void init_ray_delta(t_raycast_data* ray, float dir_x, float dir_y) {
 	if (dir_x == 0.0f)
 		ray->delta_dist_x = __FLT_MAX__;
 	else
@@ -24,42 +23,30 @@ static void	init_ray_delta(t_raycast_data *ray, float dir_x, float dir_y)
 		ray->delta_dist_y = fabsf(1 / dir_y);
 }
 
-static void	init_ray_step(t_raycast_data *ray, t_player *player)
-{
-	if (ray->dir_x < 0)
-	{
+static void init_ray_step(t_raycast_data* ray, t_player* player) {
+	if (ray->dir_x < 0) {
 		ray->step_x = -1;
 		ray->side_dist_x = (player->x - ray->map_x) * ray->delta_dist_x;
-	}
-	else
-	{
+	} else {
 		ray->step_x = 1;
 		ray->side_dist_x = (ray->map_x + 1.0 - player->x) * ray->delta_dist_x;
 	}
-	if (ray->dir_y < 0)
-	{
+	if (ray->dir_y < 0) {
 		ray->step_y = -1;
 		ray->side_dist_y = (player->y - ray->map_y) * ray->delta_dist_y;
-	}
-	else
-	{
+	} else {
 		ray->step_y = 1;
 		ray->side_dist_y = (ray->map_y + 1.0 - player->y) * ray->delta_dist_y;
 	}
 }
 
-static void	perform_dda(t_data *data, t_raycast_data *ray)
-{
-	while (!is_map_wall(&data->map, ray->map_x, ray->map_y))
-	{
-		if (ray->side_dist_x < ray->side_dist_y)
-		{
+static void perform_dda(t_data* data, t_raycast_data* ray) {
+	while (!is_map_wall(&data->map, ray->map_x, ray->map_y)) {
+		if (ray->side_dist_x < ray->side_dist_y) {
 			ray->side_dist_x += ray->delta_dist_x;
 			ray->map_x += ray->step_x;
 			ray->side = 0;
-		}
-		else
-		{
+		} else {
 			ray->side_dist_y += ray->delta_dist_y;
 			ray->map_y += ray->step_y;
 			ray->side = 1;
@@ -67,23 +54,21 @@ static void	perform_dda(t_data *data, t_raycast_data *ray)
 	}
 }
 
-static void	calculate_hit_distance(t_data *data, t_raycast_data *ray,
-		t_ray_hit *hit)
-{
-	if (ray->side == 0)
-	{
-		hit->distance = (ray->map_x - data->entities.player.x + (1
-					- ray->step_x) / 2) / ray->dir_x;
+static void calculate_hit_distance(t_data* data, t_raycast_data* ray,
+								   t_ray_hit* hit) {
+	if (ray->side == 0) {
+		hit->distance =
+			(ray->map_x - data->entities.player.x + (1 - ray->step_x) / 2) /
+			ray->dir_x;
 		if (ray->step_x > 0)
 			hit->direction = EAST;
 		else
 			hit->direction = WEST;
 		hit->hit_y = data->entities.player.y + hit->distance * ray->dir_y;
-	}
-	else
-	{
-		hit->distance = (ray->map_y - data->entities.player.y + (1
-					- ray->step_y) / 2) / ray->dir_y;
+	} else {
+		hit->distance =
+			(ray->map_y - data->entities.player.y + (1 - ray->step_y) / 2) /
+			ray->dir_y;
 		if (ray->step_y > 0)
 			hit->direction = SOUTH;
 		else
@@ -92,10 +77,9 @@ static void	calculate_hit_distance(t_data *data, t_raycast_data *ray,
 	}
 }
 
-void	raycast(t_data *data, float radian, t_ray_hit *hit)
-{
-	t_raycast_data	ray;
-	float			radian_diff;
+void raycast(t_data* data, float radian, t_ray_hit* hit) {
+	t_raycast_data ray;
+	float radian_diff;
 
 	ray.dir_x = fast_cos(data, radian);
 	ray.dir_y = fast_sin(data, radian);
