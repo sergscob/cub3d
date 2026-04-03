@@ -277,10 +277,6 @@ man math
 - Weapon animation (idle/move/attack)
 - FPS display in the window
 
-## Author
-
-**Dylan Gibrat**
-
 ---
 
 *This project is part of the 42 school curriculum. The goal is to learn low-level graphics programming, raycasting mathematics, and real-time game loop architecture in C.*
